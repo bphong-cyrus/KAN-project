@@ -7,9 +7,9 @@
 \caption{Phân công dự kiến; tỷ lệ và minh chứng cần điền cuối kỳ.}\label{tab:contributions}
 \begin{tabularx}{\linewidth}{@{}lYYP{18mm}@{}}\toprule
 \textbf{Người} & \textbf{Việc theo plan} & \textbf{Đầu ra thực tế / minh chứng} & \textbf{Hoàn thành}\\\midrule
-TV1 & Báo cáo; data/MLP; cảnh Manim 1; cùng ghép Source và Manim & \blank & \blank\\
-TV2 & Báo cáo KAN; KAN adapter; cảnh 2; cùng ghép Source và Manim & \blank & \blank\\
-TV3 & Báo cáo train/code; grid, metric, CSV, script hình; ghép Source & \blank & \blank\\
+TV1 & Báo cáo; data/MLP; cảnh Manim 1; cùng ghép Source và Manim & Tính đến 27/11: \codepath{data.py}, \codepath{mlp_baseline.py}, unit test, \codepath{mlp_panel.yaml}, Chương~\ref{ch:introduction}, tóm tắt, cảnh 1 (110 giây), \codepath{style.py}, đặc tả và schema chung & \blank\\
+TV2 & Báo cáo KAN; KAN adapter; cảnh 2; cùng ghép Source và Manim & Tính đến 27/11: \codepath{kan_model.py}, \codepath{check_kan.py}, test KAN, cảnh 2 (150 giây) kèm ghi chú và phụ đề nháp & \blank\\
+TV3 & Báo cáo train/code; grid, metric, CSV, script hình; ghép Source & Tính đến 27/11: \codepath{train_grid.py}, \codepath{metrics.py}, \codepath{check_kan_training.py} & \blank\\
 TV4 & Báo cáo setup/kết quả; kiểm hình; cảnh 3; storyboard/lời/phụ đề; ghép video & \blank & \blank\\
 TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/đăng và ghép video & \blank & \blank\\\bottomrule
 \end{tabularx}\end{table}
@@ -22,5 +22,6 @@ TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/
 \textbf{Công cụ} & \textbf{Mục đích} & \textbf{Phần ảnh hưởng} & \textbf{Cách kiểm chứng}\\\midrule
 ChatGPT & Hỗ trợ lập kế hoạch, tổ chức template LaTeX theo source và plan & Khung báo cáo, bố cục và gợi ý biên tập & \todo{Nhóm đọc, kiểm yêu cầu và đối chiếu công thức/nguồn.}\\
 Trợ lý lập trình AI (TV1) & Gợi ý cấu trúc mô-đun, hoàn thiện mã khung và biên tập nháp Chương 1, Cảnh 1 Manim & \codepath{Source/src/{data,mlp_baseline}.py}, \codepath{Manim/scenes/01_problem_mlp.py}, \codepath{tv1_introduction_related.tex} & TV1 chạy \codepath{pytest} (14 test), kiểm giải tích/ULP và đối chiếu trực tiếp PDF~\cite{liu2025kan} và mã \codepath{pykan}.\\
+Claude (Claude Code, TV5) & So sánh và chọn bài báo; góp ý kế hoạch, lập lịch cá nhân; soạn bản nháp Chương~\ref{ch:evaluation} từ PDF bài báo & Chọn đề tài, \codepath{tv5_evaluation_conclusion.tex} & \todo{TV5 đối chiếu từng trích dẫn (mục, hình, trang, số liệu) với PDF~\cite{liu2025kan}; TV1--TV4 kiểm nhận định.}\\
 \end{tabularx}\end{table}
 \writingnote{Thêm hàng nếu thật sự dùng AI cho code, giải thích, biên tập, hình hoặc giọng đọc. Không khai công cụ chưa dùng. Mỗi người phải hiểu phần việc của mình để vấn đáp.}
