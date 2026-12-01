@@ -15,12 +15,12 @@ Chương này đánh giá KAN theo hai lớp bằng chứng tách biệt: (i) nh
 
 \paragraph{Bằng chứng từ tác giả.}
 \begin{itemize}
-\item \textbf{Lý thuyết.} Định lý~2.1 (Mục~2.3) cho biết nếu $f$ có biểu diễn KAN với các hàm cạnh đủ trơn, thì xấp xỉ bằng spline bậc $k$ trên lưới $G$ khoảng có sai số bị chặn bởi $C\,G^{-k-1+m}$ trong chuẩn $C^m$. Với $m=0$, $k=3$, số mũ là $k+1=4$ và \emph{không phụ thuộc số chiều đầu vào}, vì spline chỉ dùng để xấp xỉ các hàm một biến.
+\item \textbf{Lý thuyết.} Định lý~2.1 của bài báo (phát biểu, giả định và phác thảo chứng minh ở Chương~\ref{ch:theory}) cho chặn sai số xấp xỉ $C\,G^{-4}$ với spline bậc ba; số mũ \emph{không phụ thuộc số chiều đầu vào}, vì spline chỉ dùng để xấp xỉ các hàm một biến.
 \item \textbf{Thực nghiệm.} Hình~3.1 (Mục~3.1, tr.~14) so sánh KAN và MLP trên năm hàm có biểu diễn KAN trơn đã biết. Tác giả báo cáo KAN gần đạt đường lý thuyết $\RMSE \propto P^{-4}$, trong khi MLP giảm chậm hơn cả đường $P^{-4/d}$ theo Sharma và Kaplan~\cite{sharma2020neural} và nhanh chóng chững lại.
 \item \textbf{Kiến trúc đúng cấu trúc còn tổng quát hóa tốt hơn.} Trên chính hàm $\exp(\sin(\pi x)+y^2)$, KAN $[2,1,1]$ đạt test loss thấp hơn KAN $[2,5,1]$ dù ít tham số hơn (Hình~2.3, tr.~9--10).
 \end{itemize}
 
-\paragraph{Điều kiện và giới hạn.} Hằng số $C$ phụ thuộc vào biểu diễn, do đó vẫn có thể phụ thuộc số chiều; tác giả để ngỏ vấn đề này (tr.~7). Định lý là một \emph{chặn xấp xỉ}: nó khẳng định tồn tại một KAN tốt, không bảo đảm LBFGS tìm được KAN đó hay mô hình tổng quát hóa từ 1000 mẫu. Thêm vào đó, Mục~3.1 giả định đã biết trước hình dạng KAN đúng; tác giả tự nêu đây là một lưu ý (đầu Mục~3.2).
+\paragraph{Điều kiện và giới hạn.} Hằng số $C$ phụ thuộc vào biểu diễn, do đó vẫn có thể phụ thuộc số chiều; tác giả để ngỏ vấn đề này (tr.~8). Định lý là một \emph{chặn xấp xỉ}: nó khẳng định tồn tại một KAN tốt, không bảo đảm LBFGS tìm được KAN đó hay mô hình tổng quát hóa từ 1000 mẫu. Thêm vào đó, Mục~3.1 giả định đã biết trước hình dạng KAN đúng; tác giả tự nêu đây là một lưu ý (đầu Mục~3.2).
 
 \paragraph{Bằng chứng của nhóm.} \todo{Sau khi TV4 khóa số liệu: dẫn Hình~\ref{fig:rmse-params} và Bảng~\ref{tab:core-results}. Nêu ở khoảng tham số chung (ví dụ cặp trọng tâm KAN $G=10$ với MLP 45 tham số), mô hình nào có test RMSE thấp hơn, chênh lệch bao nhiêu, qua mấy seed. Nếu KAN không thắng ở một số mức tham số thì ghi đúng như vậy.}
 
@@ -31,7 +31,7 @@ Chương này đánh giá KAN theo hai lớp bằng chứng tách biệt: (i) nh
 \paragraph{Bằng chứng từ tác giả.}
 \begin{itemize}
 \item Mục~2.5.1 đề xuất ba kỹ thuật đơn giản hóa: chính quy hóa thưa (chuẩn $L_1$ và entropy trên độ lớn hàm cạnh), tỉa nút theo ngưỡng, và ký hiệu hóa hàm cạnh.
-\item Mục~4.3 (tr.~22--23), bài toán lý thuyết nút: KAN $[17,1,14]$ với $G=3$, $k=3$ có khoảng $2\times10^2$ tham số đạt độ chính xác test $81{,}6\%$, trong khi MLP 4 lớp, độ rộng 300 của DeepMind có khoảng $3\times10^5$ tham số đạt $78\%$. Chỉ bằng cách tô độ đậm hàm cạnh theo độ lớn, tác giả xác định được ba biến đầu vào quan trọng; huấn luyện lại KAN $[3,1,14]$ trên ba biến này đạt $78{,}2\%$.
+\item Mục~4.3 (tr.~22--23), bài toán lý thuyết nút: KAN $[17,1,14]$ với $G=3$, $k=3$ có khoảng $2\times10^2$ tham số đạt độ chính xác test $81{,}6\%$, trong khi MLP 4 lớp, độ rộng 300 của DeepMind có khoảng $3\times10^5$ tham số đạt $78\%$. Chỉ bằng cách tô độ đậm hàm cạnh theo độ lớn, tác giả xác định được ba biến đầu vào quan trọng; huấn luyện lại KAN $[3,1,14]$ trên ba biến này đạt $78{,}2\%$.\item Lưu ý quan trọng do chính tác giả ghi ở chú thích Bảng~3 (tr.~23): sau khi bản preprint được công bố, một nhóm khác phát hiện MLP chỉ khoảng 60 tham số đã đạt khoảng $80\%$ (kết quả công khai nhưng chưa xuất bản). Vì vậy, so sánh số tham số với MLP của DeepMind \emph{không} đủ để kết luận KAN hiệu quả tham số hơn mọi MLP trên bài toán này; điểm mạnh được giữ ở đây là khả năng đọc ra biến quan trọng từ chính mô hình.
 \end{itemize}
 
 \paragraph{Điều kiện và giới hạn.} Khả năng diễn giải được trình bày qua ví dụ và mang tính định tính; quy trình ký hiệu hóa cần người dùng tương tác và chọn hàm ứng viên. Các ví dụ là bài toán khoa học quy mô nhỏ, chưa phải dữ liệu nhiều chiều hay nhiễu lớn.
