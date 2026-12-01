@@ -1,0 +1,18 @@
+% Tài liệu bàn giao TV2 cho TV3: nội dung dành cho Mục 3.4.
+% Chưa input vào báo cáo; TV3 tự biên tập và chèn bảng khi viết.
+% Nhãn tab:tv3-kan-params sẽ nhận số bảng tự động theo vị trí chèn.
+Với thiết lập của nhóm, chỉ ba loại tensor \texttt{coef}, \texttt{scale\_base} và \texttt{scale\_sp} được huấn luyện. Phép đếm bằng \codepath{count_trainable_params} trong \codepath{Source/src/mlp_baseline.py}, kết hợp \codepath{build_kan} tại commit \texttt{c283c52}, cho~\cite{kanGroupTV2}:
+\[
+P_{\rm coef}=3(G+k),\qquad P=3(G+k)+2\cdot3=3(G+5)\quad(k=3).
+\]
+Danh sách tensor và cách đóng băng các thành phần còn lại được đối chiếu tại Mục~\ref{sec:tv2-implementation}.
+\begin{table}[H]\centering\small
+\caption{Số hệ số và tham số KAN suy ra từ cấu hình; không phải bảng kết quả huấn luyện.}\label{tab:tv3-kan-params}
+\begin{tabular}{@{}rrr@{}}\toprule
+\(G\) & Hệ số spline & Tổng tham số được học\\\midrule
+3 & 18 & 24\\
+5 & 24 & 30\\
+10 & 39 & 45\\
+20 & 69 & 75\\
+50 & 159 & 165\\\bottomrule
+\end{tabular}\end{table}

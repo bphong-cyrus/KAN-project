@@ -18,6 +18,19 @@ Lệnh render Manim / assets & \codepath{manim -qh Manim/scenes/01_problem_mlp.p
 Video / phụ đề / url.txt & \blank\\\bottomrule
 \end{tabularx}\end{table}
 
+\section{Cấu hình và bằng chứng đối chiếu TV2}\label{sec:tv2-evidence}
+Đối chiếu source nhóm tại commit \texttt{c283c52} với \texttt{pykan==0.2.8}, dữ liệu chính dùng miền \([-1,1]^2\), lấy mẫu đều độc lập với seed 42, gồm 1000 mẫu train, 200 validation và 1000 test; không chuẩn hóa đầu vào. Cấu hình nằm tại \codepath{Source/configs/dataset_exp_sin_y2.yaml}.
+
+Quy trình tại \codepath{Source/src/train_grid.py} mặc định tăng lưới nối tiếp \(3\to5\to10\to20\to50\), giữ \(k=3\), không khởi tạo độc lập lại mỗi mức; không regularization và không đọc tập test.
+
+Fixture \codepath{fixtures/tv3_grid_smoke_report.json} chỉ ghi lần chạy phát triển \(G=3\to5\), mỗi mức 2 bước ngoài LBFGS và \texttt{max\_iter=5}, với split ID \codepath{exp_sin_y2_s42_1000_200_1000_9f2a4341} và nhãn code \texttt{e68e80c-dirty}. Validation RMSE lưu trong fixture lần lượt là 0.790570 và 0.733523; đây là số từ log cũ, không phải lần chạy lại tại commit hiện tại. Chưa có test RMSE trong fixture này, nên không dùng nó để kết luận đạt tốc độ \(G^{-4}\), đủ panel so sánh KAN--MLP hoặc đánh giá tổng quát hóa cuối cùng. Các bảng kết quả và phân tích định lượng thuộc Chương~\ref{ch:experiments}.
+
+Nguồn cấu hình là \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/Source/configs/dataset_exp_sin_y2.yaml}{YAML dữ liệu}; nguồn log là \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/fixtures/tv3_grid_smoke_report.json}{fixture JSON} và \codepath{fixtures/tv3_grid_smoke_runs.csv} tại commit đối chiếu~\cite{kanGroupTV2}. Nhãn \texttt{e68e80c-dirty} không xác định đầy đủ các thay đổi chưa commit lúc sinh log.
+
+Ngày 01/12/2026, kiểm tra trực tiếp tập tham số được học tại \(G=3\) cho đúng 24 phần tử thuộc ba loại tensor \texttt{coef}, \texttt{scale\_base}, \texttt{scale\_sp}. Chạy \texttt{pytest} cho kết quả \textbf{4 test đạt, 1 test không đạt}. Test \codepath{test_refinement_independent_of_last_evaluation_and_default_dtype} không đạt kiểm tra tương đồng hệ số sau refine ở dung sai \(10^{-10}\). Vì vậy chưa xác nhận tính độc lập số học của hệ số refine với lần đánh giá trước đó và dtype mặc định. Các kiểm tra về khởi tạo/RNG, đầu vào và lịch lưới còn lại đạt. Số RMSE ở trên vẫn lấy từ fixture cũ, không từ một lần huấn luyện lại.
+
+\input{appendices/tv2_implementation}
+
 \section{Giao diện kết quả tối thiểu}
 \noindent Mỗi dòng CSV là một cấu hình, checkpoint và seed. Mỗi dòng có \codepath{run_id} duy nhất. MLP để trống \codepath{G,k} và lưu \codepath{config_id}, \codepath{activation} để phân biệt các cấu hình cùng kiến trúc. Schema chuẩn 22 cột trong \codepath{results/runs.csv} (đồng bộ với \codepath{results_schema.md}):
 \begin{quote}\small\ttfamily\raggedright
