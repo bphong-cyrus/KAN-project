@@ -7,6 +7,7 @@ __pycache__/
 .venv/
 venv/
 env/
+TV2_KAN/
 
 # Data / temporary split caches
 *.pt
@@ -36,6 +37,7 @@ report/*.lot
 report/*.synctex.gz
 report/main.pdf
 report/Report.pdf
+report/*.xdv
 
 # OS & editor artifacts
 .DS_Store
