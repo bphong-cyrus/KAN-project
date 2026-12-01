@@ -6,15 +6,15 @@
 \begin{table}[htbp]\centering\small
 \caption{Bằng chứng đủ để người khác chạy lại.}\label{tab:reproducibility}
 \begin{tabularx}{\linewidth}{@{}P{42mm}Y@{}}\toprule
-Đường dẫn README Source & \blank\\
-Lệnh tạo môi trường & \blank\\
-Lệnh smoke test & \blank\\
+Đường dẫn README Source & \codepath{Source/README.md}; đặc tả \codepath{experiment_spec.md}, schema \codepath{results_schema.md}\\
+Lệnh tạo môi trường & \codepath{pip install -r Source/requirements.txt} (KAN dùng \codepath{pykan==0.2.8}); Source + Manim: \codepath{pip install -r Manim/requirements.txt}. \todo{Ghi Python, PyTorch, NumPy của lần chạy chính thức.}\\
+Lệnh smoke test & \codepath{pytest -v Source/tests}; \codepath{python Source/scripts/smoke_tv1.py}; \codepath{python -m Source.scripts.check_kan_training}. Lệnh lấy từ README, \todo{người chạy lại ghi kết quả.}\\
 Lệnh chạy panel chính & \blank\\
 Lệnh dựng bảng / hình & \blank\\
 CSV / config / log / checkpoint & \blank\\
 Commit số liệu PDF--video & \blank\\
 Kết quả thử môi trường sạch & \blank\\
-Lệnh render Manim / assets & \blank\\
+Lệnh render Manim / assets & \codepath{manim -qh Manim/scenes/01_problem_mlp.py ProblemAndMLPScene --media_dir Manim/media}; \codepath{manim -qh Manim/scenes/02_kan_spline.py KANSplineScene --media_dir Manim/media}; cần \codepath{latex}, \codepath{dvisvgm}. \todo{Thêm cảnh 3.}\\
 Video / phụ đề / url.txt & \blank\\\bottomrule
 \end{tabularx}\end{table}
 
