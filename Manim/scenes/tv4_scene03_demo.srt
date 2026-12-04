@@ -1,0 +1,94 @@
+1
+00:00:00,000 --> 00:00:07,000
+Sau phần kiến trúc, nhóm so sánh KAN và MLP
+về độ chính xác, dung lượng và chi phí.
+
+2
+00:00:07,000 --> 00:00:15,000
+Đây là bản minh họa bố cục Cảnh 3.
+Các con số chưa phải kết quả thực nghiệm.
+
+3
+00:00:15,000 --> 00:00:24,000
+Bài toán chính là xấp xỉ một hàm hai biến
+trên miền từ âm một đến một.
+
+4
+00:00:24,000 --> 00:00:35,000
+Train dùng để học; validation chọn cấu hình.
+Test đánh giá mẫu mới; RMSE càng thấp càng tốt.
+
+5
+00:00:35,000 --> 00:00:44,000
+Biểu đồ thể hiện test RMSE theo số tham số.
+Số liệu ở đây chỉ để kiểm tra cách trình bày.
+
+6
+00:00:44,000 --> 00:00:54,000
+Mỗi khung so cùng mốc huấn luyện và max_iter,
+đồng thời giữ cùng seed và split tương ứng.
+
+7
+00:00:54,000 --> 00:01:05,000
+Các mức G trong lịch nối tiếp có số bước khác nhau.
+Không coi chúng đều có cùng ngân sách.
+
+8
+00:01:05,000 --> 00:01:14,000
+Cặp trọng tâm dự kiến có cùng 45 tham số
+và cùng mốc 600 outer steps.
+
+9
+00:01:14,000 --> 00:01:20,000
+Một seed không có thanh độ lệch chuẩn.
+SD không tự mang nghĩa khoảng tin cậy 95%.
+
+10
+00:01:20,000 --> 00:01:30,000
+Đường xanh dương là train, xanh ngọc là test.
+Lịch lưới tiếp tục học từ mô hình trước đó.
+
+11
+00:01:30,000 --> 00:01:40,000
+Ở bản chính thức, đường này giữ seed 42
+để không trộn các nhóm lần chạy khác nhau.
+
+12
+00:01:40,000 --> 00:01:50,000
+G và số bước cùng tăng trong lịch nối tiếp.
+Chưa thể tách tác động riêng của G.
+
+13
+00:01:50,000 --> 00:02:02,000
+Ít tham số chưa chắc đồng nghĩa chạy nhanh.
+Số giây trong bản demo cũng là dữ liệu minh họa.
+
+14
+00:02:02,000 --> 00:02:15,000
+Kết quả thật cần đo cùng máy và cùng phạm vi.
+Phải xét cả sai số lẫn chi phí huấn luyện.
+
+15
+00:02:15,000 --> 00:02:27,000
+Bài báo khảo sát năm hàm và lưới tới 1.000.
+Nhóm thiết kế một phiên bản thực nghiệm thu nhỏ.
+
+16
+00:02:27,000 --> 00:02:40,000
+Khác biệt thiết lập giới hạn mức đối chiếu.
+Không gọi đây là tái lập toàn bộ bài báo.
+
+17
+00:02:40,000 --> 00:02:50,000
+Dữ liệu tổng hợp không nhiễu chưa đại diện
+cho mọi dữ liệu thực tế hay bài toán ngoại suy.
+
+18
+00:02:50,000 --> 00:03:00,000
+Cần đủ lần lặp để đánh giá độ biến thiên.
+Chưa đủ căn cứ nói KAN luôn tốt hơn MLP.
+
+19
+00:03:00,000 --> 00:03:10,000
+Khung cảnh đã sẵn sàng nhận CSV chính thức.
+Nhận xét cuối sẽ cập nhật theo kết quả thật.

@@ -1,0 +1,18 @@
+﻿# Locked reduced panel; do not tune using test RMSE.
+threads: 1
+seeds: [42, 43, 44]
+grids: [3, 5, 10, 20, 50]
+k: 3
+steps_per_grid: 200
+max_iter: 20
+checkpoints: [200, 400, 600, 800, 1000]
+mlp_panel: Source/configs/mlp_panel.yaml
+focal_config_id: mlp_d2_w11
+dataset:
+  task: exp_sin_y2
+  n_train: 1000
+  n_val: 200
+  n_test: 1000
+  dtype: float64
+  sampling: uniform
+  normalize_x: false

@@ -70,3 +70,29 @@ File JSON tổng hợp theo `(experiment_id, task, model, config_id, activation,
 ```
 
 Khi `n_seeds == 1`, các trường `*_std` để giá trị `null`. Mọi điểm hiển thị trên báo cáo và video phải truy ngược được về danh sách `run_ids` trong `results/runs.csv`.
+
+## 3. Bản xuất chính thức schema 2.1
+
+`analysis/export_results.py` đã xuất `results/exports/summary.json` phiên
+bản **2.1**. Ví dụ 2.0 ở trên là hợp đồng trước; không đổi JSON chính thức
+về 2.0 chỉ để dùng bộ đọc cũ. Bộ đọc Cảnh 3 hỗ trợ cả hai phiên bản.
+
+Các trường bổ sung/thay đổi ở 2.1:
+
+- `source_csv_sha256`: SHA-256 byte CSV nguồn; `manifest`: đường dẫn
+  manifest đợt chạy. Đường dẫn tính từ gốc repo; bản xuất Windows có dấu `\`.
+- `std_ddof: 1`: SD mẫu. `time_scope` mô tả phạm vi timer; `seed_policy`
+  nêu seed chi phối cả split và khởi tạo, hai mô hình ghép trong mỗi seed.
+- `task` nằm trong **từng điểm** `scaling_points`, không bắt buộc ở top-level.
+  Cảnh 3 hiện chỉ chấp nhận một task thống nhất trong bộ đang trình bày.
+- Mỗi điểm có `seeds`, `split_ids`, `run_ids`, cùng mean/std cho train,
+  validation, test, time và closure. Ánh xạ chính xác seed→split được kiểm
+  qua các raw row `run_ids` trong CSV; không suy đoán từ một split_id chung.
+- Một seed vẫn để std=null; không trộn configuration/activation/budget.
+
+Manifest phải complete và đúng số dòng/commit/split. Với trạng thái Git
+dirty, giữ `source_snapshot.zip` và hash các tệp nguồn; commit base đơn lẻ
+không đủ chứng minh đúng mã đã chạy. Metadata `timing` dùng khi render là
+thông tin chuẩn hóa từ manifest/time_scope, không ghi ngược vào JSON gốc.
+Cùng máy/phạm vi đo chưa có nghĩa đã cách ly tải nền; bộ hiện tại phải
+ghi rõ giới hạn đó khi nhận xét tốc độ.

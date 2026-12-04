@@ -49,3 +49,32 @@ manim -qh Manim/scenes/01_problem_mlp.py ProblemAndMLPScene --media_dir Manim/me
 Đầu ra cuối: `Manim/media/videos/02_kan_spline/1080p60/KANSplineScene.mp4`.
 Ví dụ tăng lưới dùng `3→6→12` để chèn knot chính xác trên lưới lồng nhau;
 lịch thực nghiệm `3→5→10→20→50` vẫn theo đặc tả chung. Video render chưa có audio và chưa nhúng phụ đề.
+
+
+## Cảnh 3: kết quả và giới hạn (TV4)
+
+- `scenes/03_results.py`, class `ResultsScene`: tám đoạn, **190 giây**,
+  đã dựng bản chính thức 1080p60, chưa audio/chưa nhúng phụ đề.
+- Mặc định đọc `results/exports/summary.json` (2.1), kiểm CSV/hash/manifest
+  và snapshot mã nguồn bằng `scenes/results_data.py`; vẫn hỗ trợ schema 2.0.
+- Tổng quan và đường tăng lưới dùng seed 42 cố định. Kết luận trọng tâm
+  dùng đủ ba seed cho cả KAN và MLP tại 45 tham số, 600 outer steps.
+  Thời gian chỉ mô tả đợt chạy có tải nền, không xếp hạng tốc độ tổng quát.
+- `scenes/tv4_scene03_official.srt`: lời đọc/phụ đề nháp cho bản chính thức.
+  `scenes/tv4_scene03_notes.md`: nguồn, timecode, giới hạn và cách bàn giao.
+- `requirements-scene3.txt` cho phép dựng từ kết quả mà không chạy trainer.
+  Thiếu bộ TeX, cảnh dùng SVG toán vector trong `assets/tv4/`.
+- Fixture và `tv4_scene03_demo.srt` chỉ dùng khi bật `KAN_SCENE3_DEMO=1`.
+
+```powershell
+Remove-Item Env:KAN_SCENE3_DEMO -ErrorAction SilentlyContinue
+Remove-Item Env:KAN_SCENE3_QUICK -ErrorAction SilentlyContinue
+Remove-Item Env:KAN_SCENE3_SUMMARY -ErrorAction SilentlyContinue
+.venv/Scripts/python.exe -m manim -qh Manim/scenes/03_results.py ResultsScene --media_dir Manim/media -o ResultsScene_OFFICIAL --disable_caching
+```
+
+Đầu ra: `Manim/media/videos/03_results/1080p60/ResultsScene_OFFICIAL.mp4`.
+Manifest `Manim/media/tv4_scene03_official_manifest.json` lưu hash nguồn,
+run ID, timecode và kiểm vượt khung. Để preview, thay `-qh` bằng `-ql`;
+thêm `KAN_SCENE3_QUICK=1` nếu chỉ cần bản kiểm nhanh 19 giây.
+Thay số liệu phải dựng lại cảnh và cập nhật lời đọc/phụ đề.
