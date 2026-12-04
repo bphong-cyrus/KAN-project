@@ -144,3 +144,23 @@ Tại mốc trọng tâm 600 outer steps, KAN G=10 và MLP `mlp_d2_w11` đều c
 | MLP SiLU `[2,11,1]` | 0.0256041 ± 0.00454025 | 3 |
 
 Đợt chạy này có chênh lệch lớn giữa các seed của KAN và chưa xác nhận ưu thế độ chính xác của KAN ở cặp trọng tâm. Khi viết báo cáo, giữ đầy đủ các seed và giới hạn diễn giải này. Nếu kiểm tra nguyên nhân hoặc thử biến thể, tạo một đợt chạy riêng và chỉ dùng train/validation để tinh chỉnh.
+
+## Hình/bảng Chương 4 và Cảnh 3 (TV4, 04/12/2026)
+
+Hai tệp runner/config thiếu trước đây trong cây main đã khôi phục local
+từ source snapshot, kiểm đúng hash. Các alias `results/runs.csv` và
+`results/summary.json` hiện khớp byte với nguồn official/exports.
+
+```powershell
+.venv/Scripts/python.exe analysis/build_tv4_artifacts.py
+.venv/Scripts/python.exe -m pytest -q Source/tests Manim/tests
+```
+
+Lệnh đầu chỉ đọc bộ kết quả đã kiểm, sinh bốn hình tại `report/figures/tv4/`,
+`report/tables/core_results.tex`, `results/tv4_report_facts.json` và chỉ mục
+run ID/hash `report/figures/tv4/source_index.json`.
+Tổng quan dùng raw seed 42 ở 600 bước; bảng trọng tâm dùng ba seed cùng
+45 tham số/600 bước. Không ghép mean ba seed của KAN với một seed của MLP.
+Lịch G và thời gian dùng seed 42 cố định; thời gian có tải nền chỉ mang
+tính mô tả. Cảnh 3 đọc trực tiếp bản xuất schema 2.1; xem
+[ghi chú cảnh](../Manim/scenes/tv4_scene03_notes.md).

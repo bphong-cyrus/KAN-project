@@ -33,9 +33,9 @@ Các file fixture được thay thế mỗi lần chạy; JSON lưu cấu hình 
 Runner đọc trực tiếp `configs/dataset_exp_sin_y2.yaml` của TV1, không cần
 YAML riêng cho TV3. Lịch lưới và ngân sách lấy từ các đối số dòng lệnh.
 
-Đây là pipeline kiểm tra phần tăng lưới của TV3, chưa phải panel KAN–MLP
-chính thức. Chưa có runner MLP theo checkpoint, lưu trọng số để resume,
-đánh giá test cuối hoặc script tổng hợp biểu đồ.
+Đây là pipeline kiểm tra phần tăng lưới, không phải runner chính thức.
+Runner panel chính thức hiện có tại `scripts/run_official.py`; đọc mục dưới.
+Runner chính thức ghi checkpoint metric nhưng chưa lưu trọng số để resume.
 
 Mã nguồn thực nghiệm cho đồ án KAN. Tham khảo quy ước tham số tại [../experiment_spec.md](../experiment_spec.md) và định dạng log tại [../results_schema.md](../results_schema.md).
 
@@ -119,3 +119,20 @@ dtype mặc định, RNG, thứ tự đánh giá và việc không sinh checkpoi
 - `configs/dataset_{exp_sin_y2,bessel,multiply}.yaml` và `configs/mlp_panel.yaml`
 - `scripts/prepare_data.py` và `scripts/smoke_tv1.py`
 - `tests/test_data.py` và `tests/test_mlp_baseline.py`
+
+## Panel chính thức và khôi phục tệp bàn giao (04/12/2026)
+
+`scripts/run_official.py` và `configs/official_panel.yaml` đã được TV4 khôi
+phục đúng byte từ `results/official/source_snapshot.zip`, kiểm SHA-256 với
+manifest. Chúng là mã TV3 đã bàn giao; lần tích hợp này không huấn luyện lại.
+Đọc [hướng dẫn kết quả](../results/README.md) để biết môi trường thực, seed,
+timing và lệnh tái lập; chọn output mới, giữ nguyên bộ `results/official/`.
+
+```powershell
+python -m Source.scripts.run_official --help
+python -m Source.scripts.run_official --config Source/configs/official_panel.yaml --output results/reproduction
+python analysis/export_results.py --input results/reproduction --output results/reproduction_exports
+```
+
+Để chỉ tạo lại hình/bảng TV4 từ kết quả có sẵn, không chạy mô hình:
+`python analysis/build_tv4_artifacts.py`.

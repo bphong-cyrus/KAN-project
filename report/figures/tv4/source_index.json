@@ -1,0 +1,69 @@
+{
+  "source_csv": "results\\official\\runs.csv",
+  "source_csv_sha256": "d6e97acdd159c4af1514e2b5b7986bac311178093c4ca330380761ed49d59d6b",
+  "summary_sha256": "1872a2751449b3dea8ea27246fa6778d0da62a20b81cb6d9745781454d7ed4a2",
+  "run_manifest": "results\\official\\manifest.json",
+  "std_ddof": 1,
+  "rmse_params": {
+    "detail": "All ten MLP configurations + KAN G=10; seed 42 only, 600 outer steps.",
+    "run_ids": [
+      "kan_d2_w1_seq_g10_s42_step600",
+      "mlp_d2_w11_g_s42_step600",
+      "mlp_d2_w19_g_s42_step600",
+      "mlp_d2_w41_g_s42_step600",
+      "mlp_d2_w6_g_s42_step600",
+      "mlp_d3_w11_g_s42_step600",
+      "mlp_d3_w20_g_s42_step600",
+      "mlp_d4_w24_g_s42_step600",
+      "mlp_d4_w32_g_s42_step600",
+      "mlp_tanh_d2_w11_g_s42_step600",
+      "mlp_tanh_d3_w11_g_s42_step600"
+    ]
+  },
+  "rmse_grid": {
+    "detail": "Raw seed 42 at every G; G and cumulative training budget both change.",
+    "run_ids": [
+      "kan_d2_w1_seq_g10_s42_step600",
+      "kan_d2_w1_seq_g20_s42_step800",
+      "kan_d2_w1_seq_g3_s42_step200",
+      "kan_d2_w1_seq_g50_s42_step1000",
+      "kan_d2_w1_seq_g5_s42_step400"
+    ]
+  },
+  "rmse_time": {
+    "detail": "Same CPU/timer scope; descriptive runtime, not an isolated-load benchmark.",
+    "run_ids": [
+      "kan_d2_w1_seq_g10_s42_step600",
+      "kan_d2_w1_seq_g20_s42_step800",
+      "kan_d2_w1_seq_g3_s42_step200",
+      "kan_d2_w1_seq_g50_s42_step1000",
+      "kan_d2_w1_seq_g5_s42_step400",
+      "mlp_d2_w11_g_s42_step1000",
+      "mlp_d2_w11_g_s42_step200",
+      "mlp_d2_w11_g_s42_step400",
+      "mlp_d2_w11_g_s42_step600",
+      "mlp_d2_w11_g_s42_step800"
+    ]
+  },
+  "seed_variability": {
+    "detail": "Three raw paired seeds; retain favorable and unfavorable KAN outcomes.",
+    "run_ids": [
+      "kan_d2_w1_seq_g10_s42_step600",
+      "kan_d2_w1_seq_g10_s43_step600",
+      "kan_d2_w1_seq_g10_s44_step600",
+      "mlp_d2_w11_g_s42_step600",
+      "mlp_d2_w11_g_s43_step600",
+      "mlp_d2_w11_g_s44_step600"
+    ]
+  },
+  "core_results": {
+    "run_ids": [
+      "kan_d2_w1_seq_g10_s42_step600",
+      "kan_d2_w1_seq_g10_s43_step600",
+      "kan_d2_w1_seq_g10_s44_step600",
+      "mlp_d2_w11_g_s42_step600",
+      "mlp_d2_w11_g_s43_step600",
+      "mlp_d2_w11_g_s44_step600"
+    ]
+  }
+}

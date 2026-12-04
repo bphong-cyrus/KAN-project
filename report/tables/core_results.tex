@@ -1,16 +1,8 @@
-% TV4 cập nhật từ CSV thật; không điền số ví dụ vào bản nộp.
-\begin{table}[htbp]\centering\scriptsize
-\caption{Khung kết quả panel chính; các ô trống chưa phải kết quả. Thêm hàng khi có cấu hình/seed thật.}\label{tab:core-results}
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\linewidth}{@{}lP{18mm}P{13mm}YYYYY@{}}\toprule
-\textbf{Model} & \textbf{Kiến trúc} & $G/k$ & \textbf{Params} & \textbf{Seed(s)} & \textbf{Test RMSE} & \textbf{Giây} & \textbf{Run ID(s)}\\\midrule
-KAN & $[2,1,1]$ & \blank & \blank & \blank & \blank & \blank & \blank\\
-KAN & $[2,1,1]$ & \blank & \blank & \blank & \blank & \blank & \blank\\
-KAN & $[2,1,1]$ & \blank & \blank & \blank & \blank & \blank & \blank\\
-KAN & $[2,1,1]$ & \blank & \blank & \blank & \blank & \blank & \blank\\
-MLP & \blank & -- & \blank & \blank & \blank & \blank & \blank\\
-MLP & \blank & -- & \blank & \blank & \blank & \blank & \blank\\
-MLP & \blank & -- & \blank & \blank & \blank & \blank & \blank\\
-MLP & \blank & -- & \blank & \blank & \blank & \blank & \blank\\\bottomrule
-\end{tabularx}
+\begin{table}[htbp]\centering\small
+\caption{Cặp trọng tâm: 45 tham số, 600 outer steps, max\_iter=20. Trung bình và SD mẫu qua seed 42/43/44; thời gian chỉ mô tả lần chạy có tải nền.}\label{tab:core-results}
+\begin{tabularx}{\linewidth}{@{}P{33mm}rrrYr@{}}\toprule
+\textbf{Mô hình} & \textbf{Params} & \textbf{Seed} & \textbf{Train RMSE} & \textbf{Test RMSE $\pm$ SD} & \textbf{Giây}\\\midrule
+KAN $[2,1,1]$, $G=10$ & 45 & 3 & 0.316646 & $0.361543 \pm 0.308396$ & 90.09\\
+MLP SiLU $[2,11,1]$ & 45 & 3 & 0.0232905 & $0.0256041 \pm 0.00454025$ & 70.54\\
+\bottomrule\end{tabularx}
 \end{table}
