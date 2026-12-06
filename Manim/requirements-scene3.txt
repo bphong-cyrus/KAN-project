@@ -1,0 +1,5 @@
+# Scene 3 only reads JSON/CSV; it does not import the training pipeline.
+manim==0.19.1
+numpy==2.1.3
+# Only needed to regenerate the two fallback mathematical SVG assets.
+matplotlib==3.10.7

@@ -72,9 +72,9 @@ Phương trình trên là dạng thực nghiệm của bài toán chuyển lư�
 Bình phương tối thiểu giữ gần đúng giá trị hàm tại các điểm dùng để chuyển biểu diễn. Sai khác còn phụ thuộc cơ sở mới, phân bố điểm khớp và điều kiện số của hệ tuyến tính. Tăng $G$ do đó mở rộng khả năng biểu diễn; sai số sau huấn luyện cải thiện đến đâu vẫn phụ thuộc dữ liệu và quá trình tối ưu.
 
 \subsection{Lịch nối tiếp và cách diễn giải kết quả}
-Thiết kế thực nghiệm thu gọn của nhóm dùng KAN $[2,1,1]$, spline bậc ba và năm mức lưới. Mỗi mức sử dụng 200 lần gọi LBFGS; MLP được huấn luyện liên tục và đánh giá tại các mốc tích lũy tương ứng. Lịch này giữ ý tưởng tăng độ phân giải theo giai đoạn của bài báo, nhưng dừng ở $G=50$ thay vì tiếp tục tới $100,200,500,1000$~\cite{liu2025kan}.
+Panel thực nghiệm thu gọn đã chạy của nhóm dùng KAN $[2,1,1]$, spline bậc ba và năm mức lưới. Mỗi mức sử dụng 200 lần gọi LBFGS; MLP được huấn luyện liên tục và đánh giá tại các mốc tích lũy tương ứng. Lịch này giữ ý tưởng tăng độ phân giải theo giai đoạn của bài báo, nhưng dừng ở $G=50$ thay vì tiếp tục tới $100,200,500,1000$~\cite{liu2025kan}.
 \begin{table}[htbp]\centering\small
-\caption{Lịch huấn luyện đề xuất cho panel thu gọn; đây là cấu hình thiết kế, không phải bảng kết quả.}\label{tab:grid-schedule}
+\caption{Lịch huấn luyện của panel thu gọn đã thực hiện; sai số được trình bày ở Chương~\ref{ch:experiments}.}\label{tab:grid-schedule}
 \begin{tabularx}{\linewidth}{@{}lYYYY@{}}\toprule
 \textbf{Mốc} & $G$ & \textbf{Gọi tại mức} & \textbf{Gọi tích lũy} & \textbf{Tham số KAN}\\\midrule
 1 & 3  & 200 & 200  & 24\\
@@ -134,11 +134,11 @@ Lan truyền & Tensor cơ sở, phép co hệ số và activation. & Chi phí t�
 LBFGS & Số lần đánh giá closure và tối đa $h$ cặp lịch sử. & Bộ nhớ lịch sử có bậc $O(hP)$.\\
 Chuyển lưới & Dựng cơ sở mới và giải least squares. & Tạo chi phí bổ sung giữa hai giai đoạn tối ưu.\\\bottomrule
 \end{tabularx}\end{table}
-Thời gian tại mỗi mốc của lịch nối tiếp là thời gian tích lũy đến mốc đó. Phạm vi đo cần nêu rõ có tính chi phí chuyển lưới hay không. Ngoài $8P$ byte lưu tham số float64, mô hình còn dùng bộ nhớ cho gradient, trạng thái optimizer và activation phục vụ lan truyền ngược. Vì vậy, số tham số ít hơn chưa đủ để xác định lợi ích tính toán nếu thiếu phép đo thời gian và bộ nhớ.
+Thời gian tại mỗi mốc của lịch nối tiếp là thời gian tích lũy đến mốc đó. Trong runner chính thức, khoảng đo gồm tạo optimizer, tối ưu, đánh giá train/validation và chuyển lưới; khởi tạo model/dữ liệu, đánh giá test, ghi tệp và ghi log nằm ngoài khoảng đo. Ngoài $8P$ byte lưu tham số float64, mô hình còn dùng bộ nhớ cho gradient, trạng thái optimizer và activation phục vụ lan truyền ngược. Vì vậy, số tham số ít hơn chưa đủ để xác định lợi ích tính toán nếu thiếu phép đo thời gian và bộ nhớ.
 
 \section{Đối chiếu phương pháp với mã nguồn}
 \label{sec:tv3-implementation}
-Phần đối chiếu sử dụng pykan 0.2.8~\cite{pykan028} và PyTorch 2.5.1. Mã nguồn nhóm được khảo sát tại commit \codepath{e68e80c}. Bảng~\ref{tab:code-mapping} chỉ ra hàm thực hiện từng phép biến đổi và ảnh hưởng của các lựa chọn cài đặt. Phiên bản đầy đủ, cấu hình kiểm tra và thông tin đối chiếu mã nguồn nằm ở Phụ lục~\ref{sec:tv3-repro-details}.
+Phần đối chiếu sử dụng pykan 0.2.8~\cite{pykan028} và PyTorch 2.5.1. Adapter và đoạn trích kiểm tra nhanh được đối chiếu tại commit \codepath{e68e80c}; runner chính thức được đối chiếu thêm với mã và snapshot của bộ kết quả~\cite{kanproject2026officialtv4}. Hàm \codepath{fit} ở dòng 47 của \codepath{Source/scripts/run_official.py} thực hiện vòng tối ưu chính thức và lưu metric tại các mốc. Bảng~\ref{tab:code-mapping} chỉ ra hàm thực hiện từng phép biến đổi và ảnh hưởng của các lựa chọn cài đặt. Phiên bản đầy đủ, cấu hình kiểm tra và thông tin đối chiếu mã nguồn nằm ở Phụ lục~\ref{sec:tv3-repro-details}.
 \begin{table}[htbp]\centering\footnotesize
 \caption{Ánh xạ cơ chế KAN sang cài đặt. Dòng code ứng với phiên bản nêu trong phần đối chiếu.}\label{tab:code-mapping}
 \begin{tabularx}{\linewidth}{@{}P{22mm}P{44mm}YY@{}}\toprule
@@ -148,7 +148,7 @@ Hàm cạnh & \codepath{spline.py}, \codepath{B_batch} dòng 4; \codepath{coef2c
 Mở rộng lưới & \codepath{Source/src/kan_model.py}, \codepath{refine_kan}, dòng 64; \codepath{MultKAN.py}, \codepath{refine}, dòng 437 & Model mới và chuyển biểu diễn. & Tập tham số mới kéo theo việc khởi tạo lại optimizer.\\
 Chuyển hệ số & \codepath{spline.py}, \codepath{curve2coef}, dòng 81 & Giải least squares bằng \codepath{lstsq}. & Kế thừa gần đúng hàm ở mức lưới trước.\\
 Regularization / pruning & \codepath{MultKAN.py}, \codepath{reg} dòng 1309; \codepath{prune_node} dòng 1608 & Metric hoạt động và điểm attribution. & Metric cụ thể quyết định penalty và mạng con.\\
-Loss / optimizer & \codepath{Source/scripts/smoke_tv1.py}, dòng 291--313 & MSE, closure và lan truyền ngược. & Bộ đếm closure phản ánh số lần đánh giá thực.\\\bottomrule
+Loss / optimizer & \codepath{Source/scripts/run_official.py}, \codepath{fit}, dòng 47 & MSE, closure và lan truyền ngược. & Bộ đếm closure phản ánh số lần đánh giá thực.\\\bottomrule
 \end{tabularx}\end{table}
 
 \subsection{Chuyển lưới trong cài đặt}
@@ -171,4 +171,4 @@ Dòng 291--299 xác định optimizer và các điều kiện dừng. Trong mỗ
 \subsection{Phạm vi xác nhận của cài đặt}
 Bộ kiểm tra hiện có ghi nhận 21 test đạt ở các module dữ liệu, MLP và KAN. Kiểm tra riêng KAN xác nhận lan truyền thuận/ngược cho giá trị hữu hạn tại năm mức lưới, với số tham số khớp Bảng~\ref{tab:grid-schedule}. Các kết quả này xác nhận cài đặt và phép chuyển biểu diễn nhất quán với thiết kế.
 
-Tại mốc khảo sát, nhóm chưa có log chính thức cho huấn luyện panel đầy đủ, đối chứng lưới cố định, đo thời gian/bộ nhớ hay đánh giá regularization/pruning. Bảng CSV kết quả vẫn chỉ có tiêu đề. Lịch huấn luyện và các cặp so sánh trong chương là thiết kế thực nghiệm; công thức chi phí được phân tích từ cài đặt. Chương~\ref{ch:experiments} sẽ đánh giá độ chính xác, khả năng tổng quát hóa và hiệu quả tính toán khi có số liệu tương ứng.
+Bộ kết quả chính thức đã hoàn tất với 75 checkpoint metric, gồm 15 KAN và 60 MLP, được tổng hợp thành 55 nhóm thống kê~\cite{kanproject2026officialtv4}. Các mốc KAN được chạy với ba seed; MLP chạy đủ 10 cấu hình ở seed 42 và lặp thêm hai seed cho cấu hình trọng tâm. TV1 đã đối chiếu lại panel từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Chương~\ref{ch:experiments} trình bày sai số và thời gian của bộ dữ liệu này. Đối chứng lưới cố định, peak bộ nhớ và tác động của regularization/pruning vẫn chưa có phép đo; runner cũng chưa lưu trọng số để tiếp tục huấn luyện.

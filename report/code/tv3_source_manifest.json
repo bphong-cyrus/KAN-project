@@ -97,5 +97,14 @@
       "engine": "XeLaTeX + BibTeX + XeLaTeX twice",
       "outcome": "All commands exited 0; report/Report.pdf generated"
     }
+  },
+  "integration_verification": {
+    "checked_date": "2026-12-07",
+    "merged_main_commit": "6e7774c3573a8f4bba4fb65596502f4b52ca6f44",
+    "test_command": "python -m pytest -q Source/tests Manim/tests",
+    "test_outcome": "50 passed in 46.93s",
+    "official_evidence": "Existing results/official/runs.csv and manifest.json; no official training rerun in this integration check",
+    "checkpoint_rows": 75,
+    "summary_groups": 55
   }
 }

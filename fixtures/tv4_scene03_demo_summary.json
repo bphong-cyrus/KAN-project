@@ -1,0 +1,541 @@
+{
+  "schema_version": "2.0",
+  "is_demo_fixture": true,
+  "generated_at": "2026-11-30T00:00:00Z",
+  "source_csv": null,
+  "code_commit": "DEMO_NOT_AN_EXPERIMENT",
+  "task": "exp_sin_y2",
+  "split_id": "demo_only",
+  "note": "Invented layout fixture. Not trained, measured or paper results. Must never enter results/.",
+  "timing": {
+    "comparable": false
+  },
+  "scaling_points": [
+    {
+      "model": "KAN",
+      "experiment_id": "kan_grid_extension",
+      "config_id": "kan_d2_w1_seq",
+      "activation": null,
+      "architecture": "[2, 1, 1]",
+      "G": 3,
+      "k": 3,
+      "steps": 200,
+      "max_iter": 20,
+      "params": 24,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.55,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.62,
+      "test_rmse_std": null,
+      "time_s_mean": 4.0,
+      "run_ids": [
+        "demo_kan_g3_step200"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w6",
+      "activation": "silu",
+      "architecture": "[2, 6, 1]",
+      "G": null,
+      "k": null,
+      "steps": 200,
+      "max_iter": 20,
+      "params": 25,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.7,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.7,
+      "test_rmse_std": null,
+      "time_s_mean": 1.3,
+      "run_ids": [
+        "demo_mlp_d2_w6_step200"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w11",
+      "activation": "silu",
+      "architecture": "[2, 11, 1]",
+      "G": null,
+      "k": null,
+      "steps": 200,
+      "max_iter": 20,
+      "params": 45,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.45,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.45,
+      "test_rmse_std": null,
+      "time_s_mean": 1.55,
+      "run_ids": [
+        "demo_mlp_d2_w11_step200"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w19",
+      "activation": "silu",
+      "architecture": "[2, 19, 1]",
+      "G": null,
+      "k": null,
+      "steps": 200,
+      "max_iter": 20,
+      "params": 77,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.3,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.3,
+      "test_rmse_std": null,
+      "time_s_mean": 1.95,
+      "run_ids": [
+        "demo_mlp_d2_w19_step200"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w41",
+      "activation": "silu",
+      "architecture": "[2, 41, 1]",
+      "G": null,
+      "k": null,
+      "steps": 200,
+      "max_iter": 20,
+      "params": 165,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.2,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.2,
+      "test_rmse_std": null,
+      "time_s_mean": 3.05,
+      "run_ids": [
+        "demo_mlp_d2_w41_step200"
+      ]
+    },
+    {
+      "model": "KAN",
+      "experiment_id": "kan_grid_extension",
+      "config_id": "kan_d2_w1_seq",
+      "activation": null,
+      "architecture": "[2, 1, 1]",
+      "G": 5,
+      "k": 3,
+      "steps": 400,
+      "max_iter": 20,
+      "params": 30,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.3,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.36,
+      "test_rmse_std": null,
+      "time_s_mean": 8.0,
+      "run_ids": [
+        "demo_kan_g5_step400"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w6",
+      "activation": "silu",
+      "architecture": "[2, 6, 1]",
+      "G": null,
+      "k": null,
+      "steps": 400,
+      "max_iter": 20,
+      "params": 25,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.35,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.4949747468305832,
+      "test_rmse_std": null,
+      "time_s_mean": 2.6,
+      "run_ids": [
+        "demo_mlp_d2_w6_step400"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w11",
+      "activation": "silu",
+      "architecture": "[2, 11, 1]",
+      "G": null,
+      "k": null,
+      "steps": 400,
+      "max_iter": 20,
+      "params": 45,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.225,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.31819805153394637,
+      "test_rmse_std": null,
+      "time_s_mean": 3.1,
+      "run_ids": [
+        "demo_mlp_d2_w11_step400"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w19",
+      "activation": "silu",
+      "architecture": "[2, 19, 1]",
+      "G": null,
+      "k": null,
+      "steps": 400,
+      "max_iter": 20,
+      "params": 77,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.15,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.21213203435596423,
+      "test_rmse_std": null,
+      "time_s_mean": 3.9,
+      "run_ids": [
+        "demo_mlp_d2_w19_step400"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w41",
+      "activation": "silu",
+      "architecture": "[2, 41, 1]",
+      "G": null,
+      "k": null,
+      "steps": 400,
+      "max_iter": 20,
+      "params": 165,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.1,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.1414213562373095,
+      "test_rmse_std": null,
+      "time_s_mean": 6.1,
+      "run_ids": [
+        "demo_mlp_d2_w41_step400"
+      ]
+    },
+    {
+      "model": "KAN",
+      "experiment_id": "kan_grid_extension",
+      "config_id": "kan_d2_w1_seq",
+      "activation": null,
+      "architecture": "[2, 1, 1]",
+      "G": 10,
+      "k": 3,
+      "steps": 600,
+      "max_iter": 20,
+      "params": 45,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.18,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.24,
+      "test_rmse_std": null,
+      "time_s_mean": 12.0,
+      "run_ids": [
+        "demo_kan_g10_step600"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w6",
+      "activation": "silu",
+      "architecture": "[2, 6, 1]",
+      "G": null,
+      "k": null,
+      "steps": 600,
+      "max_iter": 20,
+      "params": 25,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.2333333333333333,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.40414518843273806,
+      "test_rmse_std": null,
+      "time_s_mean": 3.9000000000000004,
+      "run_ids": [
+        "demo_mlp_d2_w6_step600"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w11",
+      "activation": "silu",
+      "architecture": "[2, 11, 1]",
+      "G": null,
+      "k": null,
+      "steps": 600,
+      "max_iter": 20,
+      "params": 45,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.15,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.2598076211353316,
+      "test_rmse_std": null,
+      "time_s_mean": 4.65,
+      "run_ids": [
+        "demo_mlp_d2_w11_step600"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w19",
+      "activation": "silu",
+      "architecture": "[2, 19, 1]",
+      "G": null,
+      "k": null,
+      "steps": 600,
+      "max_iter": 20,
+      "params": 77,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.09999999999999999,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.17320508075688773,
+      "test_rmse_std": null,
+      "time_s_mean": 5.85,
+      "run_ids": [
+        "demo_mlp_d2_w19_step600"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w41",
+      "activation": "silu",
+      "architecture": "[2, 41, 1]",
+      "G": null,
+      "k": null,
+      "steps": 600,
+      "max_iter": 20,
+      "params": 165,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.06666666666666667,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.11547005383792516,
+      "test_rmse_std": null,
+      "time_s_mean": 9.149999999999999,
+      "run_ids": [
+        "demo_mlp_d2_w41_step600"
+      ]
+    },
+    {
+      "model": "KAN",
+      "experiment_id": "kan_grid_extension",
+      "config_id": "kan_d2_w1_seq",
+      "activation": null,
+      "architecture": "[2, 1, 1]",
+      "G": 20,
+      "k": 3,
+      "steps": 800,
+      "max_iter": 20,
+      "params": 75,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.12,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.2,
+      "test_rmse_std": null,
+      "time_s_mean": 16.0,
+      "run_ids": [
+        "demo_kan_g20_step800"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w6",
+      "activation": "silu",
+      "architecture": "[2, 6, 1]",
+      "G": null,
+      "k": null,
+      "steps": 800,
+      "max_iter": 20,
+      "params": 25,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.175,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.35,
+      "test_rmse_std": null,
+      "time_s_mean": 5.2,
+      "run_ids": [
+        "demo_mlp_d2_w6_step800"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w11",
+      "activation": "silu",
+      "architecture": "[2, 11, 1]",
+      "G": null,
+      "k": null,
+      "steps": 800,
+      "max_iter": 20,
+      "params": 45,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.1125,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.225,
+      "test_rmse_std": null,
+      "time_s_mean": 6.2,
+      "run_ids": [
+        "demo_mlp_d2_w11_step800"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w19",
+      "activation": "silu",
+      "architecture": "[2, 19, 1]",
+      "G": null,
+      "k": null,
+      "steps": 800,
+      "max_iter": 20,
+      "params": 77,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.075,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.15,
+      "test_rmse_std": null,
+      "time_s_mean": 7.8,
+      "run_ids": [
+        "demo_mlp_d2_w19_step800"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w41",
+      "activation": "silu",
+      "architecture": "[2, 41, 1]",
+      "G": null,
+      "k": null,
+      "steps": 800,
+      "max_iter": 20,
+      "params": 165,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.05,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.1,
+      "test_rmse_std": null,
+      "time_s_mean": 12.2,
+      "run_ids": [
+        "demo_mlp_d2_w41_step800"
+      ]
+    },
+    {
+      "model": "KAN",
+      "experiment_id": "kan_grid_extension",
+      "config_id": "kan_d2_w1_seq",
+      "activation": null,
+      "architecture": "[2, 1, 1]",
+      "G": 50,
+      "k": 3,
+      "steps": 1000,
+      "max_iter": 20,
+      "params": 165,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.09,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.22,
+      "test_rmse_std": null,
+      "time_s_mean": 20.0,
+      "run_ids": [
+        "demo_kan_g50_step1000"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w6",
+      "activation": "silu",
+      "architecture": "[2, 6, 1]",
+      "G": null,
+      "k": null,
+      "steps": 1000,
+      "max_iter": 20,
+      "params": 25,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.13999999999999999,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.3130495168499705,
+      "test_rmse_std": null,
+      "time_s_mean": 6.5,
+      "run_ids": [
+        "demo_mlp_d2_w6_step1000"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w11",
+      "activation": "silu",
+      "architecture": "[2, 11, 1]",
+      "G": null,
+      "k": null,
+      "steps": 1000,
+      "max_iter": 20,
+      "params": 45,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.09,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.20124611797498107,
+      "test_rmse_std": null,
+      "time_s_mean": 7.75,
+      "run_ids": [
+        "demo_mlp_d2_w11_step1000"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w19",
+      "activation": "silu",
+      "architecture": "[2, 19, 1]",
+      "G": null,
+      "k": null,
+      "steps": 1000,
+      "max_iter": 20,
+      "params": 77,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.06,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.13416407864998736,
+      "test_rmse_std": null,
+      "time_s_mean": 9.75,
+      "run_ids": [
+        "demo_mlp_d2_w19_step1000"
+      ]
+    },
+    {
+      "model": "MLP",
+      "experiment_id": "core_panel_mlp",
+      "config_id": "mlp_d2_w41",
+      "activation": "silu",
+      "architecture": "[2, 41, 1]",
+      "G": null,
+      "k": null,
+      "steps": 1000,
+      "max_iter": 20,
+      "params": 165,
+      "n_seeds": 1,
+      "train_rmse_mean": 0.04,
+      "train_rmse_std": null,
+      "test_rmse_mean": 0.08944271909999159,
+      "test_rmse_std": null,
+      "time_s_mean": 15.25,
+      "run_ids": [
+        "demo_mlp_d2_w41_step1000"
+      ]
+    }
+  ],
+  "grid_extension_curve": []
+}

@@ -1,59 +1,285 @@
-% TV2 viết; phối hợp TV3 kiểm công thức và cài đặt.
-\chapter{Cơ sở lý thuyết và kiến trúc KAN}
-\label{ch:theory}
+% TV2: ghép bản riêng, đối chiếu source nhóm c283c52 và pykan 0.2.8.
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\chapter{Cơ sở lý thuyết và kiến trúc KAN}\label{ch:theory}
 \owner{TV2 -- \MemberTwo}{TV1 và TV3}
 
-\section{Hệ ký hiệu thống nhất}
-\begin{table}[htbp]\centering\small
-\caption{Ký hiệu dùng chung trong báo cáo, mã nguồn và video.}\label{tab:notation}
-\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
-\textbf{Ký hiệu} & \textbf{Ý nghĩa}\\\midrule
-$\ell$, $L$ & Chỉ số lớp và số lớp biến đổi.\\
-$n_\ell$, $N$ & Độ rộng lớp $\ell$; $N$ dùng trong giả định các lớp cùng độ rộng.\\
-$x_i^{(\ell)}$ & Tín hiệu nút $i$ tại lớp $\ell$.\\
-$\phi_{\ell,j,i}$ & Hàm một biến học được trên cạnh $i\to j$.\\
-$G$, $k$ & Số khoảng lưới và bậc spline; lưới cơ bản có $G+1$ điểm.\\
-$B_r$, $c_r$ & Hàm cơ sở B-spline thứ $r$ và hệ số spline.\\
-$B$, $E$ & Batch size và tổng số cạnh $E=\sum_\ell n_\ell n_{\ell+1}$.\\
-$P$, $\theta$ & Số tham số được học và tập tham số mô hình.\\\bottomrule
-\end{tabularx}\end{table}
-\writingnote{Bổ sung miền/chỉ số còn thiếu ngay khi viết công thức. Phân biệt số khoảng, số nút và knot mở rộng ở biên theo cài đặt thực tế.}
+\section{Hệ ký hiệu thống nhất}\label{hux1ec7-kuxfd-hiux1ec7u-thux1ed1ng-nhux1ea5t}
 
-\section{Từ MLP đến lớp KAN}
-Công thức khởi đầu theo kế hoạch và bài báo\cite{liu2025kan}:
+Xét mô hình xấp xỉ hàm \(f:\Omega\subset\mathbb{R}^{d}\to\mathbb{R}\) từ các cặp dữ liệu đầu vào--đầu ra. Một KAN có kiến trúc \([n_0,n_1,\ldots,n_L]\), trong đó \(n_0=d\), \(n_L=1\) đối với bài toán hồi quy vô hướng và \(L\) là số lớp biến đổi. Các ký hiệu được sử dụng như sau.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.26\linewidth}
+  >{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\caption{Ký hiệu dùng chung cho phần lý thuyết KAN.}\label{tab:notation}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ký hiệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ý nghĩa
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Ký hiệu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ý nghĩa
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\ell=0,\ldots,L-1\) & Chỉ số lớp biến đổi; lớp này nhận tín hiệu ở tầng nút \(\ell\) và trả tín hiệu ở tầng nút \(\ell+1\). \\
+\(n_\ell\) & Số nút tại tầng \(\ell\); \(N\) chỉ được dùng khi giả định mọi tầng có cùng độ rộng. \\
+\(x_i^{(\ell)}\) & Giá trị tại nút \(i\) của tầng \(\ell\), với \(i=1,\ldots,n_\ell\). \\
+\(\phi_{\ell,j,i}:\mathbb{R}\to\mathbb{R}\) & Hàm một biến trên cạnh từ nút \(i\) ở tầng \(\ell\) đến nút \(j\) ở tầng \(\ell+1\). \\
+\(\Phi_\ell:\mathbb{R}^{n_\ell}\to\mathbb{R}^{n_{\ell+1}}\) & Ánh xạ của toàn bộ lớp KAN thứ \(\ell\). \\
+\(G\), \(k\) & Số khoảng của lưới cơ bản và bậc đa thức spline; \(k=3\) tương ứng spline bậc ba. \\
+\(t_r\), \(B_{r,k}\), \(c_r\) & Knot, hàm cơ sở B-spline bậc \(k\) và hệ số của cơ sở đó. \\
+\(w_b\), \(w_s\) & Hệ số điều chỉnh nhánh cơ sở và nhánh spline của một cạnh. \\
+\(B\), \(E\) & Kích thước batch và tổng số cạnh, \(E=\sum_{\ell=0}^{L-1}n_\ell n_{\ell+1}\). \\
+\(\theta\), \(P\) & Tập tham số mô hình và tổng số phần tử tham số được huấn luyện. \\
+\end{longtable}
+
+Theo quy ước này, \(G\) khoảng tương ứng \(G+1\) điểm lưới cơ bản. Số knot dùng để tính B-spline còn phụ thuộc cách xử lý biên; vì vậy không đồng nhất số khoảng, số điểm lưới, số knot mở rộng và số hệ số spline. Bài báo dùng từ \emph{order} cho \(k\), còn trong báo cáo này gọi \(k\) là bậc đa thức để thống nhất với trường hợp cubic \(k=3\).
+
+\section{Từ MLP đến lớp KAN}\label{tux1eeb-mlp-ux111ux1ebfn-lux1edbp-kan}
+
+\subsection{Phép biến đổi trên cạnh và phép cộng tại nút}\label{phuxe9p-biux1ebfn-ux111ux1ed5i-truxean-cux1ea1nh-vuxe0-phuxe9p-cux1ed9ng-tux1ea1i-nuxfat}
+
+Một lớp ẩn MLP thông thường thực hiện
+
+\[
+x_j^{(\ell+1)}=\sigma\!\left(\sum_{i=1}^{n_\ell}W_{\ell,j,i}x_i^{(\ell)}+b_{\ell,j}\right),
+\]
+
+trong đó \(W_{\ell,j,i}\) và \(b_{\ell,j}\) là tham số học được, còn \(\sigma\) thường là một hàm phi tuyến có dạng cố định. Với hồi quy, tầng đầu ra có thể dùng ánh xạ tuyến tính.
+
+KAN thay phép nhân vô hướng trên từng cạnh bằng một hàm một biến có thể học. Tín hiệu sau khi đi qua cạnh \((\ell,i)\to(\ell+1,j)\) là
+
+\[
+\widetilde{x}_{\ell,j,i}=\phi_{\ell,j,i}\!\left(x_i^{(\ell)}\right).
+\]
+
+Nút đích cộng các tín hiệu đi vào:
+
 \begin{equation}\label{eq:kan-layer}
-x_j^{(\ell+1)}=\sum_{i=1}^{n_\ell}\phi_{\ell,j,i}\!\left(x_i^{(\ell)}\right).
+x_j^{(\ell+1)}=\sum_{i=1}^{n_\ell}\widetilde{x}_{\ell,j,i}
+=\sum_{i=1}^{n_\ell}\phi_{\ell,j,i}\!\left(x_i^{(\ell)}\right),
+\qquad j=1,\ldots,n_{\ell+1}.
 \end{equation}
-Mỗi cạnh biến đổi một tín hiệu đầu vào bằng một hàm một biến; nút tiếp theo cộng các tín hiệu đó.
-\todo{Giải thích kiến trúc nhiều lớp, chiều tensor, sự khác biệt với MLP và một ví dụ forward tính tay.}
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
- \node[circle,draw=ReportBlue,minimum size=9mm] (x1) at (0,1) {$x_1$};
- \node[circle,draw=ReportBlue,minimum size=9mm] (x2) at (0,-1) {$x_2$};
- \node[circle,draw=ReportBlue,minimum size=10mm] (s) at (4,0) {$\sum$};
- \node[circle,draw=ReportBlue,minimum size=10mm] (o) at (7,0) {$\sum$};
- \draw[->,thick] (x1)--node[above,sloped] {$\phi_{0,1,1}$} (s);
- \draw[->,thick] (x2)--node[below,sloped] {$\phi_{0,1,2}$} (s);
- \draw[->,thick] (s)--node[above] {$\phi_{1,1,1}$} (o);
- \node[below=7mm of s] {$h=\phi_{0,1,1}(x_1)+\phi_{0,1,2}(x_2)$};
- \node[above=6mm of o] {$\hat y=\phi_{1,1,1}(h)$};
-\end{tikzpicture}
-\caption{Sơ đồ minh họa KAN $[2,1,1]$ tự dựng từ công thức lớp; nút cộng nhận tín hiệu sau biến đổi trên cạnh.}\label{fig:kan-architecture}
+
+Đây là công thức lớp KAN ở phương trình (2.5) của bài báo \cite{liu2025kan}. Trong mô tả này, nút không áp dụng thêm một hàm kích hoạt sau phép cộng; phi tuyến nằm trong các hàm trên cạnh. Cùng một đầu vào \(x_i^{(\ell)}\) có thể được biến đổi khác nhau trên các cạnh đi đến những nút đích khác nhau.
+
+Do đó, sự khác biệt với MLP nằm ở cách tham số hóa phép biến đổi: MLP học các hệ số của ánh xạ affine rồi áp dụng phi tuyến cố định, còn KAN học hình dạng hàm một biến trên từng cạnh. KAN vẫn có tham số học được, gồm hệ số spline và có thể cả các hệ số điều chỉnh biên độ. Cụm từ ``không có trọng số tuyến tính'' trong bài báo không có nghĩa là mô hình không có trọng số hay tham số.
+
+\subsection{Ghép lớp và quy ước chiều tensor}\label{ghuxe9p-lux1edbp-vuxe0-quy-ux1b0ux1edbc-chiux1ec1u-tensor}
+
+Đặt \(\mathbf{x}^{(\ell)}=(x_1^{(\ell)},\ldots,x_{n_\ell}^{(\ell)})^\top\). Toàn bộ lớp là ánh xạ
+
+\[
+\Phi_\ell(\mathbf{x}^{(\ell)})=
+\left(\sum_i\phi_{\ell,1,i}(x_i^{(\ell)}),\ldots,
+\sum_i\phi_{\ell,n_{\ell+1},i}(x_i^{(\ell)})\right)^\top.
+\]
+
+Một mạng nhiều lớp được tạo bằng phép hợp thành
+
+\[
+f_\theta(\mathbf{x})=
+(\Phi_{L-1}\circ\Phi_{L-2}\circ\cdots\circ\Phi_0)(\mathbf{x}).
+\]
+
+Mỗi lớp biến đổi từng tọa độ bằng các hàm cạnh rồi tạo ra đặc trưng mới qua phép cộng. Lớp tiếp theo tiếp tục biến đổi những đặc trưng này, nhờ đó mô hình biểu diễn được các cấu trúc hợp thành. ``Ma trận hàm'' \(\{\phi_{\ell,j,i}\}\) là một cách tổ chức các hàm cạnh, không phải phép nhân ma trận tuyến tính thông thường.
+
+Với batch \(X^{(\ell)}\in\mathbb{R}^{B\times n_\ell}\), có thể mô tả tensor tín hiệu cạnh theo quy ước
+
+\[
+A^{(\ell)}_{b,j,i}=\phi_{\ell,j,i}(X^{(\ell)}_{b,i}),
+\qquad A^{(\ell)}\in\mathbb{R}^{B\times n_{\ell+1}\times n_\ell}.
+\]
+
+Khi đó \(X^{(\ell+1)}_{b,j}=\sum_i A^{(\ell)}_{b,j,i}\) và đầu ra có kích thước \(B\times n_{\ell+1}\). Đây là quy ước toán học để kiểm tra forward; một cài đặt có thể hoán vị trục hoặc tính tổng trực tiếp mà không lưu toàn bộ tensor \(A^{(\ell)}\).
+
+\subsection{\texorpdfstring{Ví dụ forward với kiến trúc \([2,1,1]\)}{Ví dụ forward với kiến trúc {[}2,1,1{]}}}\label{vuxed-dux1ee5-forward-vux1edbi-kiux1ebfn-truxfac-211}
+
+Kiến trúc \([2,1,1]\) có hai đầu vào, một nút trung gian, một đầu ra và hai lớp biến đổi. Tổng cộng có \(2\times1+1\times1=3\) hàm cạnh:
+
+\[
+h=\phi_{0,1,1}(x)+\phi_{0,1,2}(y),
+\qquad \widehat{f}(x,y)=\phi_{1,1,1}(h).
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth,keepaspectratio]{figures/tv2/kan_architecture.pdf}
+\caption[Sơ đồ KAN {[}2,1,1{]}]{Sơ đồ KAN {[}2,1,1{]}. Nhóm tự dựng dựa trên PT. (2.5) và (2.7) của Liu và cộng sự~\cite{liu2025kan}. Các hộp trên cạnh biểu diễn hàm một biến, còn nút tròn thực hiện phép cộng.}\label{fig:kan-architecture}
 \end{figure}
 
-\section{Tham số hóa hàm cạnh bằng B-spline}
-\begin{equation}\label{eq:edge}
-\phi(x)=w_b\,\SiLU(x)+w_s\sum_r c_r B_r(x).
-\end{equation}
-Ở đây $w_b,w_s$ là hệ số điều chỉnh, $c_r$ là hệ số học được, còn $B_r$ là cơ sở B-spline. KAN vẫn có các tham số học được trong các hàm trên cạnh.
-\todo{Viết định nghĩa SiLU và cơ sở spline, giải thích bậc $k$, lưới, giá đỡ cục bộ, nhánh cơ sở, khởi tạo và từng thành phần tác động thế nào. Dẫn nguồn đúng công thức của bản v5.}
-\reportfigure{figures/tv2/spline_basis.pdf}{Vẽ các cơ sở spline và tổng có trọng số trên cùng miền.}{Khung minh họa cơ sở spline; TV2 thay bằng hình tự dựng.}{fig:spline-basis}
+Bài toán được chọn để tái lập xét hàm
 
-\section{Định lý, giả định và giới hạn áp dụng}
-\writingnote{Đọc Định lý 2.1 của bản v5 rồi viết lại đủ giả định, kết luận và chuẩn sai số. Không suy diễn biểu diễn Kolmogorov--Arnold gốc tự động có các hàm cạnh trơn.}
-\begin{theorem}[Khung phát biểu -- cần đối chiếu nguyên bản]
-\todo{Điền phát biểu, giả định về biểu diễn KAN và độ trơn của từng hàm cạnh, miền, các chỉ số và sự phụ thuộc của hằng số.}
-\end{theorem}
-\todo{Giải thích chặn xấp xỉ $C\,G^{-(k+1-m)}$ trong điều kiện phù hợp, $0\le m\le k$, bằng lời của nhóm. Nêu trực giác hoặc phác thảo chứng minh và nguồn.}
-\subsection{Tồn tại, tối ưu và tổng quát hóa}
-\todo{Phân biệt sự tồn tại của xấp xỉ tốt, khả năng optimizer tìm được và lỗi test từ dữ liệu hữu hạn. Chặn lý thuyết không bảo đảm lỗi test giảm đúng $G^{-4}$, cũng không chứng minh KAN luôn hơn MLP.}
+\[
+f(x,y)=\exp\!\left(\sin(\pi x)+y^2\right).
+\]
+
+Về cấu trúc hàm, có thể biểu diễn chính xác bằng cách chọn
+
+\[
+\phi_{0,1,1}(x)=\sin(\pi x),\qquad
+\phi_{0,1,2}(y)=y^2,\qquad
+\phi_{1,1,1}(h)=e^h.
+\]
+
+Chẳng hạn, tại \((x,y)=(1/2,1)\), hai cạnh đầu trả về \(1\) và \(1\), nút ẩn nhận \(h=2\), còn cạnh cuối trả về \(e^2\approx7.3891\). Ví dụ này minh họa cách tín hiệu đi qua mạng và lý do kiến trúc \([2,1,1]\) phù hợp với cấu trúc hàm mục tiêu. Trong mô hình huấn luyện, các hàm cạnh được tham số hóa bằng spline và được học từ dữ liệu; ví dụ không giả định mô hình đã học đúng ba hàm giải tích trên. Biểu diễn spline với lưới hữu hạn nhìn chung chỉ xấp xỉ các hàm này.
+
+\section{Tham số hóa hàm cạnh bằng B-spline}\label{tham-sux1ed1-huxf3a-huxe0m-cux1ea1nh-bux1eb1ng-b-spline}
+
+\subsection{Hai nhánh của hàm cạnh}\label{hai-nhuxe1nh-cux1ee7a-huxe0m-cux1ea1nh}
+
+Theo phương trình (2.10)--(2.12) của bài báo \cite{liu2025kan}, một hàm cạnh có dạng
+
+\begin{equation}\label{eq:edge}
+\phi(x)=w_b\,b(x)+w_s\,s(x),\qquad
+b(x)=\operatorname{SiLU}(x)=\frac{x}{1+e^{-x}},
+\end{equation}
+
+\[
+s(x)=\sum_{r=0}^{G+k-1}c_rB_{r,k}(x).
+\]
+
+Các chỉ số lớp và cạnh được lược bỏ để công thức dễ đọc; mỗi cạnh có bộ tham số riêng. \(B_{r,k}\) là các hàm cơ sở xác định bởi knot và bậc \(k\); \(c_r\) quyết định hình dạng spline, còn \(w_b,w_s\) điều chỉnh biên độ hai nhánh.
+
+Nhánh SiLU cung cấp một phép biến đổi trơn có sẵn. Khi spline được khởi tạo gần bằng không, nhánh này vẫn có thể truyền tín hiệu và gradient qua mạng. Nhánh spline bổ sung khả năng học những hình dạng một biến linh hoạt hơn. Vì vậy, cách kết hợp này có vai trò tương tự một nhánh cơ sở cộng với phần hiệu chỉnh học được.
+
+SiLU là một lựa chọn kỹ thuật giúp tối ưu hóa, không phải điều kiện toán học bắt buộc để định nghĩa KAN. Nếu bỏ nhánh này, mạng vẫn có thể biểu diễn và học thông qua spline; tuy nhiên, tín hiệu và gradient ban đầu sẽ phụ thuộc hoàn toàn vào spline, cách khởi tạo và miền knot. Không thể kết luận rằng mô hình chắc chắn không học được chỉ vì không có SiLU.
+
+\subsection{Cơ sở B-spline, bậc và giá đỡ cục bộ}\label{cux1a1-sux1edf-b-spline-bux1eadc-vuxe0-giuxe1-ux111ux1ee1-cux1ee5c-bux1ed9}
+
+Spline là hàm đa thức từng đoạn được ghép tại các knot. Với vector knot không giảm \(\tau_0,\ldots,\tau_{M-1}\), cơ sở bậc không được định nghĩa bởi
+
+\[
+B_{r,0}(x)=
+\begin{cases}
+1,&\tau_r\leq x<\tau_{r+1},\\
+0,&\text{các trường hợp còn lại}.
+\end{cases}
+\]
+
+Cơ sở bậc \(k\) được tính bằng truy hồi Cox--de Boor~\cite[phần Notes]{scipyBSplineTV2}:
+
+\[
+B_{r,k}(x)=
+\frac{x-\tau_r}{\tau_{r+k}-\tau_r}B_{r,k-1}(x)
++\frac{\tau_{r+k+1}-x}{\tau_{r+k+1}-\tau_{r+1}}B_{r+1,k-1}(x).
+\]
+
+Quy ước một hạng có mẫu số bằng không đóng góp bằng không. Mỗi \(B_{r,k}\) chỉ khác không trong khoảng \([\tau_r,\tau_{r+k+1}]\), thể hiện giá đỡ cục bộ. Vì vậy, khi giữ knot cố định, thay đổi một hệ số \(c_r\) chỉ thay đổi spline trên vùng mà cơ sở tương ứng hoạt động. Điều này không có nghĩa toàn mạng chỉ bị ảnh hưởng cục bộ: thay đổi tín hiệu ở một lớp vẫn có thể lan truyền qua các lớp sau.
+
+Với \(k=3\), spline là đa thức bậc ba trên từng khoảng; tại knot đơn bên trong, spline bậc ba có độ liên tục \(C^2\). Tăng \(k\) thay đổi bậc đa thức và độ trơn có thể đạt được. Tăng \(G\) chia miền thành nhiều khoảng hơn để điều chỉnh hình dạng chi tiết hơn mà vẫn giữ nguyên bậc. Vì vậy, \(G\) và \(k\) là hai khái niệm khác nhau.
+
+\subsection{Lưới cơ bản, knot biên và số hệ số}\label{lux1b0ux1edbi-cux1a1-bux1ea3n-knot-biuxean-vuxe0-sux1ed1-hux1ec7-sux1ed1}
+
+Xét miền một biến \([a,b]\) có lưới cơ bản \(t_0=a<t_1<\cdots<t_G=b\). Theo cách xây dựng ở Mục 2.4 của bài báo \cite{liu2025kan}, bổ sung \(k\) knot ở mỗi phía để được
+
+\[
+t_{-k},\ldots,t_{-1},t_0,\ldots,t_G,t_{G+1},\ldots,t_{G+k}.
+\]
+
+Vector mở rộng có \(G+1+2k\) knot. Số hàm cơ sở bậc \(k\), cũng là số hệ số spline trên mỗi cạnh theo quy ước này, là
+
+\[
+(G+1+2k)-k-1=G+k.
+\]
+
+Ví dụ, \(G=5,k=3\) tương ứng 6 điểm lưới cơ bản, 12 knot sau mở rộng và 8 hệ số spline trên một cạnh. Với KAN \([2,1,1]\), phần hệ số spline có \(3(G+k)\) phần tử nếu cả ba cạnh đều dùng cùng lưới và bậc. Đây chưa phải tổng số tham số được học của mô hình: cần tính thêm \(w_b,w_s\), bias hoặc thành phần khác nếu chúng có mặt và được huấn luyện. Phép đếm tham số theo cài đặt của nhóm thuộc phạm vi Mục~\ref{ch:training}.4.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth,keepaspectratio]{figures/tv2/spline_basis.pdf}
+\caption[Minh họa cơ sở và tổng B-spline có trọng số]{Minh họa spline bậc ba trên lưới G=5: các cơ sở, spline là tổng có trọng số và tác động cục bộ của việc thay đổi một hệ số. Nhóm tự dựng theo định nghĩa cơ sở B-spline~\cite{scipyBSplineTV2}; hệ số \(c=(0.4,-0.5,1.2,0.2,-0.6,0.8,0.1,0.5)\) chỉ dùng để minh họa, không phải kết quả huấn luyện.}\label{fig:spline-basis}
+\end{figure}
+
+Tăng \(G\) làm tăng số hệ số và năng lực biểu diễn chi tiết của các hàm cạnh, đồng thời tăng số lượng tự do cần ước lượng. Sai số kiểm tra có thể giảm hoặc tăng tùy dữ liệu và quá trình học; chỉ riêng việc tăng số khoảng không đủ để kết luận mô hình đã overfit.
+
+\subsection{Khởi tạo và thích nghi miền lưới}\label{khux1edfi-tux1ea1o-vuxe0-thuxedch-nghi-miux1ec1n-lux1b0ux1edbi}
+
+Trong phần Implementation details ở Mục 2.2, tác giả mô tả khởi tạo \(w_s=1\), spline gần bằng không và \(w_b\) theo nguyên tắc Xavier \cite{liu2025kan}. Mục đích là bắt đầu với một phép biến đổi có độ lớn được kiểm soát thay vì các hàm cạnh có biên độ quá lớn. Độ lớn khởi tạo của spline nhỏ không đồng nghĩa toàn bộ hàm cạnh bằng không, vì còn nhánh cơ sở.
+
+Miền đầu vào của một cạnh ở tầng sâu là miền giá trị của đặc trưng do tầng trước tạo ra; miền này có thể khác miền dữ liệu ban đầu và thay đổi trong quá trình học. Bài báo cập nhật lưới dựa trên phân bố activation để thích nghi với sự thay đổi đó. Cần phân biệt thao tác thay đổi vị trí knot khi giữ nguyên số khoảng với \emph{grid extension}, tức tăng số khoảng và chuyển biểu diễn spline sang lưới mới. Quy trình chuyển hệ số và lịch huấn luyện thuộc Chương 3.
+
+Khởi tạo trong thư viện \texttt{pykan} 0.2.8 có khác biệt so với mô tả của bài báo, đặc biệt ở cách fit nhiễu để tạo hệ số spline và chuẩn hóa biên độ theo số đầu vào~\cite{pykan028TV2}. Phần thực thi và thiết lập của nhóm được đối chiếu tại Mục~\ref{sec:tv2-implementation}.
+
+\section{Định lý, giả định và giới hạn áp dụng}\label{ux111ux1ecbnh-luxfd-giux1ea3-ux111ux1ecbnh-vuxe0-giux1edbi-hux1ea1n-uxe1p-dux1ee5ng}
+
+\subsubsection*{Định lý biểu diễn Kolmogorov--Arnold và động lực thiết kế}
+
+Định lý biểu diễn Kolmogorov--Arnold cho biết một hàm liên tục \(f:[0,1]^d\to\mathbb{R}\) có thể được viết dưới dạng tổng hữu hạn các hàm một biến hợp thành với phép cộng:
+
+\[
+f(\mathbf{x})=\sum_{q=1}^{2d+1}\Psi_q\!\left(\sum_{p=1}^{d}\psi_{q,p}(x_p)\right),
+\]
+
+trong đó \(\psi_{q,p}\) và \(\Psi_q\) là các hàm liên tục một biến. Ký hiệu \(\psi,\Psi\) được dùng ở đây để phân biệt các hàm trong định lý với ký hiệu lớp \(\Phi_\ell\) của mạng.
+
+Cấu trúc này tương ứng hai lớp biến đổi có kiến trúc \([d,2d+1,1]\): lớp đầu biến đổi riêng từng đầu vào rồi cộng, lớp sau biến đổi các tổng và cộng để tạo đầu ra. Đây là động lực của kiến trúc KAN. Bài báo mở rộng thiết kế sang độ rộng và độ sâu tùy chọn bằng cách định nghĩa rồi ghép các lớp KAN \cite[Mục 2.1--2.2]{liu2025kan}.
+
+Tuy nhiên, định lý biểu diễn không bảo đảm các hàm một biến có độ trơn phù hợp để học bằng spline. Ngay cả khi hàm nhiều biến ban đầu trơn, không được tự suy ra rằng mọi hàm cạnh trong biểu diễn hai lớp cũng trơn. Điều này dẫn đến giả định bổ sung trong định lý xấp xỉ dưới đây. Kiến trúc \([2,1,1]\) ở ví dụ trước xuất phát từ cấu trúc riêng của hàm mục tiêu, không phải từ việc thay \(d=2\) vào độ rộng \(2d+1\) của định lý tổng quát.
+
+\subsubsection*{Định lý xấp xỉ spline của KAN}
+
+\textbf{Định lý xấp xỉ, diễn giải lại Định lý 2.1 của \cite{liu2025kan}.} Giả sử \(f:[0,1]^d\to\mathbb{R}\) có một biểu diễn KAN hữu hạn
+
+\[
+f=\Phi_{L-1}\circ\cdots\circ\Phi_0,
+\]
+
+trong đó mỗi hàm cạnh \(\phi_{\ell,j,i}\) có đạo hàm liên tục đến cấp \(k+1\) trên các miền activation liên quan. Khi đó, có thể chọn các hàm cạnh B-spline bậc \(k\) trên lưới cỡ \(G\), tạo thành các lớp \(\Phi_\ell^G\), sao cho với \(0\leq m\leq k\):
+
+\[
+\left\|f-(\Phi_{L-1}^{G}\circ\cdots\circ\Phi_0^{G})\right\|_{C^m}
+\leq C\,G^{-(k+1-m)}.
+\]
+
+Hằng số \(C\) phụ thuộc vào \(f\) và biểu diễn KAN đang xét nhưng không phụ thuộc vào \(G\). Độ sâu, độ rộng và bậc spline được giữ cố định khi xét tốc độ theo \(G\). Chuẩn được bài báo sử dụng là
+
+\[
+\|g\|_{C^m}=\max_{|\beta|\leq m}\sup_{\mathbf{x}\in[0,1]^d}|D^\beta g(\mathbf{x})|,
+\]
+
+với \(\beta=(\beta_1,\ldots,\beta_d)\) là đa chỉ số, \(|\beta|=\sum_i\beta_i\) và \(D^\beta\) là đạo hàm riêng tương ứng. Khi \(m=0\), đây là sai số tuyệt đối lớn nhất trên miền. Báo cáo dẫn lại chặn xấp xỉ và ký hiệu chuẩn \(C^m\) theo Định lý 2.1 của Liu và cộng sự~\cite{liu2025kan}. Trong phần liên hệ thực nghiệm, nhóm chỉ sử dụng trường hợp \(m=0\), tương ứng chuẩn sai số đều.
+
+Với spline bậc ba, trường hợp \(k=3,m=0\) cho
+
+\[
+\|f-f_G\|_\infty\leq C G^{-4},
+\qquad f_G=\Phi_{L-1}^{G}\circ\cdots\circ\Phi_0^{G}.
+\]
+
+Điều này mô tả tốc độ giảm của một chặn sai số xấp xỉ khi lưới được làm mịn, dưới các giả định đã nêu. Nó không khẳng định mọi mô hình KAN bậc ba đều đạt đúng tốc độ đó sau huấn luyện. Định lý được phát biểu trên \([0,1]^d\); miền hữu hạn \([-1,1]^d\) có thể liên hệ bằng phép đổi biến affine \(u_i=(x_i+1)/2\). Phép đổi biến này giải thích mối liên hệ giữa hai miền trong phân tích lý thuyết.
+
+\subsubsection*{Trực giác và phác thảo chứng minh}
+
+Ý tưởng chứng minh gồm hai bước. Trước hết, dùng lý thuyết xấp xỉ spline một biến để thay mỗi hàm cạnh trơn bằng một spline bậc \(k\). Với miền một biến hữu hạn và lưới phù hợp, sai số của cạnh có tốc độ theo \(G\) là \(G^{-(k+1-m)}\) ở mức đạo hàm đang xét. Sau đó, thay lần lượt từng lớp của biểu diễn chính xác bằng lớp spline xấp xỉ. Sai khác giữa toàn mạng chính xác và toàn mạng spline được tách thành tổng các sai khác khi thay từng lớp; tính trơn và các chặn trên miền activation giúp kiểm soát sự lan truyền sai số. Với biểu diễn hữu hạn cố định, các hệ số này được gộp vào \(C\) \cite[chứng minh Định lý 2.1]{liu2025kan}.
+
+Trực giác quan trọng là các phép xấp xỉ spline được thực hiện trên những hàm một biến, thay vì trực tiếp dựng một lưới tensor trong toàn bộ không gian \(d\) chiều. Vì vậy số mũ \(k+1-m\) không chứa trực tiếp \(d\). Tuy nhiên, \(C\) và kích thước biểu diễn vẫn có thể phụ thuộc số chiều. Kết quả không chứng minh KAN đã loại bỏ mọi chi phí do số chiều cao đối với một hàm bất kỳ.
+
+\subsection{Tồn tại, tối ưu và tổng quát hóa}\label{tux1ed3n-tux1ea1i-tux1ed1i-ux1b0u-vuxe0-tux1ed5ng-quuxe1t-huxf3a}
+
+Cần phân biệt ba câu hỏi có vai trò khác nhau.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Tồn tại xấp xỉ tốt:} Trong lớp mô hình đang xét, có bộ tham số biểu diễn hàm gần mục tiêu đến mức nào? Định lý 2.1 trả lời câu hỏi này khi giả định biểu diễn trơn được thỏa mãn.
+\item
+  \textbf{Khả năng tối ưu:} Với khởi tạo, optimizer và ngân sách cụ thể, thuật toán có tìm được bộ tham số tốt đó hay không? Định lý không bảo đảm LBFGS hay một thuật toán học bất kỳ sẽ tìm được nghiệm này.
+\item
+  \textbf{Khả năng tổng quát hóa:} Mô hình học từ số mẫu hữu hạn dự đoán trên dữ liệu chưa quan sát tốt đến đâu? Kết quả này còn phụ thuộc lấy mẫu, nhiễu, cấu hình, regularization và quá trình chọn mô hình.
+\end{enumerate}
+
+Nếu một hàm xấp xỉ cụ thể đã thỏa \(\|f-f_G\|_\infty\leq\varepsilon\), thì RMSE của hàm đó trên bất kỳ tập điểm nào trong miền cũng không vượt quá \(\varepsilon\). Tuy nhiên, định lý chỉ khẳng định có thể chọn một xấp xỉ như vậy; nó không chứng minh mô hình mà nhóm huấn luyện chính là xấp xỉ đó. Do đó không được đồng nhất chặn \(G^{-4}\) với một bảo đảm về test RMSE.
+
+Khi kiến trúc và \(k\) cố định, quy ước spline ở trên cho phần số tham số tăng tuyến tính theo \(G\). Điều này giải thích liên hệ giữa chặn theo lưới và nhận định scaling theo số tham số của tác giả. Việc đối chiếu dữ liệu thực nghiệm với xu hướng này phải dùng các cấu hình và kết quả thật ở Chương 4, đồng thời xét các thay đổi của lịch tối ưu. Lý thuyết này không chứng minh KAN luôn chính xác hơn hoặc chạy nhanh hơn MLP.
+
+Cấu hình dữ liệu, lịch lưới và phạm vi số liệu chạy thử được tập hợp tại Mục~\ref{sec:tv2-evidence}. Việc đánh giá ở Chương~\ref{ch:experiments} cần phân biệt chặn xấp xỉ lý thuyết với sai số của mô hình được tối ưu từ dữ liệu hữu hạn.
