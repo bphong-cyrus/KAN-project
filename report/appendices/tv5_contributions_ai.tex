@@ -9,7 +9,7 @@
 \textbf{Người} & \textbf{Việc theo plan} & \textbf{Đầu ra thực tế / minh chứng} & \textbf{Hoàn thành}\\\midrule
 TV1 & Báo cáo; data/MLP; cảnh Manim 1; cùng ghép Source và Manim & \blank & \blank\\
 TV2 & Báo cáo KAN; KAN adapter; cảnh 2; cùng ghép Source và Manim & \blank & \blank\\
-TV3 & Báo cáo train/code; grid, metric, CSV, script hình; ghép Source & \blank & \blank\\
+TV3 & Báo cáo train/code; grid, metric, CSV, script hình; ghép Source & Chương~\ref{ch:training}; trích code và manifest TV3; chạy lại 21 test và kiểm tra KAN năm lưới. Trainer/CSV/hình panel chưa có kết quả bàn giao. & \blank\\
 TV4 & Báo cáo setup/kết quả; kiểm hình; cảnh 3; storyboard/lời/phụ đề; ghép video & \blank & \blank\\
 TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/đăng và ghép video & \blank & \blank\\\bottomrule
 \end{tabularx}\end{table}
@@ -22,5 +22,6 @@ TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/
 \textbf{Công cụ} & \textbf{Mục đích} & \textbf{Phần ảnh hưởng} & \textbf{Cách kiểm chứng}\\\midrule
 ChatGPT & Hỗ trợ lập kế hoạch, tổ chức template LaTeX theo source và plan & Khung báo cáo, bố cục và gợi ý biên tập & \todo{Nhóm đọc, kiểm yêu cầu và đối chiếu công thức/nguồn.}\\
 Trợ lý lập trình AI (TV1) & Gợi ý cấu trúc mô-đun, hoàn thiện mã khung và biên tập nháp Chương 1, Cảnh 1 Manim & \codepath{Source/src/{data,mlp_baseline}.py}, \codepath{Manim/scenes/01_problem_mlp.py}, \codepath{tv1_introduction_related.tex} & TV1 chạy \codepath{pytest} (14 test), kiểm giải tích/ULP và đối chiếu trực tiếp PDF~\cite{liu2025kan} và mã \codepath{pykan}.\\
+Trợ lý lập trình AI (TV3) & Đối chiếu code, diễn giải gradient/LBFGS, biên tập Chương 3 theo skill \codepath{viet-nhu-nguoi} và kiểm tra biên dịch & \codepath{tv3_training_code.tex}, trích code và manifest TV3 & Đối chiếu pykan 0.2.8 và PyTorch 2.5.1; chạy lại 21 test và script kiểm tra năm mức lưới. TV3 cần đọc lại để giải thích khi vấn đáp.\\
 \end{tabularx}\end{table}
 \writingnote{Thêm hàng nếu thật sự dùng AI cho code, giải thích, biên tập, hình hoặc giọng đọc. Không khai công cụ chưa dùng. Mỗi người phải hiểu phần việc của mình để vấn đáp.}

@@ -1,0 +1,101 @@
+{
+  "checked_date": "2026-12-07",
+  "scope": "Source inspection and unit tests; not official training results",
+  "code_commit": "e68e80cffd42b30cce559ca3d3f80c4f500cb1fe",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1",
+    "pykan": "0.2.8",
+    "numpy": "2.1.3",
+    "scipy": "1.15.2",
+    "pytest": "8.4.1",
+    "torch_build": "2.5.1+cpu"
+  },
+  "sources": {
+    "KANLayer.forward": {
+      "file": "KANLayer.py",
+      "first_line": 125,
+      "last_line": 167,
+      "file_sha256": "fd1a408b0ee0a8b83eefcde193b30f7323c52172a72e21280e15430cc6742b8d"
+    },
+    "B_batch": {
+      "file": "spline.py",
+      "first_line": 4,
+      "last_line": 47,
+      "file_sha256": "16443d4b5e14b7096d585fbd2b32a6f26d142f3b0556428a0ac9845b8563a8a0"
+    },
+    "coef2curve": {
+      "file": "spline.py",
+      "first_line": 51,
+      "last_line": 78,
+      "file_sha256": "16443d4b5e14b7096d585fbd2b32a6f26d142f3b0556428a0ac9845b8563a8a0"
+    },
+    "curve2coef": {
+      "file": "spline.py",
+      "first_line": 81,
+      "last_line": 131,
+      "file_sha256": "16443d4b5e14b7096d585fbd2b32a6f26d142f3b0556428a0ac9845b8563a8a0"
+    },
+    "MultKAN.refine": {
+      "file": "MultKAN.py",
+      "first_line": 437,
+      "last_line": 492,
+      "file_sha256": "e7fc0365047128e2a48ecd457b28d0a76573ec2e2b733015968837b4a80f971a"
+    },
+    "MultKAN.initialize_from_another_model": {
+      "file": "MultKAN.py",
+      "first_line": 369,
+      "last_line": 418,
+      "file_sha256": "e7fc0365047128e2a48ecd457b28d0a76573ec2e2b733015968837b4a80f971a"
+    },
+    "MultKAN.reg": {
+      "file": "MultKAN.py",
+      "first_line": 1309,
+      "last_line": 1372,
+      "file_sha256": "e7fc0365047128e2a48ecd457b28d0a76573ec2e2b733015968837b4a80f971a"
+    },
+    "MultKAN.prune_node": {
+      "file": "MultKAN.py",
+      "first_line": 1608,
+      "last_line": 1743,
+      "file_sha256": "e7fc0365047128e2a48ecd457b28d0a76573ec2e2b733015968837b4a80f971a"
+    },
+    "build_kan": {
+      "file": "kan_model.py",
+      "first_line": 39,
+      "last_line": 61,
+      "file_sha256": "e9ffb1dbd3c779547e374ad53d2d0ea0acb45fb855a40f9bf017b4831c79378b"
+    },
+    "refine_kan": {
+      "file": "kan_model.py",
+      "first_line": 64,
+      "last_line": 92,
+      "file_sha256": "e9ffb1dbd3c779547e374ad53d2d0ea0acb45fb855a40f9bf017b4831c79378b"
+    },
+    "torch.optim.LBFGS.step": {
+      "file": "lbfgs.py",
+      "first_line": 301,
+      "last_line": 495,
+      "file_sha256": "bdffab66a92c3792148ca581dd1f831a777b170151828863cf5b4e4bbd94b361"
+    }
+  },
+  "excerpt": {
+    "source": "Source/scripts/smoke_tv1.py",
+    "first_line": 291,
+    "last_line": 313,
+    "source_sha256": "55325bd1d163f3a480a361a132d4a94680db00c36393b48c679d0cefbba7fd97"
+  },
+  "verification": {
+    "command": "python -m pytest -q Source/tests",
+    "outcome": "21 passed in 13.91s",
+    "fresh_environment_tested": false,
+    "kan_handoff": {
+      "command": "python Source/scripts/check_kan.py",
+      "outcome": "Forward/backward float64 OK for G=3,5,10,20,50; params=24,30,45,75,165"
+    },
+    "report_build": {
+      "engine": "XeLaTeX + BibTeX + XeLaTeX twice",
+      "outcome": "All commands exited 0; report/Report.pdf generated"
+    }
+  }
+}
