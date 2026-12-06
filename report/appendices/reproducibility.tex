@@ -35,6 +35,34 @@ Ngày 01/12/2026, kiểm tra trực tiếp tập tham số được học tại 
 
 \input{appendices/tv2_implementation}
 
+\section{Chi tiết cài đặt và kiểm chứng của Chương 3}
+\label{sec:tv3-repro-details}
+\subsection{Mốc mã nguồn và môi trường}
+Các kiểm tra adapter và đoạn trích mã trong Chương~\ref{ch:training} được đối chiếu tại commit nhóm \codepath{e68e80c}, pykan 0.2.8 và PyTorch 2.5.1. Phần runner chính thức được bổ sung theo mã và bằng chứng đã hợp nhất trong \codepath{origin/main} tại \codepath{6e7774c}. Môi trường kiểm tra ngày 07/12/2026 gồm Python 3.12.10, PyTorch \codepath{2.5.1+cpu}, NumPy 2.1.3, SciPy 1.15.2 và pytest 8.4.1. Phiên bản, tên tệp, vị trí hàm và SHA-256 của các tệp được khảo sát nằm trong \codepath{report/code/tv3_source_manifest.json}. Thư viện pykan được xác định theo gói phát hành cùng hash tệp; nhóm chưa gán một Git commit tác giả cho gói đã cài.
+
+Đoạn mã trích được lưu tại \codepath{report/code/tv3_lbfgs_excerpt.py}.
+
+Tệp nguồn là \codepath{Source/scripts/smoke_tv1.py}, dòng 291--313, tại commit nêu trên. Manifest lưu cả hash của tệp nguồn để đối chiếu đoạn trích khi mã nguồn thay đổi.
+
+\subsection{Cấu hình tối ưu và chuyển lưới}
+YAML \codepath{Source/configs/mlp_panel.yaml} khóa các mốc tích lũy $200,400,600,800,1000$, \codepath{max_iter=20} và line search \codepath{strong_wolfe}. Script kiểm tra nhanh MLP dùng \codepath{lr=1.0} và \codepath{history_size=100}. Hai ngưỡng dừng \codepath{tolerance_grad} và \codepath{tolerance_change} cùng bằng \codepath{1e-12}. Runner chính thức \codepath{Source/scripts/run_official.py}, hàm \codepath{fit}, cũng dùng các tùy chọn tối ưu trên. Cấu hình panel nằm ở \codepath{Source/configs/official_panel.yaml}.
+
+Trong script, \codepath{max_eval} dùng mặc định PyTorch 2.5.1, bằng $\lfloor1.25\,\texttt{max\_iter}\rfloor$. Giá trị này là ngưỡng được kiểm tra trong optimizer, còn số closure thực tế được ghi bằng bộ đếm riêng. Các mặc định khác của PyTorch, nếu không truyền tường minh, gồm \codepath{tolerance_grad=1e-7} và \codepath{tolerance_change=1e-9}; chúng khác ngưỡng trong script kiểm tra nhanh. Dữ liệu và tham số dùng float64, full batch train có 1000 mẫu; đầu vào và target không chuẩn hóa, đầu ra/target cùng dạng $(n,1)$ để tránh broadcasting ngoài ý muốn.
+
+Adapter KAN hiện chạy CPU/float64, đóng băng affine nút và tham số symbolic. Khi tạo hoặc tăng lưới, adapter cô lập dtype và RNG toàn cục, nạp lại train vào cache trước refine và tắt lưu checkpoint tự động ở cả model nguồn lẫn model mới. Việc tăng lưới trả về model mới, kéo theo việc tạo lại optimizer và closure. Script kiểm tra nhanh và runner chính thức chỉ tối ưu MSE, tương ứng $\lambda=0$; chưa có phép thử nhóm về pruning hoặc penalty sparsity.
+
+\subsection{Bằng chứng kiểm tra và phạm vi phép đo}
+Hai lệnh được thực hiện từ thư mục gốc dự án ngày 07/12/2026 là
+\begin{lstlisting}[language={},numbers=none]
+python -m pytest -q Source/tests
+python Source/scripts/check_kan.py
+\end{lstlisting}
+Lệnh thứ nhất cho kết quả 21 test đạt. Các test kiểm tra công thức target, split rời nhau và tái lập được, dtype, cấu hình MLP và số tham số. Các test KAN kiểm tra gradient hữu hạn qua năm mức lưới, khôi phục dtype/RNG kể cả khi có lỗi, cache train sau đánh giá validation, chế độ eval và việc không sinh checkpoint tự động. Lệnh thứ hai xác nhận forward/backward hữu hạn, đầu ra $(16,1)$ và float64 tại $G=3,5,10,20,50$, với số tham số $24,30,45,75,165$.
+
+Các phép kiểm TV3 nêu trên được chạy trong môi trường hiện có. Riêng panel chính thức đã được TV1 chạy lại từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Fixture kiểm tra nhanh được giữ riêng với kết quả chính thức. CSV trong \codepath{results/official/runs.csv} có 75 checkpoint metric, gồm 15 KAN và 60 MLP; dữ liệu xuất có 55 nhóm thống kê. Runner ghi cấu hình, môi trường và hash nguồn trong \codepath{results/official/manifest.json}, kèm bản lưu mã nguồn \codepath{source_snapshot.zip}. Manifest ghi commit nền \codepath{976c6e3} cùng trạng thái có thay đổi chưa commit; snapshot và hash xác định mã thực chạy. Runner chưa lưu trọng số mô hình để tiếp tục huấn luyện.
+
+Theo manifest chính thức, thời gian tích lũy gồm tạo optimizer, các bước tối ưu, đánh giá train/validation và chuyển lưới KAN; không gồm khởi tạo model/dữ liệu, đánh giá test, ghi tệp và ghi log. Script kiểm tra nhanh MLP đồng bộ GPU trước và sau khoảng đo nếu dùng CUDA; adapter KAN hiện chỉ hỗ trợ CPU. Với bộ nhớ, các cấp phát tensor PyTorch không được phản ánh đầy đủ bởi \codepath{tracemalloc}; peak RAM hay bộ nhớ GPU chưa được đo trong các kiểm tra trên.
+
 \section{Giao diện kết quả tối thiểu}
 \noindent Mỗi dòng CSV là một cấu hình, checkpoint và seed. Mỗi dòng có \codepath{run_id} duy nhất. MLP để trống \codepath{G,k} và lưu \codepath{config_id}, \codepath{activation} để phân biệt các cấu hình cùng kiến trúc. Schema chuẩn 22 cột trong \codepath{results/runs.csv} (đồng bộ với \codepath{results_schema.md}):
 \begin{quote}\small\ttfamily\raggedright
