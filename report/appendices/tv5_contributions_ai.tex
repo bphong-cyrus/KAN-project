@@ -9,8 +9,8 @@
 TV1 & Dữ liệu/MLP; Chương~\ref{ch:introduction} và tóm tắt; Cảnh 1; phối hợp tích hợp và nghiệm thu & Đã bàn giao bộ sinh dữ liệu, 10 cấu hình MLP, kiểm thử và schema CSV; Chương~\ref{ch:introduction} và tóm tắt theo số liệu chính thức; Cảnh 1 (110 giây), giao diện Manim chung và ghi chú lời dẫn. Đã kiểm chạy lại panel ở Phụ lục~\ref{app:reproducibility}. & 100\% phần riêng; chờ rà bản ghép\\
 TV2 & Báo cáo KAN; KAN adapter; cảnh 2; cùng ghép Source và Manim & \codepath{kan_model.py}, \codepath{check_kan.py}, test KAN, cảnh 2 (150 giây) kèm ghi chú và phụ đề nháp; ngày 01/12 ghép Chương~\ref{ch:theory}, hai hình tự dựng và đối chiếu sáu mục với source/fixture & \blank\\
 TV3 & Báo cáo train/code; grid, metric, CSV, script hình; ghép Source & Chương~\ref{ch:training}, trích code và manifest TV3; \codepath{train_grid.py}, \codepath{metrics.py}, \codepath{check_kan_training.py}; bộ kết quả chính thức 75 checkpoint và bảng tổng hợp qua PR \#9. & \blank\\
-TV4 & Báo cáo setup/kết quả; kiểm hình; cảnh 3; storyboard/lời/phụ đề; ghép video & \blank & \blank\\
-TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/đăng và ghép video & \blank & \blank\\\bottomrule
+TV4 & Báo cáo setup/kết quả; kiểm hình; cảnh 3; storyboard/phụ đề; hậu kỳ, ghép, xuất/đăng video & Ngày 04/12: Chương~\ref{ch:experiments}, bốn hình và bảng cặp trọng tâm từ \codepath{build_tv4_artifacts.py}, test, cảnh 3 (190 giây, 1080p) kèm phụ đề nháp (PR \#11) & \blank\\
+TV5 & Báo cáo đánh giá/kết luận/phụ lục; soạn lời đọc và thu âm & Chương~\ref{ch:evaluation} gồm hai điểm mạnh, hai hạn chế, đề xuất dừng tăng lưới theo validation và kết luận; Phụ lục~\ref{app:contributions} và Phụ lục~\ref{app:reproducibility}; lời đọc và thu âm cho toàn bộ video. & Báo cáo xong phần riêng; đang thu âm\\\bottomrule
 \end{tabularx}\end{table}
 \todo{Ngày cả nhóm xác nhận, điều chỉnh phân công và ghi cách thống nhất tỷ lệ.}
 
@@ -21,6 +21,14 @@ TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/
 \item \textbf{06/12/2026.} TV1 kiểm khả năng tái lập của bộ TV3: chạy panel từ checkout sạch và đối chiếu đủ 75 checkpoint. Kết quả và lệnh chạy ở Mục~\ref{sec:tv1-reproduction-audit}. Mốc nghiệm thu còn lại của TV1 là rà số liệu giữa PDF và video sau khi nhóm ghép bản nộp.
 \end{itemize}
 
+\subsection{Các mốc bàn giao của TV5}
+\begin{itemize}\small
+\item \textbf{30/11/2026.} TV5 bàn giao bản nháp Chương~\ref{ch:evaluation}: hai điểm mạnh, hai hạn chế kèm phép thử tương ứng, hướng cải tiến và nhận định riêng của nhóm; đồng thời dựng khung hai phụ lục. Minh chứng: \href{https://github.com/bphong-cyrus/KAN-project/pull/6}{PR \#6}.
+\item \textbf{02/12/2026.} TV5 đối chiếu các nhận định trong Chương~\ref{ch:evaluation} với bài báo~\cite{liu2025kan} và nối Định lý~2.1 với phần trình bày ở Chương~\ref{ch:theory}. Minh chứng: \href{https://github.com/bphong-cyrus/KAN-project/pull/8}{PR \#8}.
+\item \textbf{04--07/12/2026.} Sau khi có bộ kết quả chính thức (\href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9}), TV5 cập nhật Chương~\ref{ch:evaluation} theo số liệu trong \codepath{runs.csv}, tính lại quy tắc dừng tăng lưới trên log (Bảng~\ref{tab:early-stop}) và viết phần kết luận. TV5 gộp hai phụ lục với phần của TV1 và TV3 (\href{https://github.com/bphong-cyrus/KAN-project/pull/12}{PR \#12}, \href{https://github.com/bphong-cyrus/KAN-project/pull/13}{PR \#13}) và soạn lời đọc cho cả ba cảnh, gửi TV4 duyệt.
+\item \textbf{08--13/12/2026.} Mốc còn lại của TV5 là thu âm lời đọc cả ba cảnh và bàn giao file giọng cho TV4 hậu kỳ, ghép và xuất video.
+\end{itemize}
+
 \section{Khai báo công cụ AI}
 \begin{table}[htbp]\centering\small
 \caption{Khai báo sử dụng AI; cần bổ sung đúng thực tế.}\label{tab:ai}
@@ -28,7 +36,7 @@ TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/
 \textbf{Công cụ} & \textbf{Mục đích} & \textbf{Phần ảnh hưởng} & \textbf{Cách kiểm chứng}\\\midrule
 ChatGPT & Hỗ trợ lập kế hoạch, tổ chức template LaTeX theo source và plan & Khung báo cáo, bố cục và gợi ý biên tập & \todo{Nhóm đọc, kiểm yêu cầu và đối chiếu công thức/nguồn.}\\
 Codex (TV1) & Hỗ trợ mã dữ liệu/MLP, Chương 1, Cảnh 1 và đối chiếu lượt chạy lại & Mô-đun dữ liệu/MLP, mã Manim, nội dung báo cáo và minh chứng ở Mục~\ref{sec:tv1-reproduction-audit} & Kiểm giải tích/ULP, đối chiếu bài báo~\cite{liu2025kan} và mã \codepath{pykan}. Kết quả chạy được kiểm từ manifest, CSV và thống kê xuất lại.\\
-Claude (Claude Code, TV5) & So sánh và chọn bài báo; góp ý kế hoạch, lập lịch cá nhân; soạn bản nháp Chương~\ref{ch:evaluation} từ PDF bài báo & Chọn đề tài, \codepath{tv5_evaluation_conclusion.tex} & \todo{TV5 đối chiếu từng trích dẫn (mục, hình, trang, số liệu) với PDF~\cite{liu2025kan}; TV1--TV4 kiểm nhận định.}\\
+Claude (Claude Code, TV5) & Hỗ trợ kiểm tra nội dung và thiết kế bảng biểu cho Chương~\ref{ch:evaluation}; hỗ trợ từ ngữ cho lời đọc cảnh 1--3: rà câu chữ, so độ dài lời đọc với thời lượng từng cảnh và chỉnh câu cho phù hợp & Bảng~\ref{tab:claims}, Bảng~\ref{tab:early-stop} và câu chữ trong \codepath{tv5_evaluation_conclusion.tex}; lời đọc cảnh 1--3 & TV5 đối chiếu nội dung với bài báo~\cite{liu2025kan} và số liệu trong \codepath{runs.csv}; đọc thử lời đọc theo video để kiểm thời lượng; TV1--TV4 kiểm các nhận định.\\
 ChatGPT/Codex (TV2) & Hỗ trợ soạn lý thuyết, minh họa và ghép Chương 2; đối chiếu các note với adapter, source thư viện và fixture & \codepath{tv2_kan_theory.tex}, hai hình TV2, mô tả tensor, khởi tạo, số tham số và phạm vi log & Đã đối chiếu tĩnh với source nhóm tại \texttt{c283c52}, \texttt{pykan==0.2.8}, YAML/JSON và nguồn lý thuyết. Không chạy lại huấn luyện; TV2 cần đọc và xác nhận nội dung trước khi nộp.\\
 Trợ lý lập trình AI (TV3) & Đối chiếu code, diễn giải gradient/LBFGS, biên tập Chương 3 theo skill \codepath{viet-nhu-nguoi} và kiểm tra biên dịch & \codepath{tv3_training_code.tex}, trích code và manifest TV3 & Đối chiếu pykan 0.2.8 và PyTorch 2.5.1; chạy lại 21 test và script kiểm tra năm mức lưới. TV3 cần đọc lại để giải thích khi vấn đáp.\\
 \end{tabularx}\end{table}
