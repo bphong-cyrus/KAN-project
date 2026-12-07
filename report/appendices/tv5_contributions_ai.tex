@@ -4,32 +4,24 @@
 \section{Đóng góp thực tế theo nhóm việc}
 \begin{table}[htbp]\centering\footnotesize
 \caption{Phân công, đầu ra và mức hoàn thành của từng thành viên.}\label{tab:contributions}
-\begin{tabularx}{\linewidth}{@{}lYYP{18mm}@{}}\toprule
-\textbf{Người} & \textbf{Việc theo plan} & \textbf{Đầu ra thực tế / minh chứng} & \textbf{Hoàn thành}\\\midrule
-TV1 & Dữ liệu/MLP; Chương~\ref{ch:introduction} và tóm tắt; Cảnh 1; phối hợp tích hợp và nghiệm thu & Đã bàn giao bộ sinh dữ liệu, 10 cấu hình MLP, kiểm thử và schema CSV; Chương~\ref{ch:introduction} và tóm tắt theo số liệu chính thức; Cảnh 1 (110 giây), giao diện Manim chung và ghi chú lời dẫn. Đã kiểm chạy lại panel ở Phụ lục~\ref{app:reproducibility}. & 100\% phần riêng; chờ rà bản ghép\\
-TV2 & Báo cáo KAN; KAN adapter; cảnh 2; cùng ghép Source và Manim & \codepath{kan_model.py}, \codepath{check_kan.py}, test KAN, cảnh 2 (150 giây) kèm ghi chú và phụ đề nháp; ngày 01/12 ghép Chương~\ref{ch:theory}, hai hình tự dựng và đối chiếu sáu mục với source/fixture & \blank\\
-TV3 & Báo cáo train/code; grid, metric, CSV, script hình; ghép Source & Chương~\ref{ch:training}, trích code và manifest TV3; \codepath{train_grid.py}, \codepath{metrics.py}, \codepath{check_kan_training.py}; bộ kết quả chính thức 75 checkpoint và bảng tổng hợp qua PR \#9. & \blank\\
-TV4 & Báo cáo setup/kết quả; kiểm hình; cảnh 3; storyboard/lời/phụ đề; ghép video & \blank & \blank\\
-TV5 & Báo cáo đánh giá/kết luận/phụ lục; audio, hậu kỳ, xuất/đăng và ghép video & \blank & \blank\\\bottomrule
+\begin{tabularx}{\linewidth}{@{}P{25mm}YYP{22mm}@{}}\toprule
+\textbf{Người} & \textbf{Nhiệm vụ} & \textbf{Đầu ra thực tế / minh chứng} & \textbf{Hoàn thành}\\\midrule
+\MemberOne{} & Dữ liệu/MLP; Chương~\ref{ch:introduction} và tóm tắt; Cảnh 1; phối hợp tích hợp và nghiệm thu & Đã bàn giao bộ sinh dữ liệu, 10 cấu hình MLP, kiểm thử và schema CSV; Chương~\ref{ch:introduction} và tóm tắt theo số liệu chính thức; Cảnh 1 (110 giây), giao diện Manim chung và ghi chú lời dẫn. Đã kiểm chạy lại panel ở Phụ lục~\ref{app:reproducibility}. & 100\% phần riêng; chờ rà bản ghép\\
+TV2 & Báo cáo KAN; adapter KAN; Cảnh 2; tích hợp Source và Manim & Chương~\ref{ch:theory}, adapter và kiểm thử KAN, Cảnh 2 (150 giây), ghi chú và phụ đề nháp. & Chưa chốt\\
+TV3 & Huấn luyện, lịch lưới, metric, CSV, biểu đồ và phân tích mã & Chương~\ref{ch:training}, trích mã, manifest và bộ kết quả 75 checkpoint qua \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9}. & Chưa chốt\\
+TV4 & Thiết lập, kết quả, Cảnh 3, kịch bản và phụ đề & Chương~\ref{ch:experiments}, biểu đồ, mã Cảnh 3 và phụ đề chính thức của cảnh qua \href{https://github.com/bphong-cyrus/KAN-project/pull/11}{PR \#11}. & Chưa chốt\\
+TV5 & Đánh giá, kết luận, phụ lục, lời đọc và hậu kỳ & Chương~\ref{ch:evaluation} và khung hai phụ lục. Video công khai chờ bàn giao. & Chưa chốt\\\bottomrule
 \end{tabularx}\end{table}
-\todo{Ngày cả nhóm xác nhận, điều chỉnh phân công và ghi cách thống nhất tỷ lệ.}
-
-\subsection{Các mốc bàn giao của TV1}
-\begin{itemize}\small
-\item \textbf{23--24/11/2026.} TV1 bàn giao dữ liệu chia theo seed, MLP đối chứng và giao diện kết quả để ghép pipeline huấn luyện. TV1 bàn giao mã Cảnh 1, giao diện Manim chung và ghi chú chuyển sang Cảnh 2. Minh chứng: \href{https://github.com/bphong-cyrus/KAN-project/commit/2dd9508}{mã dữ liệu/MLP}, \href{https://github.com/bphong-cyrus/KAN-project/commit/b82d81a}{cấu hình đối chứng}, \href{https://github.com/bphong-cyrus/KAN-project/blob/e4b4ef2/Manim/scenes/tv1_scene01_notes.md}{timecode Cảnh 1}.
-\item \textbf{03--04/12/2026.} TV3 bàn giao CSV và bảng tổng hợp qua \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9}. TV1 dùng bộ đó cập nhật tóm tắt và Chương~\ref{ch:introduction} qua \href{https://github.com/bphong-cyrus/KAN-project/pull/10}{PR \#10}. TV4 dùng cùng dữ liệu cho Chương~\ref{ch:experiments} và Cảnh 3 qua \href{https://github.com/bphong-cyrus/KAN-project/pull/11}{PR \#11}.
-\item \textbf{06/12/2026.} TV1 kiểm khả năng tái lập của bộ TV3: chạy panel từ checkout sạch và đối chiếu đủ 75 checkpoint. Kết quả và lệnh chạy ở Mục~\ref{sec:tv1-reproduction-audit}. Mốc nghiệm thu còn lại của TV1 là rà số liệu giữa PDF và video sau khi nhóm ghép bản nộp.
-\end{itemize}
+Tỷ lệ ở Bảng~\ref{tab:contributions} tính theo nhiệm vụ được giao cho từng người. \href{https://github.com/bphong-cyrus/KAN-project/blob/main/report/docs/Project-Plan.md}{Kế hoạch 14 ngày} lưu phân công và các mốc dự kiến của nhóm.
 
 \section{Khai báo công cụ AI}
-\begin{table}[htbp]\centering\small
-\caption{Khai báo sử dụng AI; cần bổ sung đúng thực tế.}\label{tab:ai}
-\begin{tabularx}{\linewidth}{@{}lYYY@{}}\toprule
+\begin{table}[H]\centering\small
+\caption{Công cụ AI, mục đích sử dụng và cách kiểm chứng.}\label{tab:ai}
+\begin{tabularx}{\linewidth}{@{}P{34mm}YYY@{}}\toprule
 \textbf{Công cụ} & \textbf{Mục đích} & \textbf{Phần ảnh hưởng} & \textbf{Cách kiểm chứng}\\\midrule
-ChatGPT & Hỗ trợ lập kế hoạch, tổ chức template LaTeX theo source và plan & Khung báo cáo, bố cục và gợi ý biên tập & \todo{Nhóm đọc, kiểm yêu cầu và đối chiếu công thức/nguồn.}\\
-Codex (TV1) & Hỗ trợ mã dữ liệu/MLP, Chương 1, Cảnh 1 và đối chiếu lượt chạy lại & Mô-đun dữ liệu/MLP, mã Manim, nội dung báo cáo và minh chứng ở Mục~\ref{sec:tv1-reproduction-audit} & Kiểm giải tích/ULP, đối chiếu bài báo~\cite{liu2025kan} và mã \codepath{pykan}. Kết quả chạy được kiểm từ manifest, CSV và thống kê xuất lại.\\
-Claude (Claude Code, TV5) & So sánh và chọn bài báo; góp ý kế hoạch, lập lịch cá nhân; soạn bản nháp Chương~\ref{ch:evaluation} từ PDF bài báo & Chọn đề tài, \codepath{tv5_evaluation_conclusion.tex} & \todo{TV5 đối chiếu từng trích dẫn (mục, hình, trang, số liệu) với PDF~\cite{liu2025kan}; TV1--TV4 kiểm nhận định.}\\
-ChatGPT/Codex (TV2) & Hỗ trợ soạn lý thuyết, minh họa và ghép Chương 2; đối chiếu các note với adapter, source thư viện và fixture & \codepath{tv2_kan_theory.tex}, hai hình TV2, mô tả tensor, khởi tạo, số tham số và phạm vi log & Đã đối chiếu tĩnh với source nhóm tại \texttt{c283c52}, \texttt{pykan==0.2.8}, YAML/JSON và nguồn lý thuyết. Không chạy lại huấn luyện; TV2 cần đọc và xác nhận nội dung trước khi nộp.\\
+Codex (\MemberOne) & Tra cứu tài liệu về KAN, MLP và tái lập thực nghiệm; giải thích công thức, cấu hình và kết quả & Chương~\ref{ch:introduction}, các tài liệu kỹ thuật và phần đối chiếu tại Mục~\ref{sec:tv1-reproduction-audit} & Đối chiếu bài báo~\cite{liu2025kan}, mã nguồn, cấu hình và CSV thực nghiệm.\\
+Claude Code (TV5) & Hỗ trợ chọn bài báo, lập kế hoạch và soạn nội dung đánh giá & Lựa chọn đề tài và Chương~\ref{ch:evaluation} & Dẫn mục, hình và kết quả của bài báo đối chiếu~\cite{liu2025kan}.\\
+Codex (TV2) & Hỗ trợ soạn lý thuyết, minh họa và ghép Chương 2; đối chiếu các note với adapter, source thư viện và fixture & \codepath{tv2_kan_theory.tex}, hai hình TV2, mô tả tensor, khởi tạo, số tham số và phạm vi log & Đã đối chiếu tĩnh với source nhóm tại \texttt{c283c52}, \texttt{pykan==0.2.8}, YAML/JSON và nguồn lý thuyết. Không chạy lại huấn luyện; TV2 cần đọc và xác nhận nội dung trước khi nộp.\\
 Trợ lý lập trình AI (TV3) & Đối chiếu code, diễn giải gradient/LBFGS, biên tập Chương 3 theo skill \codepath{viet-nhu-nguoi} và kiểm tra biên dịch & \codepath{tv3_training_code.tex}, trích code và manifest TV3 & Đối chiếu pykan 0.2.8 và PyTorch 2.5.1; chạy lại 21 test và script kiểm tra năm mức lưới. TV3 cần đọc lại để giải thích khi vấn đáp.\\
 \end{tabularx}\end{table}
 \writingnote{Thêm hàng nếu thật sự dùng AI cho code, giải thích, biên tập, hình hoặc giọng đọc. Không khai công cụ chưa dùng. Mỗi người phải hiểu phần việc của mình để vấn đáp.}

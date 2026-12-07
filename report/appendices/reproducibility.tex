@@ -12,13 +12,13 @@ Lệnh chạy panel chính & \texttt{python -m} \codepath{Source.scripts.run_off
 Lệnh dựng bảng / hình & \texttt{python} \codepath{analysis/export_results.py} \texttt{--input} \codepath{results/reproduction} \texttt{--output} \codepath{results/reproduction_exports}\\
 CSV / config / log & \codepath{results/official/runs.csv}, \codepath{manifest.json} và \codepath{source_snapshot.zip} trong cùng thư mục. Cấu hình chính ở \codepath{Source/configs/official_panel.yaml}.\\
 Commit số liệu PDF--video & Bộ dữ liệu \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9} (\texttt{82e6fb0}); Chương~\ref{ch:experiments} và mã Cảnh 3 đọc cùng CSV và JSON xuất. Đối chiếu bản video cuối khi ghép xong.\\
-Kết quả thử môi trường sạch & TV1 xác nhận 75/75 checkpoint và 55 nhóm thống kê ở Mục~\ref{sec:tv1-reproduction-audit}.\\
+Kết quả thử môi trường sạch & \MemberOne{} xác nhận 75/75 checkpoint và 55 nhóm thống kê ở Mục~\ref{sec:tv1-reproduction-audit}.\\
 Lệnh render Manim / assets & Cảnh 1: \texttt{manim -qh} \codepath{Manim/scenes/01_problem_mlp.py} \texttt{ProblemAndMLPScene} \codepath{--media_dir} \codepath{Manim/media}. Xem \codepath{Manim/README.md} cho Cảnh 2, Cảnh 3 và yêu cầu LaTeX.\\
-Video / phụ đề / url.txt & \blank\\\bottomrule
+Mã dựng video và phụ đề & \codepath{Manim/README.md} hướng dẫn dựng ba cảnh. Phụ đề từng cảnh và ghi chú thời gian nằm trong \codepath{Manim/scenes/}.\\\bottomrule
 \end{tabularx}\end{table}
 
-\section{TV1 chạy lại panel từ checkout sạch}\label{sec:tv1-reproduction-audit}
-Ngày 06/12/2026, TV1 chạy lại panel từ commit \href{https://github.com/bphong-cyrus/KAN-project/commit/e4b4ef2}{\texttt{e4b4ef2}} trong môi trường Python 3.12.10, PyTorch 2.5.1+cpu, NumPy 2.1.3 và pykan 0.2.8. Lần chạy dùng CPU Intel Core i5-12450HX, một thread PyTorch và dữ liệu \texttt{float64}. Tệp snapshot chính thức và mã tại commit này khớp nội dung sau khi chuẩn hóa xuống dòng.
+\section{Chạy lại panel từ checkout sạch}\label{sec:tv1-reproduction-audit}
+Ngày 06/12/2026, \MemberOne{} chạy lại panel từ commit \href{https://github.com/bphong-cyrus/KAN-project/commit/e4b4ef2}{\texttt{e4b4ef2}}. Môi trường gồm Python 3.12.10, PyTorch 2.5.1+cpu, NumPy 2.1.3 và pykan 0.2.8. Lần chạy dùng CPU Intel Core i5-12450HX, một thread PyTorch và dữ liệu \texttt{float64}. Tệp snapshot chính thức và mã tại commit này khớp nội dung sau khi chuẩn hóa xuống dòng.
 
 Runner kết thúc với \texttt{status=complete}. Tất cả 75 checkpoint (15 KAN, 60 MLP) khớp theo \codepath{run_id}, cấu hình, split, số tham số, RMSE train/validation/test và số lần gọi closure. Khi xuất lại, 55 nhóm thống kê khớp các trường ngoài thời gian. Tổng thời lượng chạy lại khoảng 20 phút 44 giây, so với 28 phút 41 giây của lần chạy gốc trên CPU Intel Core i3-1215U. Bảng đối chiếu từng checkpoint nằm ở \codepath{results/verification/tv1_comparison.csv}.
 
@@ -59,7 +59,7 @@ python Source/scripts/check_kan.py
 \end{lstlisting}
 Lệnh thứ nhất cho kết quả 21 test đạt. Các test kiểm tra công thức target, split rời nhau và tái lập được, dtype, cấu hình MLP và số tham số. Các test KAN kiểm tra gradient hữu hạn qua năm mức lưới, khôi phục dtype/RNG kể cả khi có lỗi, cache train sau đánh giá validation, chế độ eval và việc không sinh checkpoint tự động. Lệnh thứ hai xác nhận forward/backward hữu hạn, đầu ra $(16,1)$ và float64 tại $G=3,5,10,20,50$, với số tham số $24,30,45,75,165$.
 
-Các phép kiểm TV3 nêu trên được chạy trong môi trường hiện có. Riêng panel chính thức đã được TV1 chạy lại từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Fixture kiểm tra nhanh được giữ riêng với kết quả chính thức. CSV trong \codepath{results/official/runs.csv} có 75 checkpoint metric, gồm 15 KAN và 60 MLP; dữ liệu xuất có 55 nhóm thống kê. Runner ghi cấu hình, môi trường và hash nguồn trong \codepath{results/official/manifest.json}, kèm bản lưu mã nguồn \codepath{source_snapshot.zip}. Manifest ghi commit nền \codepath{976c6e3} cùng trạng thái có thay đổi chưa commit; snapshot và hash xác định mã thực chạy. Runner chưa lưu trọng số mô hình để tiếp tục huấn luyện.
+Các phép kiểm TV3 nêu trên được chạy trong môi trường hiện có. Riêng panel chính thức đã được \MemberOne{} chạy lại từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Fixture kiểm tra nhanh được giữ riêng với kết quả chính thức. CSV trong \codepath{results/official/runs.csv} có 75 checkpoint metric, gồm 15 KAN và 60 MLP; dữ liệu xuất có 55 nhóm thống kê. Runner ghi cấu hình, môi trường và hash nguồn trong \codepath{results/official/manifest.json}, kèm bản lưu mã nguồn \codepath{source_snapshot.zip}. Manifest ghi commit nền \codepath{976c6e3} cùng trạng thái có thay đổi chưa commit; snapshot và hash xác định mã thực chạy. Runner chưa lưu trọng số mô hình để tiếp tục huấn luyện.
 
 Theo manifest chính thức, thời gian tích lũy gồm tạo optimizer, các bước tối ưu, đánh giá train/validation và chuyển lưới KAN; không gồm khởi tạo model/dữ liệu, đánh giá test, ghi tệp và ghi log. Script kiểm tra nhanh MLP đồng bộ GPU trước và sau khoảng đo nếu dùng CUDA; adapter KAN hiện chỉ hỗ trợ CPU. Với bộ nhớ, các cấp phát tensor PyTorch không được phản ánh đầy đủ bởi \codepath{tracemalloc}; peak RAM hay bộ nhớ GPU chưa được đo trong các kiểm tra trên.
 
@@ -71,22 +71,22 @@ run\_id, experiment\_id, task, model, config\_id, activation, architecture, G, k
 Trường \codepath{run_ids} trong \codepath{results/exports/summary.json} truy về từng checkpoint của một nhóm cấu hình tại cùng ngân sách. Mỗi seed đóng góp một checkpoint. Trung bình và độ lệch chuẩn mẫu (\(\mathrm{ddof}=1\)) tính qua các seed. Nhóm chỉ có một seed để trống độ lệch chuẩn.
 
 \section{Đối chiếu yêu cầu với vị trí báo cáo}
-\begin{longtable}{@{}P{64mm}P{51mm}P{18mm}@{}}
-\caption{Bảng kiểm cuối kỳ; điền trạng thái sau khi kiểm chứng.}\label{tab:traceability}\\
-\toprule\textbf{Yêu cầu} & \textbf{Vị trí dự kiến} & \textbf{Đã kiểm}\\\midrule\endfirsthead
-\toprule\textbf{Yêu cầu} & \textbf{Vị trí dự kiến} & \textbf{Đã kiểm}\\\midrule\endhead
-Bài toán, ví dụ, hai hướng trước, đóng góp phân loại & Chương~\ref{ch:introduction} & TV1, 06/12\\
-Ký hiệu, sơ đồ, cơ chế, định lý và giả định & Chương~\ref{ch:theory} & \blank\\
-Huấn luyện, lưới, độ phức tạp, liên hệ môn học & Chương~\ref{ch:training} & \blank\\
-Ánh xạ công thức--code và tác động thay đổi & Bảng~\ref{tab:code-mapping} & \blank\\
-Thực nghiệm tác giả, setup, dữ liệu, thay đổi & Chương~\ref{ch:experiments} & \blank\\
-Ít nhất 4 điểm KAN và 4 MLP; cùng split; run ID & Bảng~\ref{tab:core-results}, Hình~\ref{fig:rmse-params} & \blank\\
-Khảo sát G, train/test, tham số và thời gian & Hình~\ref{fig:rmse-grid}, \ref{fig:rmse-time} & \blank\\
-Đối chiếu đúng panel, phân tích sai khác & Bảng~\ref{tab:paper-comparison} & \blank\\
-Hai điểm mạnh, hai hạn chế, cải tiến có căn cứ & Chương~\ref{ch:evaluation} & \blank\\
-Đóng góp, tỷ lệ thực tế, AI, tài liệu tham khảo & Phụ lục~\ref{app:contributions} & \blank\\
-README/lệnh/commit, thử môi trường sạch & Mục~\ref{sec:tv1-reproduction-audit} & TV1, 06/12\\
-Video 5--10 phút, Manim, phụ đề, nguồn, công khai & URL video và nguồn Manim & \blank\\
-Source, Manim, Report.pdf, url.txt và tên MSSV & Gói nộp cuối cùng & \blank\\\bottomrule
+\begin{longtable}{@{}P{65mm}P{80mm}@{}}
+\caption{Vị trí nội dung và minh chứng cho các yêu cầu đồ án.}\label{tab:traceability}\\
+\toprule\textbf{Yêu cầu} & \textbf{Vị trí hoặc minh chứng}\\\midrule\endfirsthead
+\toprule\textbf{Yêu cầu} & \textbf{Vị trí hoặc minh chứng}\\\midrule\endhead
+Bài toán, ví dụ, hai hướng trước, đóng góp phân loại & Chương~\ref{ch:introduction} (\MemberOne, 06/12)\\
+Ký hiệu, sơ đồ, cơ chế, định lý và giả định & Chương~\ref{ch:theory}\\
+Huấn luyện, lưới, độ phức tạp, liên hệ môn học & Chương~\ref{ch:training}\\
+Ánh xạ công thức--code và tác động thay đổi & Bảng~\ref{tab:code-mapping}\\
+Thực nghiệm tác giả, setup, dữ liệu, thay đổi & Chương~\ref{ch:experiments}\\
+Ít nhất 4 điểm KAN và 4 MLP; cùng split; run ID & Bảng~\ref{tab:core-results}, Hình~\ref{fig:rmse-params}\\
+Khảo sát G, train/test, tham số và thời gian & Hình~\ref{fig:rmse-grid}, \ref{fig:rmse-time}\\
+Đối chiếu đúng panel, phân tích sai khác & Bảng~\ref{tab:paper-comparison}\\
+Hai điểm mạnh, hai hạn chế, cải tiến có căn cứ & Chương~\ref{ch:evaluation}\\
+Đóng góp, tỷ lệ thực tế, AI, tài liệu tham khảo & Phụ lục~\ref{app:contributions}\\
+README/lệnh/commit, thử môi trường sạch & Mục~\ref{sec:tv1-reproduction-audit} (\MemberOne, 06/12)\\
+Video 5--10 phút, Manim, phụ đề, nguồn, công khai & \codepath{Manim/README.md}; URL công khai chờ bản ghép\\
+Source, Manim, Report.pdf, url.txt và tên MSSV & Gói nộp cuối đang chờ URL video\\\bottomrule
 \end{longtable}
 \writingnote{Video dùng hình tự dựng, nguồn hiện lúc sử dụng, phụ đề xuyên suốt; đối chiếu số liệu với PDF và CSV. Kế hoạch yêu cầu hashtag \#fithcmus \#machinelearning \#ai \#ml. Kiểm yêu cầu nộp theo đề gốc trước khi đóng gói.}

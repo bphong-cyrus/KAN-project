@@ -2,7 +2,7 @@
 % Mở main.tex, chọn XeLaTeX; nội dung mỗi người ở sections/tv*.tex.
 \documentclass[11pt,a4paper,oneside]{report}
 \newif\ifdraft
-\drafttrue % Đổi thành \draftfalse để ẩn hộp hướng dẫn viết.
+\draftfalse
 \input{config/metadata}
 \input{config/preamble}
 \input{config/commands}
@@ -14,7 +14,7 @@
 \hypersetup{pageanchor=true}
 \pagestyle{fancy}
 \input{frontmatter/project_info}
-\input{frontmatter/abstract} % TV1 cập nhật sau khi có kết quả.
+\input{frontmatter/abstract}
 \input{frontmatter/contents} % Các danh mục được LaTeX sinh tự động.
 \clearpage
 \pagenumbering{arabic}

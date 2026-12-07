@@ -44,7 +44,7 @@ Ký hiệu $x_2$ là đầu vào thứ hai, còn $y$ là đầu ra, để tránh
 \end{enumerate}
 
 \paragraph{Phạm vi đã chạy.}
-Bộ kết quả hoàn tất ngày 03/12/2026 gồm 75 dòng checkpoint của 15 quá trình huấn luyện liên tục, tổng hợp thành 55 nhóm thống kê~\cite{kanproject2026officialtv4}. KAN có năm mức $G$, mỗi mức đủ seed 42/43/44 (15 dòng). MLP có mười cấu hình ở seed 42, mỗi cấu hình năm mốc (50 dòng); cấu hình trọng tâm \codepath{mlp_d2_w11} thêm seed 43/44 (10 dòng). Các checkpoint không phải 75 lần lặp độc lập.
+Bộ kết quả của nhóm hoàn tất ngày 03/12/2026 gồm 75 dòng checkpoint của 15 quá trình huấn luyện liên tục, tổng hợp thành 55 nhóm thống kê. KAN có năm mức $G$, mỗi mức đủ seed 42/43/44 (15 dòng). MLP có mười cấu hình ở seed 42, mỗi cấu hình năm mốc (50 dòng); cấu hình trọng tâm \codepath{mlp_d2_w11} thêm seed 43/44 (10 dòng). Các checkpoint không phải 75 lần lặp độc lập.
 
 Đây là tái lập thu nhỏ một panel của Hình 3.1. Nhóm chưa chạy Bessel, phép nhân, lưới cố định, dữ liệu nhiễu hay PDE trong bộ bàn giao này; không đưa các đề xuất đó thành kết quả đã thực hiện. Danh sách cấu hình và mốc đánh giá được khóa trước; mã chạy chấm test tại từng mốc nhưng không đưa test vào closure, chọn cấu hình hay dừng sớm.
 
@@ -63,7 +63,7 @@ Seed 43 và 44 có mã riêng. Trong mỗi seed, KAN và MLP dùng cùng split; 
 Đây là đánh giá trên mẫu mới cùng phân phối với train, chưa kiểm ngoại suy, nhiễu đo hoặc dịch chuyển phân phối. Hai tọa độ được bộ sinh lấy mẫu độc lập; điều đó không có nghĩa KAN bắt buộc các đặc trưng thực tế phải độc lập.
 
 \begin{table}[htbp]\centering\small
-\caption{Thiết lập thực chạy theo manifest và snapshot của bộ kết quả~\cite{kanproject2026officialtv4}.}\label{tab:setup}
+\caption{Thiết lập thực chạy theo manifest và snapshot của bộ kết quả.}\label{tab:setup}
 \begin{tabularx}{\linewidth}{@{}P{36mm}Y@{}}\toprule
 \textbf{Thành phần} & \textbf{Giá trị thực tế}\\\midrule
 Hàm / dữ liệu & \codepath{exp_sin_y2}, đều trên $[-1,1]^2$; train/val/test $=1000/200/1000$; float64, không nhiễu/chuẩn hóa.\\
@@ -177,7 +177,7 @@ Thời gian KAN seed 42 tích lũy từ 61,51 giây ở $G=3$ lên 343,11 giây 
 \clearpage
 \section{Đối chiếu tác giả và phân tích sai khác}
 \begin{table}[htbp]\centering\small
-\caption{Đối chiếu phạm vi kết quả với Mục 3.1/Hình 3.1 bản v5~\cite{liu2025kan}; số nhóm từ bộ chính thức~\cite{kanproject2026officialtv4}.}\label{tab:paper-comparison}
+\caption{Đối chiếu phạm vi kết quả với Mục 3.1/Hình 3.1 bản v5~\cite{liu2025kan}; số nhóm từ bộ chính thức.}\label{tab:paper-comparison}
 \begin{tabularx}{\linewidth}{@{}P{27mm}YYY@{}}\toprule
 \textbf{Khía cạnh} & \textbf{Tác giả} & \textbf{Nhóm} & \textbf{Nhận định}\\\midrule
 Bài toán & Hàm mũ hai biến, KAN $[2,1,1]$. & Cùng hàm/kiến trúc, float64, split riêng. & Giữ bài toán, chưa trùng toàn bộ điều kiện.\\

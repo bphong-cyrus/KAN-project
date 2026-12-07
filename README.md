@@ -1,64 +1,46 @@
 # Đồ án KAN: Kolmogorov–Arnold Networks
 
-- **Bài báo gốc:** Liu et al., *KAN: Kolmogorov–Arnold Networks*, `arXiv:2404.19756v5` (ICLR 2025).
-- **Mục tiêu thực nghiệm:** Tái lập panel chính của Hình 3.1 trên hàm $f(x,y)=\exp(\sin(\pi x)+y^2)$ (KAN `[2, 1, 1]` so với MLP theo `test RMSE` và số tham số), kèm khảo sát kích thước lưới $G$.
+Nhóm 2 · Lớp 24HMT3 · 12/2026
 
-## Cấu trúc thư mục
+- **Học phần:** CSC14005 — Nhập môn học máy.
+- **Bài báo:** Liu và cộng sự, *KAN: Kolmogorov–Arnold Networks* (ICLR 2025). [arXiv v5](https://arxiv.org/abs/2404.19756v5)
 
-```text
-KAN-project/
-├── README.md
-├── experiment_spec.md          # Thiết lập dữ liệu, tham số & API dùng chung
-├── results_schema.md           # Cấu trúc CSV log và summary.json
-├── Source/
-│   ├── requirements.txt
-│   ├── configs/                # Cấu hình dataset & các cấu hình MLP
-│   ├── src/
-│   │   ├── data.py             # Sinh dữ liệu và chia tập train/val/test cố định
-│   │   └── mlp_baseline.py     # Định nghĩa MLP đối chứng & đếm tham số
-│   ├── scripts/
-│   │   ├── prepare_data.py     # Kiểm tra và xuất split cố định
-│   │   └── smoke_tv1.py        # Chạy thử pipeline dữ liệu + MLP
-│   └── tests/                  # Unit tests (pytest)
-├── analysis/                   # Script phân tích & vẽ đồ thị (chờ TV3/TV4)
-├── Manim/
-│   └── scenes/
-│       ├── style.py            # Màu sắc, font tiếng Việt & helper dùng chung
-│       ├── 01_problem_mlp.py   # Cảnh 1 (0:00–1:50): bài toán & MLP
-│       └── tv1_scene01_notes.md
-├── results/runs.csv            # Bảng log thực nghiệm chính thức (chưa có run chính)
-├── fixtures/                   # Kết quả smoke test tạm khi dev
-├── video/                      # Kịch bản, phụ đề & link video (chờ TV4–TV5)
-└── report/                     # Source LaTeX biên dịch Report.pdf
+**Giảng viên**
+
+- Lê Hoàng Thái
+- Nguyễn Thanh Tình
+- Dương Thái Bảo
+- Nguyễn Ngọc Đức
+- Võ Thanh Lâm
+
+Nhóm tái lập một panel của Hình 3.1 trên hàm $f(x,y)=\exp(\sin(\pi x)+y^2)$ và khảo sát lịch lưới KAN từ $G=3$ đến $G=50$. Bộ kết quả gồm **75 checkpoint** và **55 nhóm thống kê**. Ở cặp 45 tham số, 600 lần gọi LBFGS và ba seed, Test RMSE trung bình ± độ lệch chuẩn mẫu là **0,361543 ± 0,308396** cho KAN và **0,025604 ± 0,004540** cho MLP SiLU.
+
+## Đọc báo cáo, chạy thực nghiệm và dựng Manim
+
+| Phần | Đường dẫn |
+|---|---|
+| Báo cáo | [Hướng dẫn xuất Report.pdf](report/README.md) |
+| Mã huấn luyện và kiểm thử | [Source](Source/README.md) |
+| Kết quả và cách chạy lại | [Hướng dẫn tái lập](results/README.md) · [CSV chính thức](results/official/runs.csv) · [Bảng tổng hợp](results/exports/table.md) |
+| Kiểm tra độc lập | [CSV đối chiếu 75 checkpoint](results/verification/tv1_comparison.csv) |
+| Mã dựng ba cảnh | [Hướng dẫn Manim](Manim/README.md) |
+| Phân công và tiến độ | [Kế hoạch nhóm](report/docs/Project-Plan.md) |
+
+Từ thư mục gốc, cài môi trường Source và chạy kiểm thử nhanh:
+
+```powershell
+python -m pip install -r Source/requirements.txt
+python -m pytest -q Source/tests
 ```
 
-## Phân công nhóm
+Lệnh chạy đầy đủ và cách xuất lại bảng/hình nằm trong hướng dẫn tái lập. Lệnh dựng từng cảnh và các phụ thuộc nằm trong hướng dẫn Manim.
+
+## Thành viên
 
 | Thành viên | MSSV | Phụ trách |
 |---|---|---|
-| Tạ Bỉnh Phong (TV1) | `24127100` | Dữ liệu & MLP (`Source/`), Manim Cảnh 1, Báo cáo Chương 1 & Tóm tắt |
-| Trịnh Khánh Linh (TV2) | `[MSSV 2]` | KAN model (`pykan`), Manim Cảnh 2, Báo cáo Chương 2 |
-| Nguyễn Trần Phương Thuý (TV3) | `[MSSV 3]` | Training LBFGS & grid schedule, `analysis/`, Báo cáo Chương 3 |
-| Lâm Gia Hưng (TV4) | `[MSSV 4]` | Tổng hợp kết quả & biểu đồ, Manim Cảnh 3, kịch bản/phụ đề video, Báo cáo Chương 4 |
-| Đỗ Đăng Nhật Tiến (TV5) | `[MSSV 5]` | Audio, hậu kỳ & đăng video, Báo cáo Chương 5 & Phụ lục |
-
-## Chạy thử phần hiện có
-
-```powershell
-pip install -r Source/requirements.txt
-pytest -v Source/tests
-python Source/scripts/prepare_data.py
-python Source/scripts/smoke_tv1.py
-```
-
-Render Manim Cảnh 1 (cài riêng dependency gồm `torch` và `manim==0.19.1` bằng `pip install -r Manim/requirements.txt`):
-
-```powershell
-# Preview nhanh (480p15)
-manim -ql Manim/scenes/01_problem_mlp.py ProblemAndMLPScene --media_dir Manim/media
-
-# Bản xuất 1080p60
-manim -qh Manim/scenes/01_problem_mlp.py ProblemAndMLPScene --media_dir Manim/media
-```
-
-Biên dịch báo cáo trong `report/`: mở [report/main.tex](report/main.tex) trên Overleaf với **XeLaTeX**, hoặc chạy cục bộ trên Windows bằng `powershell -ExecutionPolicy Bypass -File report/build.ps1`.
+| Tạ Bỉnh Phong | 24127100 | Dữ liệu, MLP, Chương 1, tóm tắt và Cảnh 1 |
+| Trịnh Khánh Linh | Chưa xác nhận | Adapter KAN, Chương 2 và Cảnh 2 |
+| Nguyễn Trần Phương Thuý | Chưa xác nhận | Huấn luyện LBFGS, lịch lưới, Chương 3 và kết quả thực nghiệm |
+| Lâm Gia Hưng | 24127389 | Chương 4, biểu đồ, Cảnh 3 và kịch bản/phụ đề |
+| Đỗ Đăng Nhật Tiến | 23127269 | Chương 5, phụ lục, âm thanh và hậu kỳ video |
