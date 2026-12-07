@@ -1,17 +1,6 @@
 # Đồ án KAN: Kolmogorov–Arnold Networks
 
-Nhóm 2 · Lớp 24HMT3 · 12/2026
-
-- **Học phần:** CSC14005 — Nhập môn học máy.
-- **Bài báo:** Liu và cộng sự, *KAN: Kolmogorov–Arnold Networks* (ICLR 2025). [arXiv v5](https://arxiv.org/abs/2404.19756v5)
-
-**Giảng viên**
-
-- Lê Hoàng Thái
-- Nguyễn Thanh Tình
-- Dương Thái Bảo
-- Nguyễn Ngọc Đức
-- Võ Thanh Lâm
+**Bài báo** [KAN: Kolmogorov-Arnold Networks](https://arxiv.org/abs/2404.19756v5)
 
 Nhóm tái lập một panel của Hình 3.1 trên hàm $f(x,y)=\exp(\sin(\pi x)+y^2)$ và khảo sát lịch lưới KAN từ $G=3$ đến $G=50$. Bộ kết quả gồm **75 checkpoint** và **55 nhóm thống kê**. Ở cặp 45 tham số, 600 lần gọi LBFGS và ba seed, Test RMSE trung bình ± độ lệch chuẩn mẫu là **0,361543 ± 0,308396** cho KAN và **0,025604 ± 0,004540** cho MLP SiLU.
 
