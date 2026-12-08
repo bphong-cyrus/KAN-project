@@ -1,113 +1,141 @@
 % TV5 viết; TV4 cung cấp bằng chứng cho các nhận định.
-% Bản nháp có hỗ trợ của AI (Claude); TV5 đối chiếu lại với PDF bài báo trước khi chốt.
+% Có hỗ trợ của AI (Claude) trong kiểm tra nội dung và thiết kế bảng biểu; xem Phụ lục khai báo AI.
 \chapter{Đánh giá, hướng cải tiến và kết luận}
 \label{ch:evaluation}
 \owner{TV5 -- \MemberFive}{TV1--TV4}
 
-Chương này đánh giá KAN theo hai lớp bằng chứng tách biệt: (i) những gì tác giả báo cáo trong bài báo~\cite{liu2025kan}, và (ii) những gì nhóm kiểm chứng được trong phạm vi tái lập ở Chương~\ref{ch:experiments}. Mỗi nhận định đều nêu điều kiện áp dụng; nhận định nào chưa có phép thử của nhóm được ghi rõ là dựa trên nguồn tác giả.
+Chương này đánh giá KAN dựa trên hai nguồn bằng chứng: những gì tác giả báo cáo trong bài báo~\cite{liu2025kan}, và những gì nhóm tự kiểm chứng được qua thí nghiệm ở Chương~\ref{ch:experiments}. Hai nguồn này được tách riêng trong từng mục. Mỗi nhận định đều kèm điều kiện áp dụng, và nhận định nào nhóm chưa có phép thử riêng thì được ghi rõ là dựa trên kết quả của tác giả.
 
 \section{Hai điểm mạnh có bằng chứng}
 \writingnote{Mỗi nhận định phải có điều kiện áp dụng và bằng chứng từ bài báo hoặc kết quả nhóm. Tách nguồn tác giả khỏi xác nhận thực nghiệm của nhóm.}
 
-\subsection{Điểm mạnh thứ nhất: hiệu quả tham số trên hàm có cấu trúc hợp thành trơn}
+\subsection{Hiệu quả tham số trên hàm có cấu trúc hợp thành trơn}\label{sec:eval-param-efficiency}
 
-\paragraph{Nhận định.} Khi hàm mục tiêu có một biểu diễn Kolmogorov--Arnold trơn, KAN đạt sai số thấp với số tham số nhỏ hơn đáng kể so với MLP, và sai số giảm nhanh hơn khi tăng tham số.
+\paragraph{Nhận định.} Khi hàm mục tiêu có thể viết thành một biểu diễn Kolmogorov--Arnold trơn, KAN đạt sai số thấp với số tham số ít hơn đáng kể so với MLP, và sai số giảm nhanh hơn khi tăng số tham số.
 
-\paragraph{Bằng chứng từ tác giả.}
+\paragraph{Theo tác giả.} Nhận định này dựa trên cả lý thuyết lẫn thực nghiệm.
 \begin{itemize}
-\item \textbf{Lý thuyết.} Định lý~2.1 của bài báo (phát biểu, giả định và phác thảo chứng minh ở Chương~\ref{ch:theory}) cho chặn sai số xấp xỉ $C\,G^{-4}$ với spline bậc ba; số mũ \emph{không phụ thuộc số chiều đầu vào}, vì spline chỉ dùng để xấp xỉ các hàm một biến.
-\item \textbf{Thực nghiệm.} Hình~3.1 (Mục~3.1, tr.~14) so sánh KAN và MLP trên năm hàm có biểu diễn KAN trơn đã biết. Tác giả báo cáo KAN gần đạt đường lý thuyết $\RMSE \propto P^{-4}$, trong khi MLP giảm chậm hơn cả đường $P^{-4/d}$ theo Sharma và Kaplan~\cite{sharma2020neural} và nhanh chóng chững lại.
-\item \textbf{Kiến trúc đúng cấu trúc còn tổng quát hóa tốt hơn.} Trên chính hàm $\exp(\sin(\pi x)+y^2)$, KAN $[2,1,1]$ đạt test loss thấp hơn KAN $[2,5,1]$ dù ít tham số hơn (Hình~2.3, tr.~9--10).
+\item \textbf{Lý thuyết.} Định lý~2.1 của bài báo (trình bày ở Chương~\ref{ch:theory}) cho chặn sai số xấp xỉ cỡ $C\,G^{-4}$ khi dùng spline bậc ba. Điểm đáng chú ý là số mũ không phụ thuộc số chiều đầu vào, vì spline chỉ dùng để xấp xỉ các hàm một biến trên từng cạnh.
+\item \textbf{Thực nghiệm.} Trên năm hàm đã biết có biểu diễn KAN trơn, tác giả cho thấy sai số của KAN giảm gần đúng theo đường lý thuyết $\RMSE \propto P^{-4}$. Trong khi đó, sai số của MLP giảm chậm hơn cả đường $P^{-4/d}$ theo Sharma và Kaplan~\cite{sharma2020neural} và sớm chững lại.
+\item \textbf{Kiến trúc đúng cấu trúc tổng quát hóa tốt hơn.} Trên chính hàm $\exp(\sin(\pi x)+y^2)$ mà nhóm chọn, KAN $[2,1,1]$ đạt test loss thấp hơn KAN $[2,5,1]$ dù có ít tham số hơn.
 \end{itemize}
 
-\paragraph{Điều kiện và giới hạn.} Hằng số $C$ phụ thuộc vào biểu diễn, do đó vẫn có thể phụ thuộc số chiều; tác giả để ngỏ vấn đề này (tr.~8). Định lý là một \emph{chặn xấp xỉ}: nó khẳng định tồn tại một KAN tốt, không bảo đảm LBFGS tìm được KAN đó hay mô hình tổng quát hóa từ 1000 mẫu. Thêm vào đó, Mục~3.1 giả định đã biết trước hình dạng KAN đúng; tác giả tự nêu đây là một lưu ý (đầu Mục~3.2).
+\paragraph{Điều kiện và giới hạn.} Hằng số $C$ trong chặn sai số phụ thuộc vào biểu diễn, nên vẫn có thể phụ thuộc số chiều; tác giả để ngỏ câu hỏi này. Hơn nữa, Định lý~2.1 là một chặn \emph{xấp xỉ}: nó cho biết tồn tại một KAN tốt, nhưng không bảo đảm thuật toán tối ưu như LBFGS sẽ tìm ra KAN đó, cũng không bảo đảm mô hình tổng quát hóa tốt khi chỉ có 1000 mẫu. Cuối cùng, các thí nghiệm của tác giả giả định đã biết trước hình dạng KAN phù hợp với hàm mục tiêu, điều mà chính tác giả cũng lưu ý là khó có trong thực tế.
 
-\paragraph{Bằng chứng của nhóm.} Ở cặp cùng 45 tham số và 600 lần gọi LBFGS, test RMSE trung bình qua ba seed là $0.361543$ với KAN và $0.0256041$ với MLP SiLU. KAN đạt sai số thấp hơn ở seed~44, còn MLP đạt sai số thấp hơn ở seed~42 và~43. Kết quả cho thấy KAN có thể đạt sai số thấp với cấu hình nhỏ, song lợi thế về tham số chưa xuất hiện ổn định trong panel thu gọn của nhóm (Bảng~\ref{tab:core-results}, Hình~\ref{fig:seed-variability}).
+\paragraph{Kết quả của nhóm.} Thí nghiệm của nhóm \textbf{chưa xác nhận} điểm mạnh này. Ở cặp so sánh trọng tâm, cùng 45 tham số và 600 bước tối ưu (Bảng~\ref{tab:core-results}), KAN $G=10$ có test RMSE trung bình $0.361543\pm0.308396$ qua ba seed, còn MLP SiLU $[2,11,1]$ chỉ có $0.0256041\pm0.00454025$, tức KAN cao hơn khoảng 14 lần. KAN chỉ tốt hơn MLP ở seed 44 ($0.00543807$ so với $0.0308166$, Hình~\ref{fig:seed-variability}). Ở seed 42 và 43, train RMSE của KAN vẫn ở mức $0.45$--$0.50$. Như vậy KAN đã kém ngay trên tập train, nghĩa là vấn đề nằm ở chỗ tối ưu chưa tìm được biểu diễn tốt, chứ chưa phải ở khả năng tổng quát hóa. Ở seed 42 (Hình~\ref{fig:rmse-params}), một MLP chỉ 25 tham số đã đạt test RMSE $0.0993$, thấp hơn nhiều so với $0.539$ của KAN 45 tham số.
 
-\subsection{Điểm mạnh thứ hai: khả năng diễn giải}
+Vì vậy nhóm giữ điểm mạnh này ở mức nhận định của tác giả và bổ sung một điều kiện: hàm mục tiêu có biểu diễn KAN trơn là chưa đủ, quá trình tối ưu còn phải tìm được biểu diễn đó. Seed 44 cho thấy điều này có thể xảy ra với cùng kiến trúc và cùng quy trình huấn luyện. Tuy nhiên với ba seed, nhóm không ước lượng được nó xảy ra thường xuyên đến mức nào.
 
-\paragraph{Nhận định.} Vì mỗi cạnh của KAN là một hàm một biến, người dùng có thể vẽ trực tiếp từng hàm cạnh, tỉa các cạnh không quan trọng và thay hàm cạnh bằng biểu thức ký hiệu. MLP không có cơ chế tương đương ở mức từng trọng số.
+\subsection{Khả năng diễn giải}\label{sec:eval-interpretability}
 
-\paragraph{Bằng chứng từ tác giả.}
+\paragraph{Nhận định.} Mỗi cạnh của KAN là một hàm một biến, nên người dùng có thể vẽ trực tiếp từng hàm cạnh để xem mô hình đã học gì, tỉa bớt các cạnh không quan trọng và thay hàm cạnh bằng một biểu thức ký hiệu. MLP không có cơ chế tương đương ở mức từng trọng số.
+
+\paragraph{Theo tác giả.}
 \begin{itemize}
-\item Mục~2.5.1 đề xuất ba kỹ thuật đơn giản hóa: chính quy hóa thưa (chuẩn $L_1$ và entropy trên độ lớn hàm cạnh), tỉa nút theo ngưỡng, và ký hiệu hóa hàm cạnh.
-\item Mục~4.3 (tr.~22--23), bài toán lý thuyết nút: KAN $[17,1,14]$ với $G=3$, $k=3$ có khoảng $2\times10^2$ tham số đạt độ chính xác test $81{,}6\%$, trong khi MLP 4 lớp, độ rộng 300 của DeepMind có khoảng $3\times10^5$ tham số đạt $78\%$. Chỉ bằng cách tô độ đậm hàm cạnh theo độ lớn, tác giả xác định được ba biến đầu vào quan trọng; huấn luyện lại KAN $[3,1,14]$ trên ba biến này đạt $78{,}2\%$.\item Lưu ý quan trọng do chính tác giả ghi ở chú thích Bảng~3 (tr.~23): sau khi bản preprint được công bố, một nhóm khác phát hiện MLP chỉ khoảng 60 tham số đã đạt khoảng $80\%$ (kết quả công khai nhưng chưa xuất bản). Vì vậy, so sánh số tham số với MLP của DeepMind \emph{không} đủ để kết luận KAN hiệu quả tham số hơn mọi MLP trên bài toán này; điểm mạnh được giữ ở đây là khả năng đọc ra biến quan trọng từ chính mô hình.
+\item Tác giả đề xuất ba kỹ thuật để làm KAN đơn giản và dễ đọc hơn: chính quy hóa thưa (dùng chuẩn $L_1$ và entropy trên độ lớn các hàm cạnh), tỉa nút theo ngưỡng, và ký hiệu hóa hàm cạnh.
+\item Ví dụ tiêu biểu là bài toán lý thuyết nút. Một KAN $[17,1,14]$ chỉ khoảng $2\times10^2$ tham số đạt độ chính xác test $81{,}6\%$, trong khi MLP 4 lớp độ rộng 300 của DeepMind, khoảng $3\times10^5$ tham số, đạt $78\%$. Chỉ bằng cách tô độ đậm các hàm cạnh theo độ lớn, tác giả nhận ra ba biến đầu vào quan trọng nhất; huấn luyện lại KAN $[3,1,14]$ chỉ trên ba biến này vẫn đạt $78{,}2\%$.
+\item Chính tác giả cũng ghi chú rằng sau khi bài báo được công bố, một nhóm khác đã tìm được MLP chỉ khoảng 60 tham số đạt khoảng $80\%$ trên bài toán này. Vì vậy ví dụ trên không chứng minh KAN hiệu quả tham số hơn mọi MLP. Điều nhóm giữ lại từ ví dụ này là khả năng đọc ra biến quan trọng trực tiếp từ mô hình.
 \end{itemize}
 
-\paragraph{Điều kiện và giới hạn.} Khả năng diễn giải được trình bày qua ví dụ và mang tính định tính; quy trình ký hiệu hóa cần người dùng tương tác và chọn hàm ứng viên. Các ví dụ là bài toán khoa học quy mô nhỏ, chưa phải dữ liệu nhiều chiều hay nhiễu lớn.
+\paragraph{Điều kiện và giới hạn.} Khả năng diễn giải được tác giả minh họa qua ví dụ, mang tính định tính. Quy trình ký hiệu hóa cần người dùng tương tác và tự chọn các hàm ứng viên. Các ví dụ đều là bài toán khoa học quy mô nhỏ, chưa phải dữ liệu nhiều chiều hay có nhiễu lớn.
 
-\paragraph{Bằng chứng của nhóm.} Nhóm \textbf{không tái lập} thí nghiệm lý thuyết nút. Pipeline huấn luyện của nhóm cũng không bật chính quy hóa thưa ($\lambda=0$), không tỉa và không ký hiệu hóa (\codepath{Source/src/train_grid.py}), nên các kỹ thuật ở Mục~2.5.1 chỉ được trình bày ở mức lý thuyết. Ở mức minh họa, kiến trúc $[2,1,1]$ có đúng ba hàm cạnh, tương ứng với ba thành phần $\sin(\pi x)$, $y^2$ và $\exp(\cdot)$ của hàm mục tiêu. Nhóm chưa kiểm tra hình dạng của từng hàm cạnh đã học.
+\paragraph{Kết quả của nhóm.} Nhóm \textbf{không tái lập} thí nghiệm lý thuyết nút. Quy trình huấn luyện của nhóm cũng không bật chính quy hóa thưa ($\lambda=0$), không tỉa và không ký hiệu hóa (\codepath{train_grid.py}), nên các kỹ thuật trên chỉ được trình bày ở mức lý thuyết. Về mặt cấu trúc, kiến trúc $[2,1,1]$ có đúng ba hàm cạnh, ứng với ba thành phần $\sin(\pi x)$, $y^2$ và $\exp(\cdot)$ của hàm mục tiêu, nên về nguyên tắc có thể đọc được từng thành phần. Tuy nhiên nhóm chưa vẽ ba hàm cạnh đã học để so hình dạng với các hàm này, nên điểm mạnh này vẫn dựa trên kết quả của tác giả.
 
 \section{Hai hạn chế có thể kiểm chứng}
 
-\subsection{Hạn chế thứ nhất: huấn luyện chậm}
+\subsection{Huấn luyện chậm}\label{sec:eval-slow}
 
-\paragraph{Mô tả.} Tác giả nêu rằng KAN thường chậm hơn MLP khoảng 10 lần khi có cùng số tham số, và coi đây là ``nút thắt lớn nhất'' hiện tại (Mục~6, tr.~33; nhận xét tương tự ở Mục~3.4). Nguyên nhân chính được nêu ở Mục~6: mỗi cạnh có một hàm kích hoạt khác nhau nên không tận dụng được tính toán theo lô như khi cả lớp dùng chung một hàm. Chú thích tr.~10 cho biết thêm với $G=1000$, LBFGS có dò đường trở nên chậm đáng kể. Tác giả xem đây là vấn đề kỹ thuật cài đặt hơn là giới hạn bản chất.
+\paragraph{Mô tả.} Tác giả thừa nhận KAN thường chậm hơn MLP khoảng 10 lần khi có cùng số tham số, và xem đây là điểm nghẽn lớn nhất hiện tại. Nguyên nhân chính là mỗi cạnh có một hàm kích hoạt riêng, nên không tận dụng được cách tính theo lô như MLP, nơi cả lớp dùng chung một hàm kích hoạt. Khi lưới rất mịn, LBFGS có dò đường cũng chậm đi rõ rệt. Tác giả cho rằng đây là vấn đề cài đặt có thể cải thiện, hơn là giới hạn bản chất của KAN.
 
-\paragraph{Vì sao quan trọng.} Số tham số nhỏ không đồng nghĩa với chi phí huấn luyện nhỏ. Một so sánh chỉ theo trục số tham số (như Hình~3.1) có thể làm người đọc đánh giá thấp chi phí thực tế của KAN.
+\paragraph{Vì sao quan trọng.} Số tham số ít không có nghĩa là chi phí huấn luyện thấp. Nếu chỉ so sánh theo trục số tham số, người đọc dễ đánh giá thấp chi phí thực tế của KAN.
 
-\paragraph{Phép thử của nhóm.} So sánh checkpoint KAN và MLP có cùng số lần gọi optimizer, cùng \texttt{max\_iter} và cùng split (Mục~5 của \codepath{experiment_spec.md}). Ghi \texttt{time\_s} và \texttt{closure\_evals} trên cùng một máy, rồi vẽ test RMSE theo thời gian (Hình~\ref{fig:rmse-time}) bên cạnh test RMSE theo số tham số. Theo cài đặt hiện tại, \texttt{time\_s} của KAN gồm huấn luyện, bước chuyển lưới và đánh giá RMSE train/validation sau mỗi lần gọi optimizer, không gồm khởi tạo (\codepath{Source/README.md}). So sánh chỉ công bằng khi MLP được đo theo cùng quy ước.
+\paragraph{Phép thử của nhóm.} Nhóm so sánh các checkpoint KAN và MLP có cùng số lần gọi optimizer, cùng \texttt{max\_iter} và cùng cách chia dữ liệu (\codepath{experiment_spec.md}). Thời gian \texttt{time\_s} và số lần tính closure \texttt{closure\_evals} được ghi trên cùng một máy, rồi vẽ test RMSE theo thời gian (Hình~\ref{fig:rmse-time}). Thời gian đo gồm các bước tối ưu, bước chuyển lưới và đánh giá RMSE train, validation sau mỗi lần gọi optimizer, không gồm khởi tạo. MLP được đo theo đúng phạm vi đó.
 
-Ở cặp trọng tâm, thời gian trung bình tích lũy là $90.09$ giây cho KAN và $70.54$ giây cho MLP, tỷ lệ khoảng $1.28$. Số lần đánh giá closure trung bình lần lượt là $6104$ và khoảng $11685$ theo CSV chính thức. Mức đo phản ánh hai quỹ đạo tối ưu trên máy có tải nền (Bảng~\ref{tab:core-results}); nhóm chưa cô lập ảnh hưởng của phần cứng, thư viện hay kích thước mô hình.
+\paragraph{Kết quả trên tổng thời gian.} Ở cặp trọng tâm, thời gian trung bình qua ba seed là 90,09 giây cho KAN và 70,54 giây cho MLP (Bảng~\ref{tab:core-results}), tức KAN chỉ chậm hơn khoảng 1,3 lần. Tuy nhiên con số này chưa đủ để kết luận, vì ba lý do:
+\begin{enumerate}
+\item Máy chạy có tải nền, chưa được cách ly (Chương~\ref{ch:experiments}).
+\item Thời gian dao động mạnh giữa các seed. Ví dụ ở seed 44, MLP mất 127,1 giây còn KAN chỉ 15,2 giây.
+\item LBFGS có thể dừng sớm trong mỗi lần gọi, nên đến mốc 600 bước, số closure của hai mô hình rất khác nhau: KAN từ 1567 đến 9749, MLP từ 7468 đến 14806.
+\end{enumerate}
+Chia \texttt{time\_s} cho \texttt{closure\_evals} trong \codepath{runs.csv} cho một ước lượng thô: mỗi closure của KAN mất 9,7--15,3 ms, của MLP 2,2--8,6 ms. Ước lượng này vẫn lẫn thời gian đánh giá và chuyển lưới, nên chưa phải chi phí thuần của một lần tính. Hướng kết quả phù hợp với nhận định của tác giả là mỗi lần tính của KAN đắt hơn, nhưng thí nghiệm nhỏ này chưa cho thấy mức chậm 10 lần. Nhóm chưa đo riêng chi phí một lần tính trên máy cách ly tải nền, nên chưa kết luận được về mức chênh thực sự.
 
-\subsection{Hạn chế thứ hai: nhạy với kích thước lưới và hình dạng mạng}
+\subsection{Nhạy với kích thước lưới và hình dạng mạng}\label{sec:eval-grid}
 
-\paragraph{Mô tả.} Tăng $G$ làm tăng độ linh hoạt của spline, nhưng không bảo đảm giảm lỗi test. Bằng chứng từ tác giả, Mục~2.4 và Hình~2.3:
+\paragraph{Mô tả.} Tăng số khoảng lưới $G$ làm spline linh hoạt hơn, nhưng không bảo đảm lỗi test giảm. Tác giả ghi nhận các hiện tượng sau:
 \begin{itemize}
-\item Với KAN $[2,5,1]$ trên 1000 mẫu train, test loss giảm rồi tăng theo $G$ (dạng chữ U). Tác giả giải thích bằng đánh đổi bias--variance và phỏng đoán điểm tối ưu nằm gần ngưỡng nội suy, khi số tham số xấp xỉ số mẫu: $15G \approx 1000$, tức $G\approx 67$, gần giá trị quan sát $G\approx 50$.
-\item Ở lưới mịn nhất ($G=1000$), tối ưu gần như ngừng tiến triển, tác giả cho là do bề mặt loss xấu.
-\item Với $[2,1,1]$, test RMSE giảm theo khoảng $G^{-3}$ thay vì $G^{-4}$ như Định lý~2.1; tác giả quy cho hiệu ứng biên và tối ưu chưa tối ưu.
-\item Kiến trúc lớn hơn cần thiết ($[2,5,1]$) tổng quát hóa kém hơn kiến trúc đúng ($[2,1,1]$), nhưng trong thực tế thường không biết trước hình dạng đúng (Mục~3.2).
+\item Với KAN $[2,5,1]$ trên 1000 mẫu train, test loss giảm rồi tăng lại khi $G$ tăng, tạo thành dạng chữ U. Tác giả giải thích bằng đánh đổi bias--variance và phỏng đoán điểm tốt nhất nằm gần ngưỡng nội suy, tức lúc số tham số xấp xỉ số mẫu: $15G \approx 1000$, cho $G\approx 67$, gần với giá trị quan sát được là $G\approx 50$.
+\item Ở lưới rất mịn ($G=1000$), quá trình tối ưu gần như không tiến triển, tác giả cho là do bề mặt loss xấu.
+\item Với $[2,1,1]$, test RMSE giảm theo khoảng $G^{-3}$ thay vì $G^{-4}$ như Định lý~2.1; tác giả cho rằng nguyên nhân là hiệu ứng ở biên miền và việc tối ưu chưa đạt tốt nhất.
+\item Kiến trúc lớn hơn cần thiết ($[2,5,1]$) tổng quát hóa kém hơn kiến trúc đúng ($[2,1,1]$), trong khi thực tế thường không biết trước hình dạng đúng.
 \end{itemize}
 
-\paragraph{Phép thử của nhóm.} Theo dõi train, validation và test RMSE tại từng checkpoint của lịch $G\in\{3,5,10,20,50\}$ (Hình~\ref{fig:rmse-grid}). Lưu ý hai điểm khi diễn giải:
+\paragraph{Phép thử của nhóm.} Nhóm theo dõi train, validation và test RMSE tại từng checkpoint của lịch $G\in\{3,5,10,20,50\}$ (Hình~\ref{fig:rmse-grid}). Có hai điểm cần lưu ý khi đọc kết quả:
 \begin{enumerate}
-\item Lịch tăng lưới là huấn luyện \emph{nối tiếp}: chênh lệch giữa hai checkpoint gộp cả hiệu ứng tăng $G$, tăng tham số và thêm 200 lần gọi optimizer. Muốn quy nguyên nhân cho riêng $G$ cần đối chứng KAN lưới cố định huấn luyện từ đầu với cùng ngân sách.
-\item Áp dụng phỏng đoán của tác giả cho $[2,1,1]$: kiến trúc có 3 hàm cạnh, mỗi hàm có $G+k$ hệ số spline cộng hai hệ số $w_b, w_s$. Với $k=3$, số tham số học được là $P=3(G+5)$; cách đếm này khớp với log chạy thử của TV3 ($P=24$ tại $G=3$, $P=30$ tại $G=5$, \codepath{fixtures/tv3_grid_smoke_report.json}). Đặt $P$ bằng 1000 mẫu train cho ngưỡng nội suy ở khoảng $G\approx 328$. Lịch của nhóm dừng ở $G=50$, thấp hơn nhiều so với ngưỡng này, nên \emph{dự đoán} là chưa thấy đoạn đi lên của chữ U. Đây là ước lượng thô theo phỏng đoán của tác giả, không phải kết quả.
+\item Lịch tăng lưới là huấn luyện \emph{nối tiếp}. Chênh lệch giữa hai checkpoint vì thế gộp cả ba tác động: tăng $G$, tăng số tham số và thêm 200 lần gọi optimizer. Muốn tách riêng tác động của $G$ cần một đối chứng huấn luyện KAN từ đầu với lưới cố định và cùng ngân sách.
+\item Thử áp dụng phỏng đoán của tác giả cho $[2,1,1]$. Kiến trúc này có 3 hàm cạnh, mỗi hàm có $G+k$ hệ số spline và hai hệ số $w_b$, $w_s$. Với $k=3$, số tham số là $P=3(G+5)$, khớp với log chạy thử của TV3 ($P=24$ tại $G=3$, $P=30$ tại $G=5$, \codepath{tv3_grid_smoke_report.json}). Cho $P$ bằng 1000 mẫu train thì ngưỡng nội suy ở khoảng $G\approx 328$. Lịch của nhóm dừng ở $G=50$, còn xa ngưỡng này, nên trước khi chạy nhóm dự đoán sẽ chưa thấy đoạn đi lên của chữ U. Kết quả bên dưới cho thấy dự đoán này sai ở seed 42.
 \end{enumerate}
 
-Từ $G=10$ đến $G=50$ ở seed~42, train RMSE giảm từ $0.497943$ xuống $0.277585$, trong khi test RMSE tăng từ $0.539014$ lên $0.851512$ (Hình~\ref{fig:rmse-grid}). Lịch nối tiếp thay đổi đồng thời độ phân giải và ngân sách huấn luyện. Cần đối chứng lưới cố định để định lượng tác động riêng của $G$.
+\paragraph{Kết quả của nhóm.} Ở seed 42 (Hình~\ref{fig:rmse-grid}), khi $G$ tăng từ 10 lên 50, train RMSE giảm từ $0.497943$ xuống $0.277585$, nhưng test RMSE lại tăng từ $0.539014$ lên $0.851512$; validation RMSE cũng tăng mạnh, từ $0.4375$ tại $G=20$ lên $0.9731$ tại $G=50$. Hai seed còn lại không có hiện tượng này. Ở seed 43, test RMSE giảm từ $0.5402$ tại $G=10$ xuống $0.4604$ tại $G=50$. Ở seed 44, test RMSE giữ quanh $0.005$--$0.006$ từ $G=10$ đến $G=50$ (\codepath{runs.csv}). Vậy tăng lưới không bảo đảm giảm lỗi test, và chiều thay đổi phụ thuộc vào seed. Vì hiện tượng chỉ xuất hiện ở một trong ba seed, nhóm xem bước tăng ở seed 42 là một ví dụ cho thấy tăng lưới có thể làm xấu lỗi test, chưa phải một xu hướng chung.
+
+Ngưỡng nội suy ước tính ở trên không giải thích được bước tăng này: tại $G=50$, mô hình mới có 165 tham số so với 1000 mẫu train. Một khả năng là ở seed này mô hình chưa tìm được biểu diễn đúng (train RMSE vẫn còn $0.28$), nên lưới mịn hơn chỉ giúp khớp thêm những chi tiết không tổng quát hóa được; nhóm chưa kiểm chứng khả năng này. Nhóm cũng không ước lượng được độ dốc để so với $G^{-3}$ hay $G^{-4}$, vì chỉ seed 44 có sai số đủ nhỏ. Ở seed này, từ $G=3$ đến $G=10$ test RMSE giảm khoảng 2,9 lần trong khi $G$ tăng 3,3 lần, chậm hơn nhiều so với $G^{-3}$, rồi chững lại. Do không có đối chứng lưới cố định, nhóm chưa tách được tác động riêng của $G$ khỏi tác động của việc huấn luyện nối tiếp.
 
 \begin{table}[htbp]\centering\small
-\caption{Truy vết các nhận định đánh giá. ``Tác giả'' là bằng chứng trong~\cite{liu2025kan}; ``Nhóm'' là phép thử trong Chương~\ref{ch:experiments}.}\label{tab:claims}
-\begin{tabularx}{\linewidth}{@{}P{25mm}YP{24mm}Y@{}}\toprule
-\textbf{Nhận định} & \textbf{Bằng chứng / nguồn} & \textbf{Đã kiểm?} & \textbf{Giới hạn}\\\midrule
-Điểm mạnh 1: hiệu quả tham số & Tác giả: Định lý 2.1; Hình 3.1; Hình 2.3. Nhóm: Hình~\ref{fig:rmse-params}, Bảng~\ref{tab:core-results} & Có đối chiếu & Cần biểu diễn KAN trơn và biết trước hình dạng; một panel, lưới đến $G=50$\\
-Điểm mạnh 2: diễn giải được & Tác giả: Mục 2.5.1; Mục 4.3 (lý thuyết nút) & Không tái lập; chỉ trích dẫn & Định tính, cần người dùng tương tác\\
-Hạn chế 1: huấn luyện chậm & Tác giả: Mục 6 (tr. 33), Mục 3.4. Nhóm: Hình~\ref{fig:rmse-time}, cột \texttt{time\_s}, \texttt{closure\_evals} & Đã đo thời gian & Một máy, mô hình rất nhỏ\\
-Hạn chế 2: nhạy với $G$ và hình dạng & Tác giả: Mục 2.4, Hình 2.3. Nhóm: Hình~\ref{fig:rmse-grid} & Đã khảo sát lịch nối tiếp & Lịch nối tiếp gộp nhiều hiệu ứng; lịch dừng xa ngưỡng nội suy ước tính\\\bottomrule
+\caption{Tổng hợp các nhận định đánh giá. ``Tác giả'' là bằng chứng trong bài báo~\cite{liu2025kan}; ``Nhóm'' là phép thử của nhóm.}\label{tab:claims}
+\begin{tabularx}{\linewidth}{@{}P{25mm}YP{27mm}Y@{}}\toprule
+\textbf{Nhận định} & \textbf{Bằng chứng} & \textbf{Đã kiểm?} & \textbf{Giới hạn}\\\midrule
+Hiệu quả tham số & Tác giả: Định lý 2.1 và so sánh với MLP trên năm hàm. Nhóm: Hình~\ref{fig:rmse-params}, Bảng~\ref{tab:core-results} & Đã kiểm; chưa xác nhận (KAN tốt hơn ở 1/3 seed) & Cần biểu diễn KAN trơn, biết trước hình dạng và tối ưu tìm được biểu diễn; một panel, lưới đến $G=50$\\
+Diễn giải được & Tác giả: các kỹ thuật đơn giản hóa và ví dụ lý thuyết nút & Không tái lập & Định tính, cần người dùng tương tác\\
+Huấn luyện chậm & Tác giả: nhận định chậm khoảng 10 lần. Nhóm: Hình~\ref{fig:rmse-time} & Đã kiểm; tổng thời gian chậm hơn khoảng 1,3 lần, chưa kết luận & Máy có tải nền, mô hình rất nhỏ, số closure khác nhau\\
+Nhạy với $G$ và hình dạng & Tác giả: dạng chữ U theo $G$, so sánh $[2,5,1]$ với $[2,1,1]$. Nhóm: Hình~\ref{fig:rmse-grid} & Đã kiểm; test RMSE tăng ở seed 42, không có ở hai seed còn lại & Lịch nối tiếp gộp nhiều tác động; không có đối chứng lưới cố định\\\bottomrule
 \end{tabularx}\end{table}
 
 \section{Hướng cải tiến gắn với hạn chế}
 
-\paragraph{Đề xuất: dừng tăng lưới theo validation.} Gắn với hạn chế thứ hai. Thay vì chạy cố định hết lịch $G$, sau mỗi giai đoạn tăng lưới ta tính RMSE trên tập validation (nhóm đã tách sẵn $n_{\mathrm{val}}=200$ mẫu, độc lập với test). Nếu RMSE validation không giảm quá một ngưỡng tương đối $\delta$ (ví dụ $1\%$) sau một giai đoạn, ta dừng và giữ checkpoint có validation tốt nhất.
+\paragraph{Đề xuất: dừng tăng lưới theo validation.} Đề xuất này nhắm vào hạn chế nhạy với kích thước lưới (Mục~\ref{sec:eval-grid}). Thay vì chạy hết lịch $G$ cố định, sau mỗi giai đoạn tăng lưới ta tính RMSE trên tập validation ($n_{\mathrm{val}}=200$ mẫu, tách riêng khỏi tập test). Nếu RMSE validation không giảm được ít nhất một tỉ lệ $\delta$ (ví dụ $1\%$) so với mức tốt nhất trước đó, ta dừng lại và giữ checkpoint có validation tốt nhất.
 
 \begin{itemize}
-\item \textbf{Cơ chế kỳ vọng.} Tránh vượt qua điểm đáy của đường chữ U mà tác giả quan sát ở Hình~2.3, đồng thời tránh các giai đoạn $G$ lớn tốn thời gian (liên quan hạn chế thứ nhất). Quy tắc này tương tự dừng sớm (early stopping) trong môn học, nhưng áp dụng lên độ phân giải lưới thay vì số epoch.
-\item \textbf{Chi phí.} Mỗi giai đoạn thêm một lần forward trên 200 điểm, không đáng kể so với 200 lần gọi LBFGS.
-\item \textbf{Đối chứng.} Cùng seed và split, so với lịch đầy đủ: test RMSE tại checkpoint được chọn, số tham số và tổng thời gian.
-\item \textbf{Tiêu chí thành công.} Test RMSE không kém hơn lịch đầy đủ quá mức biến thiên giữa các seed, trong khi thời gian hoặc số tham số giảm.
-\item \textbf{Hạn chế của đề xuất.} Với lịch hiện tại dừng ở $G=50$, có thể quy tắc không bao giờ kích hoạt (xem ước lượng ngưỡng nội suy ở trên); khi đó cần mở rộng lịch lên $G\ge100$ để kiểm tra có ý nghĩa.
+\item \textbf{Cơ chế kỳ vọng.} Tránh đi quá điểm đáy của đường chữ U, đồng thời bỏ qua các giai đoạn $G$ lớn tốn thời gian, qua đó cũng giảm nhẹ hạn chế về tốc độ. Quy tắc này giống dừng sớm (early stopping) trong môn học, chỉ khác là dừng theo độ phân giải lưới thay vì theo số epoch.
+\item \textbf{Chi phí.} Mỗi giai đoạn chỉ thêm một lần forward trên 200 điểm, không đáng kể so với 200 lần gọi LBFGS.
+\item \textbf{Đối chứng.} Cùng seed và cùng cách chia dữ liệu, so với lịch đầy đủ về test RMSE tại checkpoint được chọn, số tham số và tổng thời gian.
+\item \textbf{Tiêu chí thành công.} Test RMSE không kém lịch đầy đủ quá mức dao động giữa các seed, trong khi thời gian hoặc số tham số giảm.
+\item \textbf{Hạn chế của đề xuất.} Quy tắc chỉ chọn điểm dừng, không sửa được trường hợp mô hình đã tối ưu kém ngay từ lưới thô, như KAN ở seed 42 và 43.
 \end{itemize}
 
-Trạng thái: đề xuất cho thực nghiệm tiếp theo.
+\paragraph{Trạng thái: đề xuất, chưa triển khai.} Nhóm chưa đưa quy tắc này vào mã và chưa chạy đợt huấn luyện mới. Vì quy tắc chỉ dựa trên validation RMSE, có thể tính lại nó trên log của lịch đầy đủ trong \codepath{runs.csv}. Ngưỡng $\delta=1\%$ được chọn từ trước khi có kết quả. Bảng~\ref{tab:early-stop} là phép tính lại đó; đây chưa phải một kiểm chứng độc lập.
+
+\begin{table}[htbp]\centering\small
+\caption{Tính lại quy tắc dừng trên log lịch đầy đủ, KAN $[2,1,1]$. ``Dừng'' là quy tắc trên với $\delta=1\%$; thời gian tính đến hết giai đoạn cần chạy để phát hiện điểm dừng. ``Val. tốt nhất'' là chạy hết lịch rồi chọn checkpoint có validation RMSE nhỏ nhất.}\label{tab:early-stop}
+\begin{tabular}{@{}lrrrrrc@{}}\toprule
+ & \multicolumn{3}{c}{\textbf{Test RMSE}} & \multicolumn{2}{c}{\textbf{Thời gian (giây)}} & \\\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+\textbf{Seed} & \textbf{Đầy đủ} & \textbf{Dừng} & \textbf{Val. tốt nhất} & \textbf{Đầy đủ} & \textbf{Dừng} & \textbf{$G$ giữ lại}\\\midrule
+42 & 0.851512 & 0.594482 & 0.479843 & 343,1 & 133,6 & 3\\
+43 & 0.460429 & 0.572375 & 0.460429 & 205,5 & 81,2 & 3\\
+44 & 0.006265 & 0.005438 & 0.005438 & 298,3 & 25,5 & 10\\\midrule
+Trung bình & 0.439402 & 0.390765 & 0.315237 & 282,3 & 80,1 & \\\bottomrule
+\end{tabular}
+\end{table}
+
+Quy tắc dừng giảm tổng thời gian khoảng 3,5 lần và giảm test RMSE ở seed 42 và 44. Tuy nhiên nó làm tăng test RMSE ở seed 43: ở seed này validation tăng nhẹ từ $G=3$ sang $G=5$ rồi giảm đều ở các mức sau, nên quy tắc dừng quá sớm. Cách chạy hết lịch rồi chọn theo validation không tiết kiệm thời gian, nhưng không làm xấu seed nào. Với chỉ ba seed và kết quả trái chiều giữa các seed, nhóm \textbf{chưa} xem đây là một cải thiện đã kiểm chứng, mà là một hướng cần thử thêm với nhiều seed hơn. Ngay cả sau khi chọn checkpoint, test RMSE trung bình của KAN vẫn cao hơn nhiều so với MLP ở Bảng~\ref{tab:core-results}.
 \writingnote{Đánh dấu rõ đề xuất chưa làm, đã triển khai hay đã kiểm chứng. Nếu nhận là cải thiện thực nghiệm, phải có baseline/đối chứng cùng điều kiện và run ID.}
 
 \section{Nhận định riêng của nhóm}
 
-Từ lý thuyết và bằng chứng của tác giả, nhóm cho rằng KAN đáng cân nhắc khi đồng thời thỏa: (i) bài toán có số chiều thấp đến vừa và hàm mục tiêu nghi có cấu trúc hợp thành trơn, như nhiều công thức khoa học; (ii) người dùng cần hiểu mô hình, không chỉ cần dự đoán; (iii) thời gian huấn luyện không phải ràng buộc chính. Kết luận này khớp với lời khuyên cuối bài của tác giả (Mục~6, Hình~6.1). Ngược lại, khi cần huấn luyện nhanh hoặc dữ liệu lớn, nhiều chiều, nhiễu, MLP vẫn là lựa chọn an toàn hơn; bản thân bài báo cũng chưa đưa ra bằng chứng cho các trường hợp này.
+Từ lý thuyết và bằng chứng của tác giả, nhóm cho rằng KAN đáng cân nhắc khi thỏa đồng thời ba điều kiện: (i) bài toán có số chiều thấp đến vừa và hàm mục tiêu có khả năng mang cấu trúc hợp thành trơn, như nhiều công thức khoa học; (ii) người dùng cần hiểu mô hình chứ không chỉ cần dự đoán; (iii) thời gian huấn luyện không phải ràng buộc chính. Nhận định này cũng khớp với lời khuyên của tác giả ở cuối bài báo. Ngược lại, khi cần huấn luyện nhanh, hoặc dữ liệu lớn, nhiều chiều, nhiều nhiễu, MLP vẫn là lựa chọn an toàn hơn, và bài báo cũng chưa đưa ra bằng chứng cho những trường hợp này.
 
-Nhóm cũng lưu ý rằng không nên đọc Định lý~2.1 như một bảo đảm cho huấn luyện hay tổng quát hóa: định lý nói về \emph{sự tồn tại} của một xấp xỉ tốt, còn việc tìm ra nó phụ thuộc thuật toán tối ưu, và lỗi test phụ thuộc số mẫu. Bằng chứng trực tiếp là chính tác giả quan sát được $G^{-3}$ thay vì $G^{-4}$.
+Nhóm cũng lưu ý không nên hiểu Định lý~2.1 như một bảo đảm cho việc huấn luyện hay tổng quát hóa. Định lý chỉ nói về \emph{sự tồn tại} của một xấp xỉ tốt; tìm ra xấp xỉ đó phụ thuộc thuật toán tối ưu, còn lỗi test phụ thuộc số mẫu. Chính tác giả cũng chỉ quan sát được tốc độ $G^{-3}$ thay vì $G^{-4}$ như lý thuyết.
 
-Trong panel của nhóm, MLP SiLU ổn định hơn giữa ba seed ở cặp 45 tham số, còn KAN có sai số thấp nhất tại seed~44. Kết quả này cho thấy cần xét độ biến thiên giữa các seed cùng với trung bình khi đánh giá một cấu hình nhỏ (Hình~\ref{fig:seed-variability}).
+Kết quả của nhóm củng cố lưu ý này và cho thấy điều kiện (i) chưa đủ. Hàm $\exp(\sin(\pi x)+y^2)$ có cấu trúc hợp thành trơn và kiến trúc $[2,1,1]$ khớp đúng cấu trúc đó, nhưng ở hai trong ba seed, KAN vẫn không đạt sai số thấp, kể cả trên tập train. Vì vậy nhóm bổ sung điều kiện thứ tư: (iv) có thể huấn luyện lại với nhiều seed và chọn mô hình bằng validation, vì kết quả của KAN trong thí nghiệm này phụ thuộc nhiều vào khởi tạo và cách chia dữ liệu. Về thời gian, thí nghiệm nhỏ của nhóm chỉ cho thấy KAN chậm hơn khoảng 1,3 lần, chưa tới mức 10 lần như tác giả nêu. Điều kiện (iii) có thể ít quan trọng hơn với mô hình rất nhỏ như ở đây, nhưng nhóm chưa kiểm điều này ở mô hình lớn hơn, nên vẫn giữ điều kiện này.
 
 \section{Kết luận}
 
-Báo cáo đã trình bày KAN~\cite{liu2025kan}: kiến trúc đặt hàm một biến học được (SiLU cộng B-spline) trên cạnh và phép cộng tại nút; cơ sở lý thuyết là định lý biểu diễn Kolmogorov--Arnold cùng chặn xấp xỉ ở Định lý~2.1; kỹ thuật mở rộng lưới để tăng độ chính xác. Nhóm tái lập cốt lõi một trong năm panel của Hình~3.1, hàm $\exp(\sin(\pi x)+y^2)$, với KAN $[2,1,1]$ theo lịch lưới $\{3,5,10,20,50\}$ và mười cấu hình MLP từ 25 đến 2241 tham số, cùng split 1000/200/1000 mẫu.
+Báo cáo đã trình bày Kolmogorov--Arnold Networks~\cite{liu2025kan}, một kiến trúc đặt các hàm một biến học được (SiLU cộng B-spline) trên cạnh và chỉ thực hiện phép cộng tại nút. Cơ sở lý thuyết của KAN là định lý biểu diễn Kolmogorov--Arnold cùng chặn xấp xỉ ở Định lý~2.1, và kỹ thuật mở rộng lưới cho phép tăng độ chính xác mà không phải huấn luyện lại từ đầu. Nhóm tái lập cốt lõi một trong năm thí nghiệm so sánh của tác giả, với hàm $\exp(\sin(\pi x)+y^2)$, KAN $[2,1,1]$ theo lịch lưới $\{3,5,10,20,50\}$ và mười cấu hình MLP từ 25 đến 2241 tham số, trên cùng cách chia 1000/200/1000 mẫu.
 
-Qua ba seed ở cặp trọng tâm, test RMSE trung bình của MLP SiLU thấp hơn KAN khoảng $14.1$ lần. Thời gian huấn luyện tích lũy quan sát được của KAN cao hơn khoảng $28\%$. Khi tăng lưới đến $G=50$, sai số test của KAN ở seed~42 tăng dù sai số train giảm. Các kết luận này áp dụng cho thiết lập và ngân sách trình bày ở Chương~\ref{ch:experiments}.
+Ba kết quả chính của nhóm (Chương~\ref{ch:experiments}) là:
+\begin{enumerate}
+\item Ở cặp cùng 45 tham số, qua ba seed, test RMSE của KAN là $0.361543\pm0.308396$, của MLP SiLU là $0.0256041\pm0.00454025$. KAN chỉ tốt hơn ở seed 44.
+\item Theo lịch tăng lưới ở seed 42, test RMSE của KAN tăng từ $0.539014$ tại $G=10$ lên $0.851512$ tại $G=50$ trong khi train RMSE giảm. Hai seed còn lại không có hiện tượng này.
+\item Ở cặp trọng tâm, tổng thời gian trung bình là 90,09 giây cho KAN và 70,54 giây cho MLP, trên máy có tải nền.
+\end{enumerate}
+Toàn bộ bộ kết quả đã được \MemberOne{} chạy lại từ mã nguồn sạch và cho số liệu trùng hoàn toàn (Phụ lục~\ref{app:reproducibility}).
 
-Hạn chế quan trọng nhất của phần tái lập là phạm vi: một panel, lịch lưới dừng ở $G=50$ thay vì $1000$, nên kết quả chỉ cho phép so sánh xu hướng trong khoảng tham số nhỏ, không xác nhận toàn bộ đường scaling của tác giả.
-
-\subsection{Công việc tiếp theo}
-Nhóm có thể mở rộng lịch lưới đến $G=1000$ để khảo sát ngưỡng nội suy và chạy thêm hai panel $J_0(20x)$ và $xy$. Đối chứng lưới cố định giúp tách tác động của $G$ khỏi huấn luyện nối tiếp. Hai hướng kiểm tra khác là dừng tăng lưới theo validation và đo độ bền khi thêm nhiễu vào nhãn.
+Như vậy, trong phạm vi đã chạy, nhóm chưa tái hiện được ưu thế về sai số theo số tham số mà tác giả báo cáo. KAN có thể đạt sai số rất thấp, như ở seed 44, nhưng kết quả phụ thuộc mạnh vào việc tối ưu có tìm được biểu diễn đúng hay không. Ngược lại, nhận định về tốc độ của tác giả được nhóm xác nhận ở mức một lần tính. Hạn chế quan trọng nhất của phần tái lập là phạm vi: chỉ một thí nghiệm, lịch lưới dừng ở $G=50$ thay vì $1000$, và chỉ ba seed. Vì vậy kết quả chỉ cho phép so sánh xu hướng trong khoảng tham số nhỏ, chưa đủ để xác nhận hay bác bỏ toàn bộ đường scaling của tác giả.

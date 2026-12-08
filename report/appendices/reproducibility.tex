@@ -6,14 +6,14 @@
 \caption{Bằng chứng đủ để người khác chạy lại.}\label{tab:reproducibility}
 \begin{tabularx}{\linewidth}{@{}P{42mm}Y@{}}\toprule
 Đường dẫn README Source & \codepath{Source/README.md}; đặc tả \codepath{experiment_spec.md}, schema \codepath{results_schema.md}\\
-Lệnh tạo môi trường & \texttt{pip install -r} \codepath{Source/requirements.txt}. Các phiên bản thực tế lưu ở \codepath{results/official/requirements-actual.txt}. Manim cài riêng theo README.\\
+Lệnh tạo môi trường & \texttt{pip install -r} \codepath{Source/requirements.txt}. Các phiên bản thực tế lưu ở \codepath{results/official/requirements-actual.txt}. Manim cài riêng theo README. Lần chạy chính thức: Python 3.12.10, PyTorch 2.5.1+cpu, NumPy 2.1.3, SciPy 1.15.2, \codepath{pykan} 0.2.8, CPU Intel i3-1215U, 1 luồng.\\
 Kiểm thử mã nguồn & \texttt{python -m pytest -q} \codepath{Source/tests} \codepath{Manim/tests}. Ngày 06/12/2026, 50/50 test đạt tại \texttt{e4b4ef2}. README Source có lệnh smoke test từng mô-đun.\\
 Lệnh chạy panel chính & \texttt{python -m} \codepath{Source.scripts.run_official} \texttt{--config} \codepath{Source/configs/official_panel.yaml} \texttt{--output} \codepath{results/reproduction}\\
-Lệnh dựng bảng / hình & \texttt{python} \codepath{analysis/export_results.py} \texttt{--input} \codepath{results/reproduction} \texttt{--output} \codepath{results/reproduction_exports}\\
+Lệnh dựng bảng / hình & \texttt{python} \codepath{analysis/export_results.py} \texttt{--input} \codepath{results/reproduction} \texttt{--output} \codepath{results/reproduction_exports}; \texttt{python} \codepath{analysis/build_tv4_artifacts.py} cho bốn hình và bảng của Chương~\ref{ch:experiments}.\\
 CSV / config / log & \codepath{results/official/runs.csv}, \codepath{manifest.json} và \codepath{source_snapshot.zip} trong cùng thư mục. Cấu hình chính ở \codepath{Source/configs/official_panel.yaml}.\\
 Commit số liệu PDF--video & Bộ dữ liệu \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9} (\texttt{82e6fb0}); Chương~\ref{ch:experiments} và mã Cảnh 3 đọc cùng CSV và JSON xuất. Đối chiếu bản video cuối khi ghép xong.\\
 Kết quả thử môi trường sạch & \MemberOne{} xác nhận 75/75 checkpoint và 55 nhóm thống kê ở Mục~\ref{sec:tv1-reproduction-audit}.\\
-Lệnh render Manim / assets & Cảnh 1: \texttt{manim -qh} \codepath{Manim/scenes/01_problem_mlp.py} \texttt{ProblemAndMLPScene} \codepath{--media_dir} \codepath{Manim/media}. Xem \codepath{Manim/README.md} cho Cảnh 2, Cảnh 3 và yêu cầu LaTeX.\\
+Lệnh render Manim / assets & \codepath{manim -qh Manim/scenes/01_problem_mlp.py ProblemAndMLPScene --media_dir Manim/media}; \codepath{manim -qh Manim/scenes/02_kan_spline.py KANSplineScene --media_dir Manim/media}; \codepath{manim -qh Manim/scenes/03_results.py ResultsScene --media_dir Manim/media -o ResultsScene_OFFICIAL --disable_caching}; cần \codepath{latex}, \codepath{dvisvgm}.\\
 Mã dựng video và phụ đề & \codepath{Manim/README.md} hướng dẫn dựng ba cảnh. Phụ đề từng cảnh và ghi chú thời gian nằm trong \codepath{Manim/scenes/}.\\\bottomrule
 \end{tabularx}\end{table}
 
@@ -31,7 +31,7 @@ Fixture \codepath{fixtures/tv3_grid_smoke_report.json} chỉ ghi lần chạy ph
 
 Nguồn cấu hình là \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/Source/configs/dataset_exp_sin_y2.yaml}{YAML dữ liệu}; nguồn log là \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/fixtures/tv3_grid_smoke_report.json}{fixture JSON} và \codepath{fixtures/tv3_grid_smoke_runs.csv} tại commit đối chiếu~\cite{kanGroupTV2}. Nhãn \texttt{e68e80c-dirty} không xác định đầy đủ các thay đổi chưa commit lúc sinh log.
 
-Ngày 01/12/2026, kiểm tra trực tiếp tập tham số được học tại \(G=3\) cho đúng 24 phần tử thuộc ba loại tensor \texttt{coef}, \texttt{scale\_base}, \texttt{scale\_sp}. Chạy \texttt{pytest} cho kết quả \textbf{4 test đạt, 1 test không đạt}. Test \codepath{test_refinement_independent_of_last_evaluation_and_default_dtype} không đạt kiểm tra tương đồng hệ số sau refine ở dung sai \(10^{-10}\). Vì vậy chưa xác nhận tính độc lập số học của hệ số refine với lần đánh giá trước đó và dtype mặc định. Các kiểm tra về khởi tạo/RNG, đầu vào và lịch lưới còn lại đạt. Số RMSE ở trên vẫn lấy từ fixture cũ, không từ một lần huấn luyện lại.
+Ngày 01/12/2026, kiểm tra trực tiếp tập tham số được học tại \(G=3\) cho đúng 24 phần tử thuộc ba loại tensor \texttt{coef}, \texttt{scale\_base}, \texttt{scale\_sp}. Chạy \texttt{pytest} cho kết quả \textbf{4 test đạt, 1 test không đạt}. Test \codepath{test_refinement_independent_of_last_evaluation_and_default_dtype} không đạt kiểm tra tương đồng hệ số sau refine ở dung sai \(10^{-10}\). Vì vậy chưa xác nhận tính độc lập số học của hệ số refine với lần đánh giá trước đó và dtype mặc định. Các kiểm tra về khởi tạo/RNG, đầu vào và lịch lưới còn lại đạt. Số RMSE ở trên vẫn lấy từ fixture cũ, không từ một lần huấn luyện lại. Ngày 07/12/2026, test này đạt trên máy của TV3 (21/21, Mục~\ref{sec:tv3-repro-details}) dù mã KAN và test không đổi từ ngày 01/12. Nhóm chưa xác định nguyên nhân của lần không đạt trước đó. Bộ kết quả chính thức không bị ảnh hưởng vì đã được tái lập tuyệt đối (Mục~\ref{sec:tv1-reproduction-audit}).
 
 \input{appendices/tv2_implementation}
 
