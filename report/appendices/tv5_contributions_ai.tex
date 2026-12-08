@@ -7,10 +7,10 @@
 \begin{tabularx}{\linewidth}{@{}P{25mm}YYP{22mm}@{}}\toprule
 \textbf{Người} & \textbf{Nhiệm vụ} & \textbf{Đầu ra thực tế / minh chứng} & \textbf{Hoàn thành}\\\midrule
 \MemberOne{} & Dữ liệu/MLP; Chương~\ref{ch:introduction} và tóm tắt; Cảnh 1; phối hợp tích hợp và nghiệm thu & Đã bàn giao bộ sinh dữ liệu, 10 cấu hình MLP, kiểm thử và schema CSV; Chương~\ref{ch:introduction} và tóm tắt theo số liệu chính thức; Cảnh 1 (110 giây), giao diện Manim chung và ghi chú lời dẫn. Đã kiểm chạy lại panel ở Phụ lục~\ref{app:reproducibility}. & 100\% phần riêng; chờ rà bản ghép\\
-TV2 & Báo cáo KAN; adapter KAN; Cảnh 2; tích hợp Source và Manim & Chương~\ref{ch:theory}, adapter và kiểm thử KAN, Cảnh 2 (150 giây), ghi chú và phụ đề nháp. & Chưa chốt\\
-TV3 & Huấn luyện, lịch lưới, metric, CSV, biểu đồ và phân tích mã & Chương~\ref{ch:training}, trích mã, manifest và bộ kết quả 75 checkpoint qua \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9}. & Chưa chốt\\
-TV4 & Thiết lập, kết quả, Cảnh 3, kịch bản và phụ đề & Chương~\ref{ch:experiments}, biểu đồ, mã Cảnh 3 và phụ đề chính thức của cảnh qua \href{https://github.com/bphong-cyrus/KAN-project/pull/11}{PR \#11}. & Chưa chốt\\
-TV5 & Đánh giá, kết luận, phụ lục, lời đọc và hậu kỳ & Chương~\ref{ch:evaluation} và khung hai phụ lục. Video công khai chờ bàn giao. & Chưa chốt\\\bottomrule
+\MemberTwo{} & Báo cáo KAN; adapter KAN; Cảnh 2; tích hợp Source và Manim & Chương~\ref{ch:theory}, adapter và kiểm thử KAN, Cảnh 2 (150 giây), ghi chú và phụ đề nháp. & Chưa chốt\\
+\MemberThree{} & Huấn luyện, lịch lưới, metric, CSV, biểu đồ và phân tích mã & Chương~\ref{ch:training}, trích mã, manifest và bộ kết quả 75 checkpoint qua \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9}. & Chưa chốt\\
+\MemberFour{} & Thiết lập, kết quả, Cảnh 3, kịch bản và phụ đề & Chương~\ref{ch:experiments}, biểu đồ, mã Cảnh 3 và phụ đề chính thức của cảnh qua \href{https://github.com/bphong-cyrus/KAN-project/pull/11}{PR \#11}. & Chưa chốt\\
+\MemberFive{} & Đánh giá, kết luận, phụ lục, lời đọc và hậu kỳ & Chương~\ref{ch:evaluation} và khung hai phụ lục. Video công khai chờ bàn giao. & Chưa chốt\\\bottomrule
 \end{tabularx}\end{table}
 Tỷ lệ ở Bảng~\ref{tab:contributions} tính theo nhiệm vụ được giao cho từng người. \href{https://github.com/bphong-cyrus/KAN-project/blob/main/report/docs/Project-Plan.md}{Kế hoạch 14 ngày} lưu phân công và các mốc dự kiến của nhóm.
 
@@ -20,8 +20,8 @@ Tỷ lệ ở Bảng~\ref{tab:contributions} tính theo nhiệm vụ được gi
 \begin{tabularx}{\linewidth}{@{}P{34mm}YYY@{}}\toprule
 \textbf{Công cụ} & \textbf{Mục đích} & \textbf{Phần ảnh hưởng} & \textbf{Cách kiểm chứng}\\\midrule
 Codex (\MemberOne) & Tra cứu tài liệu về KAN, MLP và tái lập thực nghiệm; giải thích công thức, cấu hình và kết quả & Chương~\ref{ch:introduction}, các tài liệu kỹ thuật và phần đối chiếu tại Mục~\ref{sec:tv1-reproduction-audit} & Đối chiếu bài báo~\cite{liu2025kan}, mã nguồn, cấu hình và CSV thực nghiệm.\\
-Claude Code (TV5) & Hỗ trợ chọn bài báo, lập kế hoạch và soạn nội dung đánh giá & Lựa chọn đề tài và Chương~\ref{ch:evaluation} & Dẫn mục, hình và kết quả của bài báo đối chiếu~\cite{liu2025kan}.\\
-Codex (TV2) & Hỗ trợ soạn lý thuyết, minh họa và ghép Chương 2; đối chiếu các note với adapter, source thư viện và fixture & \codepath{tv2_kan_theory.tex}, hai hình TV2, mô tả tensor, khởi tạo, số tham số và phạm vi log & Đã đối chiếu tĩnh với source nhóm tại \texttt{c283c52}, \texttt{pykan==0.2.8}, YAML/JSON và nguồn lý thuyết. Không chạy lại huấn luyện; TV2 cần đọc và xác nhận nội dung trước khi nộp.\\
-Trợ lý lập trình AI (TV3) & Đối chiếu code, diễn giải gradient/LBFGS, biên tập Chương 3 theo skill \codepath{viet-nhu-nguoi} và kiểm tra biên dịch & \codepath{tv3_training_code.tex}, trích code và manifest TV3 & Đối chiếu pykan 0.2.8 và PyTorch 2.5.1; chạy lại 21 test và script kiểm tra năm mức lưới. TV3 cần đọc lại để giải thích khi vấn đáp.\\
+Claude Code (\MemberFive) & Hỗ trợ chọn bài báo, lập kế hoạch và soạn nội dung đánh giá & Lựa chọn đề tài và Chương~\ref{ch:evaluation} & Dẫn mục, hình và kết quả của bài báo đối chiếu~\cite{liu2025kan}.\\
+Codex (\MemberTwo) & Hỗ trợ soạn lý thuyết, minh họa và ghép Chương 2; đối chiếu các note với adapter, source thư viện và fixture & \codepath{tv2_kan_theory.tex}, hai hình TV2, mô tả tensor, khởi tạo, số tham số và phạm vi log & Đã đối chiếu tĩnh với source nhóm tại \texttt{c283c52}, \texttt{pykan==0.2.8}, YAML/JSON và nguồn lý thuyết. Không chạy lại huấn luyện; TV2 cần đọc và xác nhận nội dung trước khi nộp.\\
+Trợ lý lập trình AI (\MemberThree) & Đối chiếu code, diễn giải gradient/LBFGS, biên tập Chương 3 và kiểm tra biên dịch & \codepath{tv3_training_code.tex}, trích code và manifest TV3 & Đối chiếu pykan 0.2.8 và PyTorch 2.5.1; chạy lại 21 test và script kiểm tra năm mức lưới. TV3 cần đọc lại để giải thích khi vấn đáp.\\
 \end{tabularx}\end{table}
 \writingnote{Thêm hàng nếu thật sự dùng AI cho code, giải thích, biên tập, hình hoặc giọng đọc. Không khai công cụ chưa dùng. Mỗi người phải hiểu phần việc của mình để vấn đáp.}

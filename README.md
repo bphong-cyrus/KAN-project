@@ -29,7 +29,7 @@ Lệnh chạy đầy đủ và cách xuất lại bảng/hình nằm trong hư�
 | Thành viên | MSSV | Phụ trách |
 |---|---|---|
 | Tạ Bỉnh Phong | 24127100 | Dữ liệu, MLP, Chương 1, tóm tắt và Cảnh 1 |
-| Trịnh Khánh Linh | Chưa xác nhận | Adapter KAN, Chương 2 và Cảnh 2 |
-| Nguyễn Trần Phương Thuý | Chưa xác nhận | Huấn luyện LBFGS, lịch lưới, Chương 3 và kết quả thực nghiệm |
+| Trịnh Khánh Linh | 24127437 | Adapter KAN, Chương 2 và Cảnh 2 |
+| Nguyễn Trần Phương Thuý | 24127248 | Huấn luyện LBFGS, lịch lưới, Chương 3 và kết quả thực nghiệm |
 | Lâm Gia Hưng | 24127389 | Chương 4, biểu đồ, Cảnh 3 và kịch bản/phụ đề |
 | Đỗ Đăng Nhật Tiến | 23127269 | Chương 5, phụ lục, âm thanh và hậu kỳ video |
