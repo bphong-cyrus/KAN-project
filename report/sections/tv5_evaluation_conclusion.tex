@@ -136,6 +136,6 @@ Ba kết quả chính của nhóm (Chương~\ref{ch:experiments}) là:
 \item Theo lịch tăng lưới ở seed 42, test RMSE của KAN tăng từ $0.539014$ tại $G=10$ lên $0.851512$ tại $G=50$ trong khi train RMSE giảm. Hai seed còn lại không có hiện tượng này.
 \item Ở cặp trọng tâm, tổng thời gian trung bình là 90,09 giây cho KAN và 70,54 giây cho MLP, trên máy có tải nền.
 \end{enumerate}
-Toàn bộ bộ kết quả đã được TV1 chạy lại từ mã nguồn sạch và cho số liệu trùng hoàn toàn (Phụ lục~\ref{app:reproducibility}).
+Toàn bộ bộ kết quả đã được \MemberOne{} chạy lại từ mã nguồn sạch và cho số liệu trùng hoàn toàn (Phụ lục~\ref{app:reproducibility}).
 
 Như vậy, trong phạm vi đã chạy, nhóm chưa tái hiện được ưu thế về sai số theo số tham số mà tác giả báo cáo. KAN có thể đạt sai số rất thấp, như ở seed 44, nhưng kết quả phụ thuộc mạnh vào việc tối ưu có tìm được biểu diễn đúng hay không. Ngược lại, nhận định về tốc độ của tác giả được nhóm xác nhận ở mức một lần tính. Hạn chế quan trọng nhất của phần tái lập là phạm vi: chỉ một thí nghiệm, lịch lưới dừng ở $G=50$ thay vì $1000$, và chỉ ba seed. Vì vậy kết quả chỉ cho phép so sánh xu hướng trong khoảng tham số nhỏ, chưa đủ để xác nhận hay bác bỏ toàn bộ đường scaling của tác giả.

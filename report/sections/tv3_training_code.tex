@@ -138,7 +138,7 @@ Thời gian tại mỗi mốc của lịch nối tiếp là thời gian tích l�
 
 \section{Đối chiếu phương pháp với mã nguồn}
 \label{sec:tv3-implementation}
-Phần đối chiếu sử dụng pykan 0.2.8~\cite{pykan028} và PyTorch 2.5.1. Adapter và đoạn trích kiểm tra nhanh được đối chiếu tại commit \codepath{e68e80c}; runner chính thức được đối chiếu thêm với mã và snapshot của bộ kết quả~\cite{kanproject2026officialtv4}. Hàm \codepath{fit} ở dòng 47 của \codepath{Source/scripts/run_official.py} thực hiện vòng tối ưu chính thức và lưu metric tại các mốc. Bảng~\ref{tab:code-mapping} chỉ ra hàm thực hiện từng phép biến đổi và ảnh hưởng của các lựa chọn cài đặt. Phiên bản đầy đủ, cấu hình kiểm tra và thông tin đối chiếu mã nguồn nằm ở Phụ lục~\ref{sec:tv3-repro-details}.
+Phần đối chiếu sử dụng pykan 0.2.8~\cite{pykan028} và PyTorch 2.5.1. Adapter và đoạn trích kiểm tra nhanh được đối chiếu tại commit \codepath{e68e80c}; runner chính thức được đối chiếu thêm với mã và snapshot của bộ kết quả (Phụ lục~\ref{app:reproducibility}). Hàm \codepath{fit} ở dòng 47 của \codepath{Source/scripts/run_official.py} thực hiện vòng tối ưu chính thức và lưu metric tại các mốc. Bảng~\ref{tab:code-mapping} chỉ ra hàm thực hiện từng phép biến đổi và ảnh hưởng của các lựa chọn cài đặt. Phiên bản đầy đủ, cấu hình kiểm tra và thông tin đối chiếu mã nguồn nằm ở Phụ lục~\ref{sec:tv3-repro-details}.
 \begin{table}[htbp]\centering\footnotesize
 \caption{Ánh xạ cơ chế KAN sang cài đặt. Dòng code ứng với phiên bản nêu trong phần đối chiếu.}\label{tab:code-mapping}
 \begin{tabularx}{\linewidth}{@{}P{22mm}P{44mm}YY@{}}\toprule
@@ -158,7 +158,7 @@ Cập nhật vị trí knot là một thao tác khác: nó điều chỉnh phân
 
 Phép chuyển dùng dữ liệu trong bộ nhớ đệm của model. Adapter nạp lại activation từ train ngay trước refine để các điểm khớp ở phương trình~\eqref{eq:grid-transfer} vẫn thuộc tập huấn luyện, kể cả khi lần forward gần nhất dùng validation. Model và optimizer mới sau đó tiếp tục học trong cơ sở mới.
 
-\Needspace{32\baselineskip}
+\Needspace{23\baselineskip}
 \subsection{Vòng tối ưu và vai trò của closure}
 Đoạn mã~\ref{lst:core} minh họa vòng LBFGS trong script kiểm tra nhanh MLP của nhóm. Đây là mã thực tại commit \codepath{e68e80c}; nguyên lý tổ chức closure cũng áp dụng cho các tham số spline của KAN.
 \par\noindent
@@ -171,4 +171,4 @@ Dòng 291--299 xác định optimizer và các điều kiện dừng. Trong mỗ
 \subsection{Phạm vi xác nhận của cài đặt}
 Bộ kiểm tra hiện có ghi nhận 21 test đạt ở các module dữ liệu, MLP và KAN. Kiểm tra riêng KAN xác nhận lan truyền thuận/ngược cho giá trị hữu hạn tại năm mức lưới, với số tham số khớp Bảng~\ref{tab:grid-schedule}. Các kết quả này xác nhận cài đặt và phép chuyển biểu diễn nhất quán với thiết kế.
 
-Bộ kết quả chính thức đã hoàn tất với 75 checkpoint metric, gồm 15 KAN và 60 MLP, được tổng hợp thành 55 nhóm thống kê~\cite{kanproject2026officialtv4}. Các mốc KAN được chạy với ba seed; MLP chạy đủ 10 cấu hình ở seed 42 và lặp thêm hai seed cho cấu hình trọng tâm. TV1 đã đối chiếu lại panel từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Chương~\ref{ch:experiments} trình bày sai số và thời gian của bộ dữ liệu này. Đối chứng lưới cố định, peak bộ nhớ và tác động của regularization/pruning vẫn chưa có phép đo; runner cũng chưa lưu trọng số để tiếp tục huấn luyện.
+Bộ kết quả chính thức đã hoàn tất với 75 checkpoint metric, gồm 15 KAN và 60 MLP, được tổng hợp thành 55 nhóm thống kê (Phụ lục~\ref{app:reproducibility}). Các mốc KAN được chạy với ba seed; MLP chạy đủ 10 cấu hình ở seed 42 và lặp thêm hai seed cho cấu hình trọng tâm. \MemberOne{} đã đối chiếu lại panel từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Chương~\ref{ch:experiments} trình bày sai số và thời gian của bộ dữ liệu này. Đối chứng lưới cố định, peak bộ nhớ và tác động của regularization/pruning vẫn chưa có phép đo; runner cũng chưa lưu trọng số để tiếp tục huấn luyện.
