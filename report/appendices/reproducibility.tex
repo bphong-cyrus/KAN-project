@@ -11,7 +11,7 @@ Kiểm thử mã nguồn & \texttt{python -m pytest -q} \codepath{Source/tests} 
 Lệnh chạy panel chính & \texttt{python -m} \codepath{Source.scripts.run_official} \texttt{--config} \codepath{Source/configs/official_panel.yaml} \texttt{--output} \codepath{results/reproduction}\\
 Lệnh dựng bảng / hình & \texttt{python} \codepath{analysis/export_results.py} \texttt{--input} \codepath{results/reproduction} \texttt{--output} \codepath{results/reproduction_exports}; \texttt{python} \codepath{analysis/build_tv4_artifacts.py} cho bốn hình và bảng của Chương~\ref{ch:experiments}.\\
 CSV / config / log & \codepath{results/official/runs.csv}, \codepath{manifest.json} và \codepath{source_snapshot.zip} trong cùng thư mục. Cấu hình chính ở \codepath{Source/configs/official_panel.yaml}.\\
-Commit số liệu PDF--video & Bộ dữ liệu \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9} (\texttt{82e6fb0}); Chương~\ref{ch:experiments} và mã Cảnh 3 đọc cùng CSV và JSON xuất. Đối chiếu bản video cuối khi ghép xong.\\
+Commit số liệu PDF--video & Bộ dữ liệu \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9} (\texttt{82e6fb0}). Ngày 10/12/2026, \MemberOne{} đối chiếu kết quả cặp 45 tham số ở mốc 600 bước qua ba seed giữa bản video ghép, Bảng~\ref{tab:core-results} và CSV.\\
 Kết quả thử môi trường sạch & \MemberOne{} xác nhận 75/75 checkpoint và 55 nhóm thống kê ở Mục~\ref{sec:tv1-reproduction-audit}.\\
 Lệnh render Manim / assets & \codepath{manim -qh Manim/scenes/01_problem_mlp.py ProblemAndMLPScene --media_dir Manim/media}; \codepath{manim -qh Manim/scenes/02_kan_spline.py KANSplineScene --media_dir Manim/media}; \codepath{manim -qh Manim/scenes/03_results.py ResultsScene --media_dir Manim/media -o ResultsScene_OFFICIAL --disable_caching}; cần \codepath{latex}, \codepath{dvisvgm}.\\
 Mã dựng video và phụ đề & \codepath{Manim/README.md} hướng dẫn dựng ba cảnh. Phụ đề từng cảnh và ghi chú thời gian nằm trong \codepath{Manim/scenes/}.\\\bottomrule
@@ -86,7 +86,7 @@ Khảo sát G, train/test, tham số và thời gian & Hình~\ref{fig:rmse-grid}
 Hai điểm mạnh, hai hạn chế, cải tiến có căn cứ & Chương~\ref{ch:evaluation}\\
 Đóng góp, tỷ lệ thực tế, AI, tài liệu tham khảo & Phụ lục~\ref{app:contributions}\\
 README/lệnh/commit, thử môi trường sạch & Mục~\ref{sec:tv1-reproduction-audit} (\MemberOne, 06/12)\\
-Video 5--10 phút, Manim, phụ đề, nguồn, công khai & \codepath{Manim/README.md}; URL công khai chờ bản ghép\\
-Source, Manim, Report.pdf, url.txt và tên MSSV & Gói nộp cuối đang chờ URL video\\\bottomrule
+Video 5--10 phút, Manim, phụ đề, nguồn, công khai & \href{\VideoURL}{Video YouTube} (7 phút 19 giây, có phụ đề tiếng Việt); mã dựng ở \codepath{Manim/README.md}.\\
+Source, Manim, Report.pdf, url.txt và tên MSSV & Kho mã nhóm, PDF báo cáo và URL video trong \codepath{url.txt}.\\\bottomrule
 \end{longtable}
 \writingnote{Video dùng hình tự dựng, nguồn hiện lúc sử dụng, phụ đề xuyên suốt; đối chiếu số liệu với PDF và CSV. Kế hoạch yêu cầu hashtag \#fithcmus \#machinelearning \#ai \#ml. Kiểm yêu cầu nộp theo đề gốc trước khi đóng gói.}
