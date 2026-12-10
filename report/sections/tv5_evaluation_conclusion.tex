@@ -47,4 +47,6 @@ Trong phép tính lại, quy tắc giảm thời gian quan sát khoảng 3,5 l�
 KAN đáng cân nhắc cho hàm có cấu trúc hợp thành trơn khi việc quan sát hàm cạnh có giá trị. Nhóm sẽ ưu tiên so sánh nhiều seed và chọn mô hình theo validation vì ngay cả kiến trúc phù hợp cấu trúc cũng có thể khó huấn luyện. Với panel nhỏ đã chạy, MLP SiLU cho sai số trung bình thấp hơn với chi phí CPU nhỏ hơn.
 
 \section{Kết luận}
-Nhóm tái lập một panel của Hình~3.1~\cite{liu2025kan}. Tại cặp 45 tham số và 600 bước, test RMSE trung bình của KAN là $0.361543$, còn MLP SiLU là $0.0256041$. Đối chứng cập nhật knot cải thiện hai trong ba seed nhưng làm sai số trung bình tăng nhẹ (Mục~\ref{sec:bonus-grid-update}). Các kết quả này giới hạn ở một hàm, ba seed và lịch thu gọn. Lượt chạy lại từ checkout sạch khớp RMSE ở đủ 75 checkpoint chính thức (Phụ lục~\ref{app:reproducibility}).
+Nhóm tái lập một panel của Hình~3.1~\cite{liu2025kan}. Tại cặp 45 tham số và 600 bước, test RMSE trung bình của KAN là $0.361543$, còn MLP SiLU là $0.0256041$. Lượt chạy lại từ checkout sạch khớp RMSE ở đủ 75 checkpoint chính thức (Phụ lục~\ref{app:reproducibility}).
+
+Trong đối chứng tại mốc 600 bước, cập nhật vị trí knot giảm test RMSE của seed 44 từ $0.005438$ xuống $0.000352$, tức khoảng 15,5 lần. Test RMSE giảm ở hai trong ba seed, song mức tăng ở seed 42 khiến trung bình ba seed tăng khoảng $4{,}7\%$ (Mục~\ref{sec:bonus-grid-update}). Hiệu quả cập nhật knot thay đổi theo seed trong phạm vi một hàm và lịch lưới thu gọn của nhóm.
