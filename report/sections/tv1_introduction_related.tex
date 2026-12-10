@@ -94,11 +94,12 @@ sử dụng kiến trúc KAN $[2, 1, 1]$ đối chứng trực tiếp với họ
 
 Hàm~\eqref{eq:main-task} có cấu trúc hợp thành rõ ràng: hai phép biến đổi một biến $\sin(\pi x)$ và $y^2$, phép cộng tại nút giữa và hàm ngoài $\exp(\cdot)$. Cấu trúc này giúp giải thích lựa chọn KAN $[2,1,1]$. Nhóm khảo sát sai số qua năm mốc tăng lưới nối tiếp. Chênh lệch giữa hai mốc phản ánh đồng thời kích thước lưới, số tham số và quá trình huấn luyện tiếp.
 
+\Needspace{.45\textheight}
 \section{Dữ liệu tổng hợp và MLP đối chứng}
 \label{sec:tv1-data-mechanism}
 Các mô hình dùng chung split trong mỗi seed. Hình~\ref{fig:data-pipeline} mô tả quy trình từ sinh dữ liệu đến đánh giá. Nhóm dùng \codepath{float64} để giảm sai số làm tròn khi đo RMSE nhỏ. Số mẫu, lịch huấn luyện và cấu hình từng mô hình ở Chương~\ref{ch:experiments}.
 
-\reportfigure{figures/tv1/data_pipeline.pdf}{Sơ đồ quy trình dữ liệu, chia tập và huấn luyện đối chứng MLP--KAN.}{Quy trình sinh dữ liệu dùng chung ở độ chính xác \codepath{float64}, phân chia cố định và thiết lập đối chứng cùng ngân sách tối ưu giữa MLP và KAN.}{fig:data-pipeline}
+\reportfigure[\linewidth]{figures/tv1/data_pipeline.pdf}{Sơ đồ quy trình dữ liệu, chia tập và huấn luyện đối chứng MLP--KAN.}{Quy trình sinh dữ liệu dùng chung ở độ chính xác \codepath{float64}, phân chia cố định và thiết lập đối chứng cùng ngân sách tối ưu giữa MLP và KAN.}{fig:data-pipeline}
 
 \subsection{MLP đối chứng và khóa cấu hình theo tham số}
 MLP dùng khởi tạo Xavier uniform trực tiếp trên CPU ở độ chính xác yêu cầu. Với đầu vào 2 chiều, đầu ra 1 chiều, bias ở mọi lớp affine và độ rộng ẩn đồng nhất $h$, số tham số học được là
