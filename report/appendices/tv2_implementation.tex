@@ -1,6 +1,6 @@
 \begingroup\emergencystretch=3em
 \section{Đối chiếu triển khai KAN}\label{sec:tv2-implementation}
-Đối chiếu bản phát hành pykan 0.2.8~\cite{pykan028} và \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/Source/src/kan_model.py}{adapter của nhóm tại commit \texttt{c283c52}}. \codepath{KANLayer} lưu lưới có kích thước \((n_{\rm in},G+1+2k)\) và hệ số có kích thước \((n_{\rm in},n_{\rm out},G+k)\). Nhánh spline trả tensor \((B,n_{\rm in},n_{\rm out})\). SiLU được broadcast theo chiều đầu ra, còn \codepath{torch.sum(y, dim=1)} cộng theo chiều đầu vào. Tensor \codepath{postacts} đổi thứ tự hai trục cuối thành \((B,n_{\rm out},n_{\rm in})\).
+Phần này mô tả cách pykan 0.2.8~\cite{pykan028} lưu lưới và khởi tạo spline để đối chiếu với cài đặt của nhóm trình bày ở Mục~\ref{sec:tv3-implementation}. \codepath{KANLayer} lưu lưới có kích thước \((n_{\rm in},G+1+2k)\) và hệ số có kích thước \((n_{\rm in},n_{\rm out},G+k)\). Nhánh spline trả tensor \((B,n_{\rm in},n_{\rm out})\). SiLU được broadcast theo chiều đầu ra, còn \codepath{torch.sum(y, dim=1)} cộng theo chiều đầu vào. Tensor \codepath{postacts} đổi thứ tự hai trục cuối thành \((B,n_{\rm out},n_{\rm in})\).
 
 Với KAN \([2,1,1]\) ở \(G=k=3\), ba nhóm tham số học được là \codepath{coef}, \codepath{scale_base} và \codepath{scale_sp}, tổng cộng 24 phần tử. Bias và scale ở các nút giữ lần lượt ở 0 và 1, nhánh symbolic được đóng băng. Adapter lưu và khôi phục dtype mặc định cùng RNG của PyTorch, NumPy và Python.
 
