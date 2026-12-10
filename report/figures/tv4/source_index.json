@@ -5,7 +5,7 @@
   "run_manifest": "results\\official\\manifest.json",
   "std_ddof": 1,
   "rmse_params": {
-    "detail": "All ten MLP configurations + KAN G=10; seed 42 only, 600 outer steps.",
+    "detail": "Mười cấu hình MLP và KAN G=10; riêng hạt giống 42, 600 bước tối ưu bên ngoài.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "mlp_d2_w11_g_s42_step600",
@@ -21,7 +21,7 @@
     ]
   },
   "rmse_grid": {
-    "detail": "Raw seed 42 at every G; G and cumulative training budget both change.",
+    "detail": "Dòng gốc của hạt giống 42 ở mọi mức G; mức lưới và ngân sách tích lũy cùng thay đổi.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "kan_d2_w1_seq_g20_s42_step800",
@@ -31,7 +31,7 @@
     ]
   },
   "rmse_time": {
-    "detail": "Same CPU/timer scope; descriptive runtime, not an isolated-load benchmark.",
+    "detail": "Cùng CPU và phạm vi đo; thời gian chỉ mô tả đợt chạy, tải nền chưa được cách ly.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "kan_d2_w1_seq_g20_s42_step800",
@@ -46,7 +46,7 @@
     ]
   },
   "seed_variability": {
-    "detail": "Three raw paired seeds; retain favorable and unfavorable KAN outcomes.",
+    "detail": "Ba cặp hạt giống từ dữ liệu gốc; giữ cả kết quả KAN thuận lợi và bất lợi.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "kan_d2_w1_seq_g10_s43_step600",
