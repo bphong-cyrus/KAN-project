@@ -80,16 +80,7 @@ Config / bằng chứng & \codepath{Source/configs/official_panel.yaml}; \codepa
 \subsection{Mô hình và ngân sách huấn luyện}
 Adapter KAN tắt symbolic, đóng băng tham số nhánh đó và đặt \codepath{affine_trainable=False}. Refine nạp lại cache bằng train, trả mô hình mới và được theo sau bởi optimizer mới. Mã chính thức không cập nhật vị trí lưới bên trong optimizer; chỉ refine ở các mốc. Đây là chi tiết cần giữ khi đối chiếu với cơ chế cập nhật lưới của bài báo.
 
-\begin{table}[htbp]\centering\small
-\caption{Lịch KAN thực chạy; mỗi hàng có ba seed. MLP ghi checkpoint tại cùng mốc tích lũy.}\label{tab:tv4-grid-budget}
-\begin{tabular}{@{}rrrrr@{}}\toprule
-$G$ & $k$ & \textbf{Tham số} & \textbf{Bước tại mức} & \textbf{Bước tích lũy}\\\midrule
-3 & 3 & 24 & 200 & 200\\
-5 & 3 & 30 & 200 & 400\\
-10 & 3 & 45 & 200 & 600\\
-20 & 3 & 75 & 200 & 800\\
-50 & 3 & 165 & 200 & 1000\\\bottomrule
-\end{tabular}\end{table}
+Bảng~\ref{tab:grid-schedule} ghi lịch KAN và các mốc tích lũy tương ứng để chấm MLP. KAN dùng ba seed tại mỗi mức lưới.
 
 \begin{table}[htbp]\centering\small
 \caption{Mười cấu hình MLP đã chạy. Tất cả có seed 42; riêng \codepath{mlp_d2_w11} thêm seed 43/44. Độ sâu là số lớp tuyến tính có tham số.}\label{tab:tv4-mlp-configs}
@@ -108,19 +99,6 @@ $G$ & $k$ & \textbf{Tham số} & \textbf{Bước tại mức} & \textbf{Bước 
 \end{tabularx}\end{table}
 
 Một outer step là một lần gọi \codepath{optimizer.step(closure)}; LBFGS có thể gọi closure nhiều lần bên trong. Vì vậy khớp steps/max\_iter chưa bảo đảm cùng số phép tính. MLP giữ optimizer liên tục qua năm mốc; KAN tạo lại optimizer sau mỗi refine. Cặp trọng tâm là KAN $G=10$ và MLP SiLU $[2,11,1]$, cùng 45 tham số và 600 outer steps.
-
-\Needspace{20\baselineskip}
-\subsection{Khác biệt với thiết lập tác giả}
-\begin{table}[H]\centering\small
-\caption{Khác biệt đã xác định; ảnh hưởng là giới hạn so sánh, chưa phải nguyên nhân sai số đã được kiểm chứng.}\label{tab:deviations}
-\begin{tabularx}{\linewidth}{@{}YYYY@{}}\toprule
-\textbf{Hạng mục} & \textbf{Tác giả} & \textbf{Nhóm} & \textbf{Giới hạn}\\\midrule
-Split/seed & Mục 3.1 không khóa đủ split/seed từng điểm. & Ba tập, seed và fingerprint được lưu. & Cùng hàm chưa có nghĩa cùng mẫu gốc.\\
-Lịch / ngân sách & Chín mức tới $G=1000$, 1.800 bước LBFGS. & Năm mức tới 50, 1.000 outer steps. & Không kiểm chứng phần lưới lớn/ngân sách cuối gốc.\\
-MLP & Nhiều độ sâu và độ rộng. & Mười cấu hình, 25--2241 tham số. & Chỉ suy luận trong miền cấu hình đã xét.\\
-Vị trí lưới & Có cơ chế cập nhật theo activation. & Không update trong optimizer; refine tại mốc. & Khác lịch tối ưu; cần đối chứng riêng để xét tác động.\\
-Thời gian & Chưa khóa được môi trường tương đương cho đối chiếu. & CPU một thread; có tải nền trong đợt chạy. & Không so tốc độ tuyệt đối với máy tác giả.\\\bottomrule
-\end{tabularx}\end{table}
 
 \section{Độ đo và quy tắc tổng hợp}
 \label{sec:tv4-metrics}
@@ -154,7 +132,6 @@ Quy ước đã dùng trong bản xuất là SD mẫu, ddof=1. Một seed có st
 
 Để so đủ mười MLP mà không trộn cohort, hình tổng quan và lịch G dùng riêng raw row seed 42. Bảng trọng tâm và hình biến thiên dùng ba cặp seed 42/43/44. Schema 2.1 lưu seeds/split\_ids và run\_ids; mọi điểm có nguồn ở \codepath{report/figures/tv4/source_index.json}. Bộ kiểm tra đối chiếu mean/SD, config, commit, split và hash với CSV/manifest, giữ nguyên cả kết quả bất lợi.
 
-\clearpage
 \section{Kết quả chính: RMSE theo số tham số}
 Hình~\ref{fig:rmse-params} xét cùng 600 outer steps và split seed 42: một điểm KAN $G=10$ cùng mười MLP đã khóa. SiLU/Tanh được phân biệt bằng ký hiệu; không nối các $G$ ở ngân sách khác nhau thành đường cùng budget. Các điểm đơn seed không có thanh sai số.
 \reportfigure{figures/tv4/rmse_params.pdf}{Tổng quan từ CSV chính thức.}{Test RMSE--số tham số tại 600 outer steps, seed 42; mỗi điểm truy được về CSV qua source index.}{fig:rmse-params}
@@ -174,25 +151,41 @@ Khoảng cách train--test lớn hơn là quan sát phù hợp với vấn đề
 \reportfigure{figures/tv4/rmse_time.pdf}{Chi phí quan sát của lịch huấn luyện.}{Test RMSE--thời gian tích lũy ở seed 42; nhãn là outer steps (MLP chỉ ghi mốc đầu/cuối để tránh chồng chữ). KAN tăng G, MLP SiLU giữ kiến trúc $[2,11,1]$; máy có tải nền.}{fig:rmse-time}
 Thời gian KAN seed 42 tích lũy từ 61,51 giây ở $G=3$ lên 343,11 giây ở $G=50$. Với cặp trọng tâm qua ba seed, thời gian trung bình là 90,09 giây cho KAN và 70,54 giây cho MLP. Các số này giúp mô tả chi phí của bộ chạy; không đủ kết luận tốc độ tổng quát vì tải nền không cách ly và số closure thay đổi theo seed. Ngoài điểm cùng 45 tham số, hai đường trong Hình~\ref{fig:rmse-time} còn có dung lượng khác nhau; chúng là quỹ đạo chi phí--sai số, không phải đối chứng cùng số tham số ở mọi điểm.
 
-\clearpage
 \section{Đối chiếu tác giả và phân tích sai khác}
 \begin{table}[htbp]\centering\small
 \caption{Đối chiếu phạm vi kết quả với Mục 3.1/Hình 3.1 bản v5~\cite{liu2025kan}; số nhóm từ bộ chính thức.}\label{tab:paper-comparison}
 \begin{tabularx}{\linewidth}{@{}P{27mm}YYY@{}}\toprule
 \textbf{Khía cạnh} & \textbf{Tác giả} & \textbf{Nhóm} & \textbf{Nhận định}\\\midrule
-Bài toán & Hàm mũ hai biến, KAN $[2,1,1]$. & Cùng hàm/kiến trúc, float64, split riêng. & Giữ bài toán, chưa trùng toàn bộ điều kiện.\\
+Bài toán / split & Hàm mũ hai biến, KAN $[2,1,1]$. Split và seed từng điểm chưa đủ chi tiết. & Cùng hàm và kiến trúc. Nhóm lưu ba tập, seed và fingerprint. & Cùng hàm, cách chia mẫu có thể khác.\\
 Xu hướng sai số & Báo cáo đường scaling KAN thuận lợi trong các ví dụ. & Cặp 45P/600 bước: KAN mean 0.361543, MLP 0.0256041. & Chưa xác nhận ưu thế đó trong bộ thu nhỏ này.\\
 Độ ổn định & Không suy số lặp của nhóm từ panel gốc. & Đủ ba seed cặp trọng tâm; KAN có SD lớn. & Giữ cả seed thuận lợi và bất lợi.\\
-Ngân sách / lưới & Tới $G=1000$, 1.800 bước. & Tới $G=50$, 1.000 outer steps; không grid update trong optimizer. & Chưa phải tái lập định lượng toàn đường gốc.\\
+Ngân sách / lưới & Tới $G=1000$, 1.800 bước, có cập nhật knot theo activation. & Tới $G=50$, 1.000 outer steps. Panel chính chỉ refine tại mốc. & Đối chứng knot ở Mục~\ref{sec:bonus-grid-update}.\\
 Chi phí & Chưa khóa môi trường tương đương để so trực tiếp. & Có timer/máy thực; tải nền chưa cách ly. & Không so phần trăm nhanh/chậm với tác giả.\\\bottomrule
 \end{tabularx}\end{table}
 
 Nhóm chưa khóa được cặp số tác giả có cùng ngân sách, split và định nghĩa tham số để tính chênh lệch định lượng trực tiếp. Vì vậy không biến số đọc bằng mắt từ hình thành số gốc chính xác và không báo phần trăm sai khác thiếu cơ sở. Đối chiếu ở đây tập trung vào hướng kết quả cùng các khác biệt đã công bố.
 
 \paragraph{Bằng chứng và giả thuyết.}
-Các khác biệt về lịch G, ngân sách, cập nhật lưới và phạm vi MLP có bằng chứng từ nguồn/mã. Chúng có thể góp phần gây sai khác, nhưng bộ hiện tại chưa tách tác động của từng yếu tố. Việc KAN seed 44 học tốt còn hai seed khác có train/test RMSE cao gợi ý cần kiểm độ nhạy tối ưu; chưa chứng minh có lỗi cài đặt hay đã xác định cực tiểu cục bộ. Thử nghiệm tiếp theo nên giữ split cố định khi thay seed khởi tạo, rồi giữ khởi tạo khi thay split; chỉ dùng train/validation để chọn thay đổi.
+Các khác biệt về lịch $G$, ngân sách, cập nhật lưới và phạm vi MLP có bằng chứng từ nguồn và mã. Đối chứng ở Mục~\ref{sec:bonus-grid-update} đo riêng tác động của việc bật cập nhật vị trí knot trong thiết lập của nhóm. Việc KAN seed 44 học tốt còn hai seed khác có train/test RMSE cao gợi ý độ nhạy của quá trình huấn luyện. Cần một phép thử giữ split cố định khi thay khởi tạo, rồi giữ khởi tạo khi thay split, để ước lượng ảnh hưởng riêng của hai yếu tố.
 
 \paragraph{Liên hệ mục tiêu tối ưu với mục tiêu đánh giá.}
 Runner tối ưu MSE train; lấy căn là biến đổi đơn điệu nên tối thiểu hóa MSE tương đương tối thiểu hóa RMSE trên cùng tập. Điều đó không trực tiếp tối ưu test RMSE, độ ổn định giữa split hoặc chi phí thời gian. Kết quả $G=50$ cho thấy cần xét khoảng cách train--test thay vì chỉ nhìn loss tối ưu. Dữ liệu đều, không nhiễu và có cấu trúc đã biết cũng chưa đại diện cho dữ liệu thực có tương quan, ngoại lai hay dịch chuyển phân phối.
 
-Nhóm đánh giá hiệu quả thực tiễn trong phạm vi đã chạy: KAN có khả năng đạt sai số thấp với ít tham số ở một seed, nhưng độ ổn định của cấu hình hiện tại chưa tốt bằng MLP trọng tâm. Cần báo cả độ chính xác, biến thiên và chi phí, giữ nguyên bộ kết quả đã bàn giao khi đề xuất cải tiến. Các phép thử mở rộng nêu trên chưa được thực hiện và không được tính là kết quả của chương.
+Nhóm đánh giá hiệu quả thực tiễn trong phạm vi đã chạy: KAN có khả năng đạt sai số thấp với ít tham số ở một seed, nhưng độ ổn định của cấu hình hiện tại chưa tốt bằng MLP trọng tâm. Kết quả chính thức và phép thử cập nhật knot ở mục tiếp theo đều báo sai số, biến thiên qua seed và chi phí của từng thiết lập.
+
+\section{Thực nghiệm bổ sung về cập nhật vị trí knot}
+\label{sec:bonus-grid-update}
+Nhóm kiểm tra trực tiếp một khác biệt giữa panel chính và cách huấn luyện của pykan. Trong mỗi seed 42, 43 và 44, hai nhánh KAN dùng cùng split, khởi tạo, kiến trúc $[2,1,1]$, spline bậc ba và lịch $G=3,5,10$ với 200 lần gọi PyTorch LBFGS mỗi mức. Hai nhánh đều chuyển hệ số khi tăng số khoảng lưới. Nhánh bật gọi \codepath{update_grid_from_samples} trên toàn bộ train trước các bước có chỉ số $0,5,\ldots,45$ ở mỗi mức, theo lịch mặc định của pykan 0.2.8. Nhánh tắt giữ vị trí knot cố định trong mỗi mức. Quá trình tối ưu dùng cùng \codepath{strong_wolfe} và \codepath{max_iter=20}. Nhóm chạy lại MLP SiLU 45 tham số trên cùng split để làm mốc đối chiếu.
+
+Các lượt chạy dùng một luồng CPU, float64 và chế độ xác định. Test chỉ được đánh giá ở mốc 200, 400 và 600 sau bước tối ưu. Thời gian thực và thời gian CPU của tiến trình đều tính từ khởi tạo optimizer, cập nhật knot, chuyển lưới, các bước train và đánh giá train/validation. Việc ghi tệp và chấm test nằm ngoài khoảng đo. Thời gian CPU giúp giảm ảnh hưởng của thời gian chờ do tiến trình khác, còn mỗi tổ hợp seed và phương pháp chỉ chạy một lần. Nhật ký từng mốc và cấu hình nằm trong \codepath{results/bonus_grid_update/}.
+
+\input{tables/bonus_grid_update}
+
+\paragraph{Ảnh hưởng lên sai số.}
+Tại mốc 600, cập nhật knot giảm test RMSE ở seed 43 và 44. Riêng seed 44 giảm từ $0.005438$ xuống $0.000352$, khoảng 15,5 lần. Ở seed 42, test RMSE tăng từ $0.539014$ lên $0.632000$ và train RMSE tăng từ $0.497943$ lên $0.655472$. Do mức tăng ở seed 42 lớn hơn tổng mức giảm ở hai seed còn lại, test RMSE trung bình tăng khoảng $4,7\%$ và vẫn cao hơn MLP khoảng 14,8 lần. Tại mọi mốc khảo sát, RMSE train, validation và test của nhánh tắt và MLP khớp với các dòng tương ứng trong CSV chính thức.
+
+\paragraph{Ảnh hưởng lên chi phí.}
+Thời gian CPU trung bình ở mốc 600 là 124,2 giây khi tắt và 156,3 giây khi bật, so với 87,1 giây của MLP. Thời gian thực lần lượt là 128,8, 161,8 và 90,8 giây. Trong lần chạy này, tỷ số thời gian CPU của hai nhánh KAN so với MLP là 1,43 và 1,80, dù mỗi nhánh có số closure trung bình thấp hơn MLP. Thời gian CPU vẫn gộp đánh giá, chuyển lưới và cập nhật knot. Mỗi thiết lập và seed chỉ có một lượt đo nên kết quả mô tả chi phí quan sát được tại mốc 600.
+
+\paragraph{Phạm vi giải thích.}
+Cập nhật vị trí knot có thể giúp đáng kể ở một seed, song lịch cập nhật được thử không khắc phục sai số cao ở seed 42 và 43. Đối chứng giữ PyTorch LBFGS và cách chia dữ liệu của nhóm, trong khi phép chạy \codepath{pykan.fit()} nguyên bản còn khác về optimizer và cách đưa mẫu vào từng bước. Kết quả chưa định lượng riêng ảnh hưởng của các khác biệt còn lại, cũng như ảnh hưởng của việc tăng lịch lên $G=1000$ trong Hình~3.1 của tác giả.

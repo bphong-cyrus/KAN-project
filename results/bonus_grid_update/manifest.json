@@ -1,0 +1,114 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-10T04:36:53.610741+00:00",
+  "code_commit": "48c063f15da5dbbeb499518ee2bedb62f986d866",
+  "config": {
+    "threads": 1,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "grids": [
+      3,
+      5,
+      10,
+      20,
+      50
+    ],
+    "k": 3,
+    "steps_per_grid": 200,
+    "max_iter": 20,
+    "checkpoints": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "mlp_panel": "Source/configs/mlp_panel.yaml",
+    "focal_config_id": "mlp_d2_w11",
+    "dataset": {
+      "task": "exp_sin_y2",
+      "n_train": 1000,
+      "n_val": 200,
+      "n_test": 1000,
+      "dtype": "float64",
+      "sampling": "uniform",
+      "normalize_x": false
+    }
+  },
+  "grids": [
+    3,
+    5,
+    10
+  ],
+  "checkpoints": [
+    200,
+    400,
+    600
+  ],
+  "active_update_steps_zero_based": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "update_policy": "Train only; pykan default update indices per stage; fixed G within stage; PyTorch LBFGS in all arms.",
+  "timing_scope": "Includes optimizer setup/steps, knot updates, refinement, and train/validation RMSE; excludes test RMSE, data/model initialization, and output.",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "torch": "2.5.1+cpu",
+    "torch_threads": 1,
+    "interop_threads": 1,
+    "dtype": "float64"
+  },
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.1.3",
+    "pykan": "0.2.8",
+    "scipy": "1.15.2",
+    "PyYAML": "6.0.3"
+  },
+  "source_sha256": {
+    "Source/scripts/run_grid_update_bonus.py": "2058f0a0340c19993dee0a97c777d3dbf1d923f15a02065fa8012b52b7768746",
+    "Source/configs/official_panel.yaml": "ee558e2a259f3f83a5b5c68ca6cf34fc90ab89f2ba9e43f19796d5dae5a9724a",
+    "Source/configs/mlp_panel.yaml": "32afc1eb029a79854e20ed9e8ac33b50cafd6a6e8153ba5dd66d7f3082f57a08",
+    "Source/src/data.py": "66bb0cd03a3f9befb52e336711c916199935e5add574519e0a08459c01774428",
+    "Source/src/kan_model.py": "e9ffb1dbd3c779547e374ad53d2d0ea0acb45fb855a40f9bf017b4831c79378b",
+    "Source/src/metrics.py": "d056bf43aee28588d383061d0fcaf8d46eeabb4f385eff3e4fa9c5a6a92658c2",
+    "Source/src/mlp_baseline.py": "29dd2dbb33cfddde3c91ad82325664b61f9f41ec956fd2eb02626723d96fa1d5"
+  },
+  "splits": {
+    "42": "exp_sin_y2_s42_1000_200_1000_9f2a4341",
+    "43": "exp_sin_y2_s43_1000_200_1000_08c92089",
+    "44": "exp_sin_y2_s44_1000_200_1000_56ee1fcd"
+  },
+  "run_order": {
+    "42": [
+      "kan_off",
+      "kan_on",
+      "mlp_silu"
+    ],
+    "43": [
+      "kan_on",
+      "kan_off",
+      "mlp_silu"
+    ],
+    "44": [
+      "kan_off",
+      "kan_on",
+      "mlp_silu"
+    ]
+  },
+  "csv_sha256": "bc6fc53a6c578457e9eea07dd73f767c1990de37e13dd80e150e6d65e54cc350",
+  "n_rows": 27,
+  "finished_at": "2026-12-10T04:55:58.558864+00:00"
+}

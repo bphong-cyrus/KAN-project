@@ -158,6 +158,24 @@ Cập nhật vị trí knot là một thao tác khác: nó điều chỉnh phân
 
 Phép chuyển dùng dữ liệu trong bộ nhớ đệm của model. Adapter nạp lại activation từ train ngay trước refine để các điểm khớp ở phương trình~\eqref{eq:grid-transfer} vẫn thuộc tập huấn luyện, kể cả khi lần forward gần nhất dùng validation. Model và optimizer mới sau đó tiếp tục học trong cơ sở mới.
 
+\subsection{Hệ quả khi thay đổi các thành phần}
+
+\paragraph{Bỏ nhánh SiLU.} Đặt $w_b=0$ và đóng băng hệ số này trên mỗi cạnh để giữ nguyên cách khởi tạo spline. Khi đó toàn bộ tín hiệu đi qua B-spline. Ngoài miền hỗ trợ của cơ sở spline, hàm cạnh sẽ mất đường truyền SiLU và có thể cho đầu ra bằng không. Trong miền train, lưới thô có thể phải dùng nhiều hệ số hơn để biểu diễn phần biến thiên mà SiLU đảm nhiệm trước đó. Có thể đo chênh lệch RMSE trong miền và ngoài miền, với số tham số học được của từng biến thể được báo riêng.
+
+\paragraph{Bật hoặc tắt cập nhật vị trí knot.} Khi tắt \codepath{update_grid_from_samples}, mỗi giai đoạn giữ nguyên vị trí knot. Nếu activation dồn vào một vùng hẹp, nhiều khoảng lưới ở nơi ít được sử dụng, nên việc phân bố lại knot theo activation train có thể tăng độ phân giải ở vùng đông mẫu. Việc chuyển cơ sở và khớp lại hệ số cũng có thể làm thay đổi dự đoán tức thời và giảm độ phù hợp của lịch sử LBFGS tích lũy trước đó. Mục~\ref{sec:bonus-grid-update} kiểm ảnh hưởng của cả quy trình cập nhật tại cùng $G$, cùng dữ liệu và ngân sách.
+
+\paragraph{Bỏ chuyển hệ số khi refine.} Khi đổi lưới, cùng chỉ số $r$ có thể trỏ tới một hàm cơ sở khác. Chép hệ số cũ vào tensor lớn hơn hoặc khởi tạo lại hệ số spline sẽ thay đổi hàm cạnh mà mô hình đã học. Có thể kiểm điều này bằng RMSE giữa đầu ra trước và ngay sau refine trên cùng các điểm train, rồi đo lại test RMSE sau cùng ngân sách huấn luyện tiếp. Phép bình phương tối thiểu trong phương trình~\eqref{eq:grid-transfer} khớp giá trị spline cũ trên các điểm dùng để chuyển hệ số; chất lượng khớp phụ thuộc độ phủ của dữ liệu và điều kiện số của hệ.
+
+\paragraph{Đổi line search.} Với \codepath{line_search_fn=None}, PyTorch LBFGS dùng quy tắc độ dài bước nội bộ thay cho việc dò bước theo các điều kiện strong Wolfe. Việc này có thể giảm số lần gọi closure nhưng cũng có thể cho bước quá dài trên một số hướng, làm loss tăng hoặc cần nhiều vòng lặp hơn. Đối chứng nên giữ nguyên dữ liệu, khởi tạo và ngân sách gọi optimizer, rồi so đồng thời đường loss, số closure và thời gian.
+
+\subsection{Liên hệ với kiến thức Nhập môn học máy}
+
+\textbf{Hàm mất mát và lan truyền ngược.} MSE đo rủi ro thực nghiệm của bài toán hồi quy, còn RMSE diễn đạt độ lớn sai số theo đơn vị của đầu ra. Quy tắc dây chuyền phân bổ sai số từ nút nhận về từng hàm cạnh. Với B-spline, một hệ số chỉ nhận đóng góp trực tiếp từ mẫu thuộc miền hỗ trợ của hàm cơ sở đó.
+
+\textbf{Tối ưu hóa từ gradient.} LBFGS dùng gradient toàn bộ tập train và lịch sử cập nhật để chọn hướng đi. Một bước bên ngoài có thể tính gradient nhiều lần trong closure. Vì vậy cùng số bước cho phép so sánh ngân sách danh nghĩa, còn chi phí thực cần nhìn thêm số closure và thời gian.
+
+\textbf{Dung lượng, chính quy hóa và tổng quát hóa.} Tăng $G$ làm tăng số hệ số và khả năng biểu diễn. Sai số train có thể giảm trong khi sai số test tăng, như ở seed 42 trong Hình~\ref{fig:rmse-grid}. Đây là một biểu hiện phù hợp với đánh đổi bias--variance. Lịch huấn luyện nối tiếp còn thay đổi cả ngân sách, nên riêng đường cong này chưa tách được nguyên nhân. Chính quy hóa hoạt động và cắt tỉa trong bài báo giảm độ phức tạp hiệu dụng. Đề xuất dừng tăng lưới theo validation ở Chương~\ref{ch:evaluation} áp dụng trực tiếp tư tưởng early stopping, giữ test để đánh giá lựa chọn đã định trước.
+
 \Needspace{23\baselineskip}
 \subsection{Vòng tối ưu và vai trò của closure}
 Đoạn mã~\ref{lst:core} minh họa vòng LBFGS trong script kiểm tra nhanh MLP của nhóm. Đây là mã thực tại commit \codepath{e68e80c}; nguyên lý tổ chức closure cũng áp dụng cho các tham số spline của KAN.
@@ -169,6 +187,6 @@ Phép chuyển dùng dữ liệu trong bộ nhớ đệm của model. Adapter n�
 Dòng 291--299 xác định optimizer và các điều kiện dừng. Trong mỗi lần gọi closure ở dòng 306--311, gradient cũ được xóa, MSE được đánh giá trên toàn bộ train và gradient mới được tính bằng \codepath{backward()}. Bộ đếm tăng ở dòng 307 ghi nhận cả các lần thử do line search; dòng 313 giao phép cập nhật tham số cho LBFGS. Khi dùng với KAN sau mở rộng lưới, optimizer và closure tham chiếu model mới, tương ứng với không gian hệ số mới của spline.
 
 \subsection{Phạm vi xác nhận của cài đặt}
-Bộ kiểm tra hiện có ghi nhận 21 test đạt ở các module dữ liệu, MLP và KAN. Kiểm tra riêng KAN xác nhận lan truyền thuận/ngược cho giá trị hữu hạn tại năm mức lưới, với số tham số khớp Bảng~\ref{tab:grid-schedule}. Các kết quả này xác nhận cài đặt và phép chuyển biểu diễn nhất quán với thiết kế.
+Bộ kiểm tra ban đầu có 21 test đạt ở các module dữ liệu, MLP và KAN. Kiểm tra KAN xác nhận lan truyền thuận/ngược cho giá trị hữu hạn và số tham số khớp Bảng~\ref{tab:grid-schedule} tại cả năm mức lưới.
 
-Bộ kết quả chính thức đã hoàn tất với 75 checkpoint metric, gồm 15 KAN và 60 MLP, được tổng hợp thành 55 nhóm thống kê (Phụ lục~\ref{app:reproducibility}). Các mốc KAN được chạy với ba seed; MLP chạy đủ 10 cấu hình ở seed 42 và lặp thêm hai seed cho cấu hình trọng tâm. \MemberOne{} đã đối chiếu lại panel từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Chương~\ref{ch:experiments} trình bày sai số và thời gian của bộ dữ liệu này. Đối chứng lưới cố định, peak bộ nhớ và tác động của regularization/pruning vẫn chưa có phép đo; runner cũng chưa lưu trọng số để tiếp tục huấn luyện.
+Chương~\ref{ch:experiments} phân tích kết quả chính thức và Mục~\ref{sec:tv1-reproduction-audit} ghi lần chạy đối chiếu. Runner chưa đo bộ nhớ đỉnh hoặc lưu trọng số để tiếp tục huấn luyện.
