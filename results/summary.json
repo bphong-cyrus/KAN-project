@@ -3,7 +3,7 @@
   "is_demo_fixture": false,
   "generated_at": "2026-12-03T12:21:47.398512+00:00",
   "source_csv": "results\\official\\runs.csv",
-  "source_csv_sha256": "d6e97acdd159c4af1514e2b5b7986bac311178093c4ca330380761ed49d59d6b",
+  "source_csv_sha256": "a3678f8672dcff2cfc24445a04c4a30fe7302f46ebc28023f7566ff85f75beec",
   "code_commit": "976c6e396a4523911cdf73352227960293344a4a",
   "manifest": "results\\official\\manifest.json",
   "std_ddof": 1,

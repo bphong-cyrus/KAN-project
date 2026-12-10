@@ -70,7 +70,7 @@ def main():
     (out/'summary.json').write_text(json.dumps(summary, indent=2, allow_nan=False), encoding='utf-8')
     fields = [k for k in points[0] if k not in ['seeds', 'split_ids', 'run_ids']]
     with (out/'table.csv').open('w', newline='', encoding='utf-8') as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction='ignore')
+        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction='ignore', lineterminator='\n')
         writer.writeheader()
         writer.writerows(points)
     columns = ['model', 'config_id', 'G', 'steps', 'params', 'n_seeds', 'train_rmse_mean', 'val_rmse_mean', 'test_rmse_mean', 'test_rmse_std', 'time_s_mean']

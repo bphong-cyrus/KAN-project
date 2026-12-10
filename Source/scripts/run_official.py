@@ -16,7 +16,7 @@ from pathlib import Path
 import torch
 import yaml
 
-from Source.src.data import make_dataset
+from Source.src.data import load_frozen_dataset, make_dataset
 from Source.src.kan_model import build_kan, refine_kan
 from Source.src.metrics import rmse
 from Source.src.mlp_baseline import build_mlp, count_trainable_params, load_mlp_panel_configs
@@ -78,8 +78,17 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--config', default='Source/configs/official_panel.yaml')
     parser.add_argument('--output', default='results/official')
+    parser.add_argument('--splits', type=Path, help='Directory with the recorded data splits')
+    parser.add_argument('--focal-check', action='store_true', help='Seed 42, focal MLP, and KAN through G=10 at step 600')
     args = parser.parse_args()
     config = yaml.safe_load((ROOT / args.config).read_text(encoding='utf-8'))
+    if args.focal_check:
+        if (42 not in config['seeds'] or config['grids'][:3] != [3, 5, 10]
+                or config['steps_per_grid'] != 200 or config['checkpoints'][:3] != [200, 400, 600]):
+            parser.error('--focal-check requires the official schedule through G=10.')
+        config.update(seeds=[42], grids=[3, 5, 10], checkpoints=[200, 400, 600])
+    split_directory = ROOT / args.splits if args.splits else None
+    split_manifest = split_directory / 'manifest.json' if split_directory else None
     out = ROOT / args.output
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -100,6 +109,9 @@ def main():
         standard_deviation='sample standard deviation across seeds, ddof=1; null for n=1',
         seed_policy='seed controls both initialization and independently generated train/val/test split; models paired within seed',
         environment=environment(), splits={})
+    if split_manifest:
+        manifest['input_splits'] = dict(path=str(args.splits),
+                                       sha256=hashlib.sha256(split_manifest.read_bytes()).hexdigest())
     dump(out/'manifest.json', manifest)
     (out/'requirements-actual.txt').write_text('\n'.join(f'{k}=={v}' for k,v in sorted(manifest['environment']['packages'].items()))+'\n', encoding='utf-8')
     panel = load_mlp_panel_configs(ROOT / config['mlp_panel'])
@@ -111,13 +123,14 @@ def main():
         row['run_id'] = f'{identity["config_id"]}_g{identity.get("G", "")}_s{seed}_step{point["steps"]}'
         rows.append(row)
         with (out/'runs.csv').open('w', newline='', encoding='utf-8') as handle:
-            writer = csv.DictWriter(handle, fieldnames=COLUMNS)
+            writer = csv.DictWriter(handle, fieldnames=COLUMNS, lineterminator='\n')
             writer.writeheader()
             writer.writerows(rows)
         print(f'{row["run_id"]}: test={row["test_rmse"]:.6g}, time={row["time_s"]:.2f}s', flush=True)
     try:
         for seed in config['seeds']:
-            data = make_dataset(**config['dataset'], seed=seed)
+            data = (load_frozen_dataset(split_directory, seed, config['dataset']) if split_directory
+                    else make_dataset(**config['dataset'], seed=seed))
             manifest['splits'][str(seed)] = data.metadata
             dump(out/'manifest.json', manifest)
             model = build_kan(grid=config['grids'][0], seed=seed, k=config['k'])
@@ -135,7 +148,7 @@ def main():
                     totals.update(time_s=point['time_s'], closure_evals=point['closure_evals'])
                 fit(model, data, config['steps_per_grid'], config['max_iter'], [config['steps_per_grid']], save_kan)
             for cfg in panel:
-                if seed != config['seeds'][0] and cfg.config_id != config['focal_config_id']:
+                if (args.focal_check or seed != config['seeds'][0]) and cfg.config_id != config['focal_config_id']:
                     continue
                 model = build_mlp(cfg.input_dim, cfg.hidden_widths, activation=cfg.activation,
                                   output_dim=cfg.output_dim, bias=cfg.bias, init=cfg.init, seed=seed, dtype=cfg.dtype)

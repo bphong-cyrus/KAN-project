@@ -1,2 +1,0 @@
-# Preserve the CSV bytes hashed by the run manifest on every checkout.
-runs.csv -text whitespace=cr-at-eol
