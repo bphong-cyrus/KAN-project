@@ -27,6 +27,12 @@ TIME_SCOPE = 'perf_counter wall seconds: optimizer creation/steps, train+validat
 
 
 def git(*args):
+    provenance = ROOT / 'submission_source.json'
+    if not (ROOT / '.git').exists() and provenance.is_file():
+        if args == ('rev-parse', 'HEAD'):
+            return json.loads(provenance.read_text(encoding='utf-8'))['code_commit']
+        if args == ('status', '--short'):
+            return 'Source unpacked from the submission archive.'
     return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True).strip()
 
 

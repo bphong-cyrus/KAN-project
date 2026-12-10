@@ -1,0 +1,47 @@
+{
+  "code_commit": "25b9f5169bab6a863d6556773f53c09314b54caa",
+  "split_id": "exp_sin_y2_s42_1000_200_1000_9f2a4341",
+  "seed": 42,
+  "pykan": "0.2.8",
+  "optimizer": "kan.LBFGS via pykan.fit",
+  "val_used_for_fit_logging": true,
+  "architecture": [
+    2,
+    1,
+    1
+  ],
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.5.1+cu121",
+    "torch_threads": 1
+  },
+  "cpu_seconds_through_last_evaluation": 184.65625,
+  "checkpoints": [
+    {
+      "G": 3,
+      "steps": 200,
+      "params": 24,
+      "train_rmse": 0.6143201887887428,
+      "val_rmse": 0.6674485880279866,
+      "test_rmse": 0.5896454745907072
+    },
+    {
+      "G": 5,
+      "steps": 400,
+      "params": 30,
+      "train_rmse": 0.610469526649649,
+      "val_rmse": 0.6124593966258972,
+      "test_rmse": 0.5617625023771657
+    },
+    {
+      "G": 10,
+      "steps": 600,
+      "params": 45,
+      "train_rmse": 0.44732529384108477,
+      "val_rmse": 0.4558624885763006,
+      "test_rmse": 0.4630308144526371
+    }
+  ]
+}

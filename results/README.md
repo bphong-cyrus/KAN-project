@@ -14,6 +14,7 @@ Bộ kết quả đã lưu nằm trong `results/official/`; các bản xuất t�
 | [exports/summary.json](exports/summary.json) | Thống kê kèm run_ids để truy ngược từng điểm |
 | `exports/scaling_step*.png/pdf` | Biểu đồ test RMSE theo số tham số, tách riêng từng mốc huấn luyện |
 | [official/manifest.json](official/manifest.json) | Trạng thái, cấu hình, lệnh chạy, commit, thời điểm, môi trường và fingerprint split |
+| [official/splits/manifest.json](official/splits/manifest.json) | SHA-256 của tệp dữ liệu và dấu vân tay của sáu tensor train/validation/test cho mỗi hạt giống 42, 43, 44 |
 | [official/requirements-actual.txt](official/requirements-actual.txt) | Phiên bản package thực cài khi chạy |
 | [official/source_snapshot.zip](official/source_snapshot.zip) | Mã nguồn và cấu hình thực dùng để tạo CSV |
 
@@ -29,17 +30,30 @@ Phép thử bổ sung ghép cặp KAN bật/tắt `update_grid_from_samples` the
 
 Bằng chứng của lần chạy gồm [CSV checkpoint](bonus_grid_update/runs.csv) và [manifest](bonus_grid_update/manifest.json). Cột `wall_seconds` đo thời gian thực, còn `cpu_seconds` đo thời gian CPU của tiến trình. Cả hai đều loại thời gian chấm test và ghi tệp.
 
+Phép thử bổ sung [tách khởi tạo và cách chia](seed_controls/runs.csv) dùng cặp gốc `(42, 42)`, cặp giữ dữ liệu `(42, 45)` và cặp giữ khởi tạo `(46, 42)`. Số đầu là hạt giống chia dữ liệu. Trong mỗi cặp, hai nhánh dùng cùng 600 bước và lưới `3,5,10`. Có thể dùng lại [bộ dữ liệu bổ sung](seed_controls/alternate_split.pt) và xem [manifest](seed_controls/manifest.json) để đối chiếu nguồn và môi trường.
+
+```bash
+python -m Source.scripts.run_seed_controls --alternate-data results/seed_controls/alternate_split.pt --output results/seed_controls_replay
+python -m Source.scripts.run_author_fit --output results/author_fit_replay.json
+```
+
+Lệnh thứ hai chạy `pykan.fit()` 0.2.8 theo từng mức lưới trên split 42 đã khóa. Giá trị Hình 3.1 và cách đọc tọa độ được ghi trong [nhật ký đối chiếu](verification/figure31.md).
+
 ## Tự chạy lại
 
-Dùng Python trong môi trường `.venv` đã cài dependency:
+Dùng Python trong môi trường đã cài `Source/requirements.txt`. Chạy kiểm thử trước, rồi thử cặp 45 tham số (6 checkpoint) trước khi chạy toàn bộ panel:
 
-```powershell
-.\.venv\Scripts\python.exe -m Source.scripts.run_official --config Source/configs/official_panel.yaml --output results/reproduction
+```bash
+python -m pytest -q Source/tests Manim/tests
+python -m Source.scripts.run_official --config Source/configs/official_panel.yaml --splits results/official/splits --focal-check --output results/reproduction_focal
+python analysis/compare_replay.py results/reproduction_focal --subset --output results/reproduction_focal_comparison
+python -m Source.scripts.run_official --config Source/configs/official_panel.yaml --splits results/official/splits --output results/reproduction
+python analysis/compare_replay.py results/reproduction --output results/reproduction_comparison
 ```
 
 Chọn thư mục output mới hoặc rỗng; runner từ chối ghi vào thư mục đã có dữ liệu. Giữ nguyên `results/official/` để đối chiếu với kết quả bàn giao. Nếu đã chạy vào `results/reproduction/`, dùng tên khác cho lần tiếp theo và đổi cả `--input`/`--output` khi xuất báo cáo.
 
-Runner tự sinh dữ liệu theo cấu hình và seed, không cần tải dataset hoặc tạo split bằng tay. Khi kết thúc, kiểm tra:
+`--splits` nạp cả đầu vào và nhãn đã ghi nhận bằng `DatasetBundle.load` trên CPU. Runner xác minh SHA-256 và dấu vân tay trước khi dùng dữ liệu. Khi sinh lại trên Linux để kiểm tra chéo, đầu vào khớp từng byte, còn nhãn khác tối đa $1.78\cdot10^{-15}$ trong môi trường đã đo. Dữ liệu đã khóa khớp toàn bộ 18 dấu vân tay trong manifest gốc. Khi kết thúc, kiểm tra:
 
 ```powershell
 Get-Content -Raw results/reproduction/manifest.json | ConvertFrom-Json | Select-Object status,n_rows
@@ -49,11 +63,14 @@ Bộ mặc định hoàn tất phải có `status=complete`, `n_rows=75`. Nếu 
 
 Sau khi hoàn tất:
 
-```powershell
-.\.venv\Scripts\python.exe analysis/export_results.py --input results/reproduction --output results/reproduction_exports
+```bash
+python analysis/export_results.py --input results/reproduction --output results/reproduction_exports
+python analysis/build_tv4_artifacts.py --summary results/reproduction_exports/summary.json --output results/reproduction_exports/figures --table results/reproduction_exports/core_results.tex --facts results/reproduction_exports/report_facts.json
 ```
 
 Công cụ xuất kiểm tra trạng thái, số dòng, commit/split, dữ liệu smoke test, seed trùng và các giá trị không hợp lệ trước khi tạo bảng/hình/JSON. Thư mục xuất riêng giúp giữ nguyên các hình đã dùng cho báo cáo cũ.
+
+Các CSV được ghi theo LF để phép kiểm SHA-256 dùng cùng dãy byte trên Windows và Linux. Khi kiểm từ checkout sạch, giữ nguyên bản CSV chính thức làm mốc. Tệp kết quả đối chiếu tách RMSE và số closure khỏi thời gian chạy.
 
 ## Cấu hình huấn luyện
 
@@ -74,7 +91,7 @@ Công cụ xuất kiểm tra trạng thái, số dòng, commit/split, dữ liệ
 - **Tập validation:** 200 mẫu.
 - **Tập test:** 1000 mẫu.
 - **Kiểu dữ liệu:** `float64`; không chuẩn hóa đầu vào hoặc đầu ra.
-- **Cách tạo dữ liệu:** chương trình tự sinh dữ liệu theo cấu hình và seed, không cần tải dataset ngoài.
+- **Dữ liệu tái lập:** dùng ảnh chụp train/validation/test đã khóa; chương trình sinh dữ liệu theo cấu hình và seed vẫn dùng được cho phép thử có split mới.
 - **Seed 42:** chạy KAN và cả 10 cấu hình MLP.
 - **Seed 43 và 44:** chạy KAN và MLP trọng tâm `mlp_d2_w11`.
 - **Split:** mỗi seed điều khiển cả khởi tạo và split; hai mô hình cùng seed dùng cùng split, được nhận diện bằng `split_id` trong CSV.

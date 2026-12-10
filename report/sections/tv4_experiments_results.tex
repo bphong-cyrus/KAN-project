@@ -145,7 +145,7 @@ Hình~\ref{fig:rmse-params} xét cùng 600 bước tối ưu bên ngoài và cá
 Bảng~\ref{tab:core-results} xét riêng cặp cùng 45 tham số qua ba hạt giống. KAN đạt RMSE kiểm tra $0.361543\pm0.308396$, MLP SiLU đạt $0.0256041\pm0.00454025$. Tỷ số hai trung bình khoảng 14,1: ở cặp này KAN có trung bình sai số cao hơn. Chênh lệch đã có trên tập huấn luyện ($0.316646$ so với $0.0232905$), không chỉ xuất hiện trên tập kiểm tra. Đây là mô tả bộ chạy, chưa phải kiểm định ý nghĩa thống kê hay kết luận cho mọi kiến trúc.
 
 \reportfigure{figures/tv4/seed_variability.pdf}{Ba hạt giống của cặp trọng tâm.}{RMSE kiểm tra từng hạt giống, cùng 45 tham số và 600 bước tối ưu bên ngoài. Không loại hạt giống bất lợi khi tổng hợp.}{fig:seed-variability}
-Hình~\ref{fig:seed-variability} giải thích độ lệch chuẩn lớn: KAN ở hạt giống 42/43 có RMSE kiểm tra khoảng $0.539014$ và $0.540177$, còn hạt giống 44 đạt $0.00543807$. Ba kết quả MLP tương ứng là $0.0234836$, $0.0225121$ và $0.0308166$. KAN tốt hơn ở hạt giống 44 nhưng kém ở hai hạt giống còn lại; chọn riêng hạt giống 44 sẽ đảo ngược thông điệp của bảng trung bình. Cặp khởi tạo/cách chia dữ liệu ảnh hưởng mạnh tới kết quả KAN trong cấu hình đã xét. Chưa có thiết kế tách hai yếu tố để quy nguyên nhân riêng cho khởi tạo hoặc dữ liệu.
+Hình~\ref{fig:seed-variability} giải thích độ lệch chuẩn lớn. KAN ở hạt giống 42 và 43 có RMSE kiểm tra $0.539014$ và $0.540177$, chiếm hơn 99\% tổng ba sai số KAN. Hạt giống 44 đạt $0.00543807$, thấp hơn MLP cùng hạt giống ($0.0308166$), nhưng trung bình KAN vẫn cao vì hai lượt đầu đều trên $0.53$. Ba lượt chính thay đồng thời cách chia dữ liệu và khởi tạo. Mục~\ref{sec:seed-controls} tách hai yếu tố trong một phép thử bổ sung.
 
 \section{Phân tích bổ sung về lưới và thời gian}
 \reportfigure{figures/tv4/rmse_grid.pdf}{Lịch G từ dòng dữ liệu gốc hạt giống 42.}{RMSE huấn luyện và kiểm tra của KAN theo thứ tự G; hạt giống 42 cố định, mỗi giai đoạn thêm 200 bước tối ưu bên ngoài.}{fig:rmse-grid}
@@ -157,21 +157,19 @@ Khoảng cách huấn luyện--kiểm tra lớn hơn là quan sát phù hợp v�
 Thời gian KAN hạt giống 42 tích lũy từ 61,51 giây ở $G=3$ lên 343,11 giây ở $G=50$. Với cặp trọng tâm qua ba hạt giống, thời gian trung bình là 90,09 giây cho KAN và 70,54 giây cho MLP. Các số này giúp mô tả chi phí của bộ chạy; không đủ kết luận tốc độ tổng quát vì tải nền không cách ly và số lần gọi hàm đánh giá lại thay đổi theo hạt giống. Ngoài điểm cùng 45 tham số, hai đường trong Hình~\ref{fig:rmse-time} còn có dung lượng khác nhau; chúng là quỹ đạo chi phí--sai số, không phải đối chứng cùng số tham số ở mọi điểm.
 
 \section{Đối chiếu tác giả và phân tích sai khác}
-\begin{table}[htbp]\centering\small
-\caption{Đối chiếu phạm vi kết quả với Mục 3.1/Hình 3.1 bản v5~\cite{liu2025kan}; số nhóm từ bộ chính thức.}\label{tab:paper-comparison}
-\begin{tabularx}{\linewidth}{@{}P{27mm}YYY@{}}\toprule
-\textbf{Khía cạnh} & \textbf{Tác giả} & \textbf{Nhóm} & \textbf{Nhận định}\\\midrule
-Bài toán / cách chia dữ liệu & Hàm mũ hai biến, KAN $[2,1,1]$. Cách chia dữ liệu và hạt giống từng điểm chưa đủ chi tiết. & Cùng hàm và kiến trúc. Nhóm lưu ba tập, hạt giống và mã nhận diện dữ liệu. & Cùng hàm, cách chia mẫu có thể khác.\\
-Xu hướng sai số & Báo cáo đường biến thiên theo quy mô KAN thuận lợi trong các ví dụ. & Cặp 45P/600 bước: KAN trung bình 0.361543, MLP 0.0256041. & Chưa xác nhận ưu thế đó trong bộ thu nhỏ này.\\
-Độ ổn định & Không suy số lặp của nhóm từ bộ thí nghiệm gốc. & Đủ ba hạt giống cặp trọng tâm; KAN có độ lệch chuẩn lớn. & Giữ cả hạt giống thuận lợi và bất lợi.\\
-Ngân sách / lưới & Tới $G=1000$, 1.800 bước, có cập nhật nút lưới theo giá trị kích hoạt. & Tới $G=50$, 1.000 bước tối ưu bên ngoài. Bộ thí nghiệm chính chỉ tinh chỉnh lưới tại mốc. & Đối chứng nút lưới ở Mục~\ref{sec:bonus-grid-update}.\\
-Chi phí & Chưa khóa môi trường tương đương để so trực tiếp. & Có bộ đếm thời gian/máy thực; tải nền chưa cách ly. & Không so phần trăm nhanh/chậm với tác giả.\\\bottomrule
-\end{tabularx}\end{table}
+\input{tables/paper_rmse}
 
-Nhóm chưa khóa được cặp số tác giả có cùng ngân sách, cách chia dữ liệu và định nghĩa tham số để tính chênh lệch định lượng trực tiếp. Vì vậy không biến số đọc bằng mắt từ hình thành số gốc chính xác và không báo phần trăm sai khác thiếu cơ sở. Đối chiếu ở đây tập trung vào hướng kết quả cùng các khác biệt đã công bố.
+Bảng~\ref{tab:paper-comparison} đọc tâm các điểm từ đồ thị vector trên thang logarit. Độ lệch tương đối dùng giá trị trước khi làm tròn,
+\[
+\Delta_{\mathrm{rel}}=\frac{\RMSE_{\text{nhóm}}-\RMSE_{\text{bài}}}{\RMSE_{\text{bài}}}.
+\]
+Nhật ký tọa độ nằm ở \codepath{results/verification/figure31.md}. Các điểm KAN được ghép theo thứ tự lịch lưới của tác giả. Số tham số đọc trên trục tương ứng $3G$, còn nhóm đếm $3(G+5)$. Điểm MLP của tác giả nằm trên đường hai lớp, còn nhóm dùng $[2,11,1]$ SiLU. Hai điểm MLP khác ngân sách và số tham số.
 
 \paragraph{Bằng chứng và giả thuyết.}
-Các khác biệt về lịch $G$, ngân sách, cập nhật lưới và phạm vi MLP có bằng chứng từ nguồn và mã. Đối chứng ở Mục~\ref{sec:bonus-grid-update} đo riêng tác động của việc bật cập nhật vị trí nút lưới trong thiết lập của nhóm. Việc KAN hạt giống 44 học tốt còn hai hạt giống khác có RMSE huấn luyện và kiểm tra cao gợi ý độ nhạy của quá trình huấn luyện. Cần một phép thử giữ cách chia dữ liệu cố định khi thay khởi tạo, rồi giữ khởi tạo khi thay cách chia dữ liệu, để ước lượng ảnh hưởng riêng của hai yếu tố.
+Đối chứng ở Mục~\ref{sec:bonus-grid-update} đo tác động của cập nhật vị trí nút lưới khi giữ bộ tối ưu, lịch và dữ liệu của nhóm. Sai số giảm ở hai trong ba hạt giống nhưng tăng ở hạt giống 42. Vì thế phép bật cập nhật chưa khép được khoảng cách với đồ thị tác giả. Những khác biệt còn lại giữa hai bộ kết quả gồm bộ tối ưu, cách chia tập, ngân sách và môi trường tính toán. Bảng~\ref{tab:paper-comparison} đo khoảng cách quan sát, còn từng nguyên nhân cần phép đối chứng riêng.
+
+\paragraph{Đối chứng thu nhỏ với mã của tác giả.}
+Cùng bộ dữ liệu hạt giống 42, khởi tạo 42, kiến trúc $[2,1,1]$ và lịch $G=3,5,10$ qua 600 lần gọi LBFGS, \codepath{pykan.fit()} 0.2.8 cho RMSE kiểm tra $0.463031$. Runner nhóm đạt $0.539014$ khi tắt và $0.632000$ khi bật cập nhật nút lưới. Nhóm dùng tập xác thực để ghi log trong \codepath{pykan.fit()} và chấm tập kiểm tra tại mốc đã định. So với runner nhóm, lời gọi này thay đồng thời bộ tối ưu LBFGS và cách thực hiện vòng lặp. Đây là đối chứng bổ sung ở một hạt giống, với kết quả đầy đủ tại \codepath{results/verification/author_fit.json}.
 
 \paragraph{Liên hệ mục tiêu tối ưu với mục tiêu đánh giá.}
 Chương trình tối ưu MSE trên tập huấn luyện; lấy căn là biến đổi đơn điệu nên tối thiểu hóa MSE tương đương tối thiểu hóa RMSE trên cùng tập. Điều đó không trực tiếp tối ưu RMSE kiểm tra, độ ổn định giữa các cách chia dữ liệu hoặc chi phí thời gian. Kết quả $G=50$ cho thấy cần xét khoảng cách huấn luyện--kiểm tra thay vì chỉ nhìn hàm mất mát tối ưu. Dữ liệu đều, không nhiễu và có cấu trúc đã biết cũng chưa đại diện cho dữ liệu thực có tương quan, ngoại lai hay dịch chuyển phân phối.
@@ -194,4 +192,20 @@ Tại mốc 600, cập nhật nút lưới giảm RMSE kiểm tra ở hạt gi�
 Thời gian CPU trung bình ở mốc 600 là 124,2 giây khi tắt và 156,3 giây khi bật, so với 87,1 giây của MLP. Thời gian thực lần lượt là 128,8, 161,8 và 90,8 giây. Trong lần chạy này, tỷ số thời gian CPU của hai nhánh KAN so với MLP là 1,43 và 1,80, dù mỗi nhánh có số lần gọi hàm đánh giá lại trung bình thấp hơn MLP. Thời gian CPU vẫn gộp đánh giá, chuyển lưới và cập nhật nút lưới. Mỗi thiết lập và hạt giống chỉ có một lượt đo nên kết quả mô tả chi phí quan sát được tại mốc 600.
 
 \paragraph{Phạm vi giải thích.}
-Cập nhật vị trí nút lưới có thể giúp đáng kể ở một hạt giống, song lịch cập nhật được thử không khắc phục sai số cao ở hạt giống 42 và 43. Đối chứng giữ PyTorch LBFGS và cách chia dữ liệu của nhóm, trong khi phép chạy \codepath{pykan.fit()} nguyên bản còn khác về bộ tối ưu và cách đưa mẫu vào từng bước. Kết quả chưa định lượng riêng ảnh hưởng của các khác biệt còn lại, cũng như ảnh hưởng của việc tăng lịch lên $G=1000$ trong Hình~3.1 của tác giả.
+Cập nhật vị trí nút lưới có thể giúp đáng kể ở một hạt giống, song lịch cập nhật được thử không khắc phục sai số cao ở hạt giống 42 và 43. Đối chứng giữ PyTorch LBFGS và cách chia dữ liệu của nhóm, trong khi \codepath{pykan.fit()} dùng bộ tối ưu LBFGS riêng. Ảnh hưởng của lịch dài tới $G=1000$ trong Hình~3.1 vẫn cần một phép kiểm cùng dữ liệu và bộ tối ưu.
+
+\subsection{Tách thay đổi khởi tạo và cách chia dữ liệu}\label{sec:seed-controls}
+Mỗi cặp giữ cùng dữ liệu và khởi tạo giữa hai nhánh bật/tắt, với kiến trúc $[2,1,1]$, lịch $G=3,5,10$ và 200 bước mỗi mức. Từ cặp gốc $(42,42)$, một cặp giữ cách chia 42 và đổi khởi tạo sang 45. Cặp kia giữ khởi tạo 42 và đổi cách chia sang 46. Bảng~\ref{tab:seed-controls} ghi kết quả tại 600 bước. Nhật ký và bản dữ liệu bổ sung nằm ở \codepath{results/seed_controls/}.
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{RMSE kiểm tra, giây CPU và số lần gọi closure theo cặp. $\Delta=\RMSE_{\text{bật}}-\RMSE_{\text{tắt}}$.}
+\label{tab:seed-controls}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+\textbf{Chia / khởi tạo} & \textbf{RMSE tắt} & \textbf{RMSE bật} & $\Delta$ & \textbf{CPU tắt / bật} & \textbf{Closure tắt / bật}\\\midrule
+42 / 42 & 0.539014 & 0.632000 & $+0.092986$ & 61.02 / 38.03 & 9749 / 5792\\
+42 / 45 & 0.000803 & 0.000342 & $-0.000461$ & 41.56 / 18.75 & 5635 / 2296\\
+46 / 42 & 0.532956 & 0.523642 & $-0.009314$ & 80.78 / 59.11 & 12008 / 6637\\\bottomrule
+\end{tabular}
+\end{table}
+
+Giữ cách chia 42 và đổi khởi tạo làm RMSE giảm mạnh ở cả hai nhánh. Giữ khởi tạo 42 và đổi cách chia chỉ làm RMSE giảm từ $0.539014$ xuống $0.532956$ ở nhánh tắt, đồng thời đổi dấu tác động cập nhật lưới. Kết quả phân biệt được tác động trong các cặp đã chạy. Mỗi yếu tố chỉ có một mức thay thế nên chưa ước lượng được ảnh hưởng trung bình qua nhiều khởi tạo hoặc cách chia.

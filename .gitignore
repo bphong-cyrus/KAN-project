@@ -12,6 +12,7 @@ TV2_KAN/
 # Data / temporary split caches
 *.pt
 !results/official/splits/seed_*.pt
+!results/seed_controls/alternate_split.pt
 *.pth
 *.ckpt
 
