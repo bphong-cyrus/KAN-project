@@ -1,5 +1,5 @@
 % TV1--TV3 cung cấp lệnh/log; TV4 xác nhận số liệu; TV5 tổng hợp.
-\chapter{Khả năng tái lập và đối chiếu yêu cầu}
+\chapter{Tái lập thực nghiệm}
 \label{app:reproducibility}
 \section{Nguồn, phiên bản và lệnh chạy}
 \begin{table}[htbp]\centering\small
@@ -7,89 +7,30 @@
 \begin{tabularx}{\linewidth}{@{}P{42mm}Y@{}}\toprule
 Đường dẫn README Source & \codepath{Source/README.md}; đặc tả \codepath{experiment_spec.md}, schema \codepath{results_schema.md}\\
 Lệnh tạo môi trường & \texttt{pip install -r} \codepath{Source/requirements.txt}. Các phiên bản thực tế lưu ở \codepath{results/official/requirements-actual.txt}. Manim cài riêng theo README. Lần chạy chính thức: Python 3.12.10, PyTorch 2.5.1+cpu, NumPy 2.1.3, SciPy 1.15.2, \codepath{pykan} 0.2.8, CPU Intel i3-1215U, 1 luồng.\\
-Kiểm thử mã nguồn & \texttt{python -m pytest -q} \codepath{Source/tests} \codepath{Manim/tests}. Ngày 06/12/2026, 50/50 test đạt tại \texttt{e4b4ef2}. README Source có lệnh smoke test từng mô-đun.\\
+Kiểm thử mã nguồn & 50/50 kiểm thử Source và Manim đạt với chế độ xác định, một luồng CPU. Xem Mục~\ref{sec:tv2-evidence}.\\
 Lệnh chạy panel chính & \texttt{python -m} \codepath{Source.scripts.run_official} \texttt{--config} \codepath{Source/configs/official_panel.yaml} \texttt{--output} \codepath{results/reproduction}\\
 Lệnh dựng bảng / hình & \texttt{python} \codepath{analysis/export_results.py} \texttt{--input} \codepath{results/reproduction} \texttt{--output} \codepath{results/reproduction_exports}; \texttt{python} \codepath{analysis/build_tv4_artifacts.py} cho bốn hình và bảng của Chương~\ref{ch:experiments}.\\
 CSV / config / log & \codepath{results/official/runs.csv}, \codepath{manifest.json} và \codepath{source_snapshot.zip} trong cùng thư mục. Cấu hình chính ở \codepath{Source/configs/official_panel.yaml}.\\
 Commit số liệu PDF--video & Bộ dữ liệu \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9} (\texttt{82e6fb0}). Ngày 10/12/2026, \MemberOne{} đối chiếu kết quả cặp 45 tham số ở mốc 600 bước qua ba seed giữa bản video ghép, Bảng~\ref{tab:core-results} và CSV.\\
 Kết quả thử môi trường sạch & \MemberOne{} xác nhận 75/75 checkpoint và 55 nhóm thống kê ở Mục~\ref{sec:tv1-reproduction-audit}.\\
-Lệnh render Manim / assets & \codepath{manim -qh Manim/scenes/01_problem_mlp.py ProblemAndMLPScene --media_dir Manim/media}; \codepath{manim -qh Manim/scenes/02_kan_spline.py KANSplineScene --media_dir Manim/media}; \codepath{manim -qh Manim/scenes/03_results.py ResultsScene --media_dir Manim/media -o ResultsScene_OFFICIAL --disable_caching}; cần \codepath{latex}, \codepath{dvisvgm}.\\
-Mã dựng video và phụ đề & \codepath{Manim/README.md} hướng dẫn dựng ba cảnh. Phụ đề từng cảnh và ghi chú thời gian nằm trong \codepath{Manim/scenes/}.\\\bottomrule
+Mã dựng video & \codepath{Manim/README.md} ghi lệnh render và yêu cầu môi trường cho ba cảnh.\\\bottomrule
 \end{tabularx}\end{table}
+
+Bảng~\ref{tab:code-mapping} đối chiếu công thức với mã. Bảng~\ref{tab:core-results} và Mục~\ref{sec:bonus-grid-update} trình bày kết quả chính và đối chứng. Bảng~\ref{tab:contributions} ghi đóng góp của từng thành viên. \href{\VideoURL}{Video YouTube} dài 7 phút 19 giây, có phụ đề tiếng Việt. Tệp \codepath{url.txt} lưu liên kết video cho gói nộp.
 
 \section{Chạy lại panel từ checkout sạch}\label{sec:tv1-reproduction-audit}
 Ngày 06/12/2026, \MemberOne{} chạy lại panel từ commit \href{https://github.com/bphong-cyrus/KAN-project/commit/e4b4ef2}{\texttt{e4b4ef2}}. Môi trường gồm Python 3.12.10, PyTorch 2.5.1+cpu, NumPy 2.1.3 và pykan 0.2.8. Lần chạy dùng CPU Intel Core i5-12450HX, một thread PyTorch và dữ liệu \texttt{float64}. Tệp snapshot chính thức và mã tại commit này khớp nội dung sau khi chuẩn hóa xuống dòng.
 
 Runner kết thúc với \texttt{status=complete}. Tất cả 75 checkpoint (15 KAN, 60 MLP) khớp theo \codepath{run_id}, cấu hình, split, số tham số, RMSE train/validation/test và số lần gọi closure. Khi xuất lại, 55 nhóm thống kê khớp các trường ngoài thời gian. Tổng thời lượng chạy lại khoảng 20 phút 44 giây, so với 28 phút 41 giây của lần chạy gốc trên CPU Intel Core i3-1215U. Bảng đối chiếu từng checkpoint nằm ở \codepath{results/verification/tv1_comparison.csv}.
 
-\section{Cấu hình và bằng chứng đối chiếu TV2}\label{sec:tv2-evidence}
-Đối chiếu source nhóm tại commit \texttt{c283c52} với \texttt{pykan==0.2.8}, dữ liệu chính dùng miền \([-1,1]^2\), lấy mẫu đều độc lập với seed 42, gồm 1000 mẫu train, 200 validation và 1000 test; không chuẩn hóa đầu vào. Cấu hình nằm tại \codepath{Source/configs/dataset_exp_sin_y2.yaml}.
+\section{Kiểm chứng chuyển lưới}\label{sec:tv2-evidence}
+Phép kiểm tính độc lập khi chuyển lưới trong \codepath{Source/tests/test_kan_model.py} từng thất bại ngày 01/12/2026 và đạt ngày 07/12/2026. Khi lặp lại ngày 10/12/2026 trên PyTorch 2.5.1+cpu, test đạt 6/20 với chế độ xác định tắt và 20/20 khi bật, ở cả một và tám luồng. Khi bật \codepath{torch.use_deterministic_algorithms(True)} và dùng một luồng như runner chính thức, toàn bộ 50 kiểm thử Source và Manim đạt. Phép thử xác định được điều kiện để test ổn định trên môi trường đã đo. Nguyên nhân cụ thể trong phép khớp spline vẫn cần kiểm thêm.
 
-Quy trình tại \codepath{Source/src/train_grid.py} mặc định tăng lưới nối tiếp \(3\to5\to10\to20\to50\), giữ \(k=3\), không khởi tạo độc lập lại mỗi mức; không regularization và không đọc tập test.
-
-Fixture \codepath{fixtures/tv3_grid_smoke_report.json} chỉ ghi lần chạy phát triển \(G=3\to5\), mỗi mức 2 bước ngoài LBFGS và \texttt{max\_iter=5}, với split ID \codepath{exp_sin_y2_s42_1000_200_1000_9f2a4341} và nhãn code \texttt{e68e80c-dirty}. Validation RMSE lưu trong fixture lần lượt là 0.790570 và 0.733523; đây là số từ log cũ, không phải lần chạy lại tại commit hiện tại. Chưa có test RMSE trong fixture này, nên không dùng nó để kết luận đạt tốc độ \(G^{-4}\), đủ panel so sánh KAN--MLP hoặc đánh giá tổng quát hóa cuối cùng. Các bảng kết quả và phân tích định lượng thuộc Chương~\ref{ch:experiments}.
-
-Nguồn cấu hình là \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/Source/configs/dataset_exp_sin_y2.yaml}{YAML dữ liệu}; nguồn log là \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/fixtures/tv3_grid_smoke_report.json}{fixture JSON} và \codepath{fixtures/tv3_grid_smoke_runs.csv} tại commit đối chiếu~\cite{kanGroupTV2}. Nhãn \texttt{e68e80c-dirty} không xác định đầy đủ các thay đổi chưa commit lúc sinh log.
-
-Ngày 01/12/2026, kiểm tra trực tiếp tập tham số được học tại \(G=3\) cho đúng 24 phần tử thuộc ba loại tensor \texttt{coef}, \texttt{scale\_base}, \texttt{scale\_sp}. Chạy \texttt{pytest} cho kết quả \textbf{4 test đạt, 1 test không đạt}. Test \codepath{test_refinement_independent_of_last_evaluation_and_default_dtype} không đạt kiểm tra tương đồng hệ số sau refine ở dung sai \(10^{-10}\). Vì vậy chưa xác nhận tính độc lập số học của hệ số refine với lần đánh giá trước đó và dtype mặc định. Các kiểm tra về khởi tạo/RNG, đầu vào và lịch lưới còn lại đạt. Số RMSE ở trên vẫn lấy từ fixture cũ, không từ một lần huấn luyện lại. Ngày 07/12/2026, test này đạt trên máy của TV3 (21/21, Mục~\ref{sec:tv3-repro-details}) dù mã KAN và test không đổi từ ngày 01/12. Nhóm chưa xác định nguyên nhân của lần không đạt trước đó. Bộ kết quả chính thức không bị ảnh hưởng vì đã được tái lập tuyệt đối (Mục~\ref{sec:tv1-reproduction-audit}).
+Kiểm tra nhanh ở \codepath{fixtures/tv3_grid_smoke_report.json} chỉ chạy \(G=3,5\), 2 bước mỗi mức, \codepath{max_iter=5} và ghi train/validation. Lịch và test RMSE chính thức ở Chương~\ref{ch:experiments}.
 
 \input{appendices/tv2_implementation}
 
-\paragraph{Lặp lại phép kiểm chuyển lưới.}
-Ngày 10/12/2026, nhóm chạy riêng phép kiểm trên 20 lần trong mỗi cấu hình của PyTorch 2.5.1+cpu. Khi tắt chế độ xác định, phép kiểm đạt 6/20 với một luồng và 6/20 với tám luồng. Khi bật \codepath{torch.use_deterministic_algorithms(True)}, kết quả là 20/20 ở cả hai mức số luồng. Toàn bộ 50 kiểm thử Source và Manim đạt khi chạy theo thiết lập của runner chính thức (chế độ xác định, một luồng). Phép lặp xác định được điều kiện để phép kiểm ổn định trong môi trường đã đo. Nguyên nhân số học chính xác bên trong bước khớp spline vẫn cần kiểm tra ở mức lời gọi thư viện.
+\section{Đối chiếu mã và nhật ký kết quả}\label{sec:tv3-repro-details}
+\codepath{report/code/tv3_source_manifest.json} lưu commit, phiên bản và SHA-256 của các tệp được đối chiếu trong Chương~\ref{ch:training}. Listing~\ref{lst:core} trích \codepath{Source/scripts/smoke_tv1.py}, dòng 291--313, tại \texttt{e68e80c}. Runner chính thức dùng \codepath{lr=1.0}, \codepath{history_size=100} và hai ngưỡng dừng \codepath{tolerance_grad} và \codepath{tolerance_change} bằng \(10^{-12}\). PyTorch mặc định \codepath{max_eval} là \(\lfloor1.25\,\texttt{max\_iter}\rfloor\), còn log ghi số lần đánh giá closure thực tế.
 
-\section{Chi tiết cài đặt và kiểm chứng của Chương 3}
-\label{sec:tv3-repro-details}
-\subsection{Mốc mã nguồn và môi trường}
-Các kiểm tra adapter và đoạn trích mã trong Chương~\ref{ch:training} được đối chiếu tại commit nhóm \codepath{e68e80c}, pykan 0.2.8 và PyTorch 2.5.1. Phần runner chính thức được bổ sung theo mã và bằng chứng đã hợp nhất trong \codepath{origin/main} tại \codepath{6e7774c}. Môi trường kiểm tra ngày 07/12/2026 gồm Python 3.12.10, PyTorch \codepath{2.5.1+cpu}, NumPy 2.1.3, SciPy 1.15.2 và pytest 8.4.1. Phiên bản, tên tệp, vị trí hàm và SHA-256 của các tệp được khảo sát nằm trong \codepath{report/code/tv3_source_manifest.json}. Thư viện pykan được xác định theo gói phát hành cùng hash tệp; nhóm chưa gán một Git commit tác giả cho gói đã cài.
-
-Đoạn mã trích được lưu tại \codepath{report/code/tv3_lbfgs_excerpt.py}.
-
-Tệp nguồn là \codepath{Source/scripts/smoke_tv1.py}, dòng 291--313, tại commit nêu trên. Manifest lưu cả hash của tệp nguồn để đối chiếu đoạn trích khi mã nguồn thay đổi.
-
-\subsection{Cấu hình tối ưu và chuyển lưới}
-YAML \codepath{Source/configs/mlp_panel.yaml} khóa các mốc tích lũy $200,400,600,800,1000$, \codepath{max_iter=20} và line search \codepath{strong_wolfe}. Script kiểm tra nhanh MLP dùng \codepath{lr=1.0} và \codepath{history_size=100}. Hai ngưỡng dừng \codepath{tolerance_grad} và \codepath{tolerance_change} cùng bằng \codepath{1e-12}. Runner chính thức \codepath{Source/scripts/run_official.py}, hàm \codepath{fit}, cũng dùng các tùy chọn tối ưu trên. Cấu hình panel nằm ở \codepath{Source/configs/official_panel.yaml}.
-
-Trong script, \codepath{max_eval} dùng mặc định PyTorch 2.5.1, bằng $\lfloor1.25\,\texttt{max\_iter}\rfloor$. Giá trị này là ngưỡng được kiểm tra trong optimizer, còn số closure thực tế được ghi bằng bộ đếm riêng. Các mặc định khác của PyTorch, nếu không truyền tường minh, gồm \codepath{tolerance_grad=1e-7} và \codepath{tolerance_change=1e-9}; chúng khác ngưỡng trong script kiểm tra nhanh. Dữ liệu và tham số dùng float64, full batch train có 1000 mẫu; đầu vào và target không chuẩn hóa, đầu ra/target cùng dạng $(n,1)$ để tránh broadcasting ngoài ý muốn.
-
-Adapter KAN hiện chạy CPU/float64, đóng băng affine nút và tham số symbolic. Khi tạo hoặc tăng lưới, adapter cô lập dtype và RNG toàn cục, nạp lại train vào cache trước refine và tắt lưu checkpoint tự động ở cả model nguồn lẫn model mới. Việc tăng lưới trả về model mới, kéo theo việc tạo lại optimizer và closure. Script kiểm tra nhanh và runner chính thức chỉ tối ưu MSE, tương ứng $\lambda=0$; chưa có phép thử nhóm về pruning hoặc penalty sparsity.
-
-\subsection{Bằng chứng kiểm tra và phạm vi phép đo}
-Hai lệnh được thực hiện từ thư mục gốc dự án ngày 07/12/2026 là
-\begin{lstlisting}[language={},numbers=none]
-python -m pytest -q Source/tests
-python Source/scripts/check_kan.py
-\end{lstlisting}
-Lệnh thứ nhất cho kết quả 21 test đạt. Các test kiểm tra công thức target, split rời nhau và tái lập được, dtype, cấu hình MLP và số tham số. Các test KAN kiểm tra gradient hữu hạn qua năm mức lưới, khôi phục dtype/RNG kể cả khi có lỗi, cache train sau đánh giá validation, chế độ eval và việc không sinh checkpoint tự động. Lệnh thứ hai xác nhận forward/backward hữu hạn, đầu ra $(16,1)$ và float64 tại $G=3,5,10,20,50$, với số tham số $24,30,45,75,165$.
-
-Các phép kiểm TV3 nêu trên được chạy trong môi trường hiện có. Riêng panel chính thức đã được \MemberOne{} chạy lại từ checkout sạch, như ghi ở Mục~\ref{sec:tv1-reproduction-audit}. Fixture kiểm tra nhanh được giữ riêng với kết quả chính thức. CSV trong \codepath{results/official/runs.csv} có 75 checkpoint metric, gồm 15 KAN và 60 MLP; dữ liệu xuất có 55 nhóm thống kê. Runner ghi cấu hình, môi trường và hash nguồn trong \codepath{results/official/manifest.json}, kèm bản lưu mã nguồn \codepath{source_snapshot.zip}. Manifest ghi commit nền \codepath{976c6e3} cùng trạng thái có thay đổi chưa commit; snapshot và hash xác định mã thực chạy. Runner chưa lưu trọng số mô hình để tiếp tục huấn luyện.
-
-Theo manifest chính thức, thời gian tích lũy gồm tạo optimizer, các bước tối ưu, đánh giá train/validation và chuyển lưới KAN; không gồm khởi tạo model/dữ liệu, đánh giá test, ghi tệp và ghi log. Script kiểm tra nhanh MLP đồng bộ GPU trước và sau khoảng đo nếu dùng CUDA; adapter KAN hiện chỉ hỗ trợ CPU. Với bộ nhớ, các cấp phát tensor PyTorch không được phản ánh đầy đủ bởi \codepath{tracemalloc}; peak RAM hay bộ nhớ GPU chưa được đo trong các kiểm tra trên.
-
-\section{Giao diện kết quả tối thiểu}
-\noindent Mỗi dòng CSV là một cấu hình, checkpoint và seed. Mỗi dòng có \codepath{run_id} duy nhất. MLP để trống \codepath{G,k} và lưu \codepath{config_id}, \codepath{activation} để phân biệt các cấu hình cùng kiến trúc. Schema chuẩn 22 cột trong \codepath{results/runs.csv} (đồng bộ với \codepath{results_schema.md}):
-\begin{quote}\small\ttfamily\raggedright
-run\_id, experiment\_id, task, model, config\_id, activation, architecture, G, k, seed, split\_id, params, train\_rmse, val\_rmse, test\_rmse, time\_s, optimizer, steps, max\_iter, closure\_evals, config\_path, code\_commit
-\end{quote}
-Trường \codepath{run_ids} trong \codepath{results/exports/summary.json} truy về từng checkpoint của một nhóm cấu hình tại cùng ngân sách. Mỗi seed đóng góp một checkpoint. Trung bình và độ lệch chuẩn mẫu (\(\mathrm{ddof}=1\)) tính qua các seed. Nhóm chỉ có một seed để trống độ lệch chuẩn.
-
-\section{Đối chiếu yêu cầu với vị trí báo cáo}
-\begin{longtable}{@{}P{65mm}P{80mm}@{}}
-\caption{Vị trí nội dung và minh chứng cho các yêu cầu đồ án.}\label{tab:traceability}\\
-\toprule\textbf{Yêu cầu} & \textbf{Vị trí hoặc minh chứng}\\\midrule\endfirsthead
-\toprule\textbf{Yêu cầu} & \textbf{Vị trí hoặc minh chứng}\\\midrule\endhead
-Bài toán, ví dụ, hai hướng trước, đóng góp phân loại & Chương~\ref{ch:introduction} (\MemberOne, 06/12)\\
-Ký hiệu, sơ đồ, cơ chế, định lý và giả định & Chương~\ref{ch:theory}\\
-Huấn luyện, lưới, độ phức tạp, liên hệ môn học & Chương~\ref{ch:training}\\
-Ánh xạ công thức--code và tác động thay đổi & Bảng~\ref{tab:code-mapping}\\
-Thực nghiệm tác giả, setup, dữ liệu, thay đổi & Chương~\ref{ch:experiments}\\
-Ít nhất 4 điểm KAN và 4 MLP; cùng split; run ID & Bảng~\ref{tab:core-results}, Hình~\ref{fig:rmse-params}\\
-Khảo sát G, train/test, tham số và thời gian & Hình~\ref{fig:rmse-grid}, \ref{fig:rmse-time}\\
-Đối chiếu đúng panel, phân tích sai khác & Bảng~\ref{tab:paper-comparison}\\
-Hai điểm mạnh, hai hạn chế, cải tiến có căn cứ & Chương~\ref{ch:evaluation}\\
-Đóng góp, tỷ lệ thực tế, AI, tài liệu tham khảo & Phụ lục~\ref{app:contributions}\\
-README/lệnh/commit, thử môi trường sạch & Mục~\ref{sec:tv1-reproduction-audit} (\MemberOne, 06/12)\\
-Video 5--10 phút, Manim, phụ đề, nguồn, công khai & \href{\VideoURL}{Video YouTube} (7 phút 19 giây, có phụ đề tiếng Việt); mã dựng ở \codepath{Manim/README.md}.\\
-Source, Manim, Report.pdf, url.txt và tên MSSV & Kho mã nhóm, PDF báo cáo và URL video trong \codepath{url.txt}.\\\bottomrule
-\end{longtable}
-\writingnote{Video dùng hình tự dựng, nguồn hiện lúc sử dụng, phụ đề xuyên suốt; đối chiếu số liệu với PDF và CSV. Kế hoạch yêu cầu hashtag \#fithcmus \#machinelearning \#ai \#ml. Kiểm yêu cầu nộp theo đề gốc trước khi đóng gói.}
+Mỗi dòng trong \codepath{results/official/runs.csv} là một checkpoint theo seed, nhận diện bằng \codepath{run_id}. Trường \codepath{run_ids} trong JSON tổng hợp dẫn về các dòng tương ứng. Định dạng đầy đủ ở \codepath{results_schema.md}. Manifest và \codepath{source_snapshot.zip} lưu phiên bản mã thực chạy. Lệnh chạy đối chứng knot và manifest tương ứng nằm trong \codepath{results/README.md}.

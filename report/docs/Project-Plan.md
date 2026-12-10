@@ -1,8 +1,9 @@
 # Kế hoạch đồ án KAN: Kolmogorov–Arnold Networks
 
-**Nhóm:** 5 thành viên  
+**Nhóm 2 · Lớp 24KHMT3 · 5 thành viên**
+
 **Thời gian:** 14 ngày, tính từ ngày nhóm bắt đầu  
-**Định hướng:** Cả 5 người viết báo cáo; TV1–TV3 chạy thực nghiệm; TV1, TV2, TV4 làm Manim; TV4–TV5 sản xuất/ghép video.
+Cả năm thành viên viết báo cáo và phối hợp thực hiện thí nghiệm, dựng Manim và ghép video theo phân công ở Mục 3.
 
 ## 1. Căn cứ và mục tiêu
 
@@ -66,47 +67,47 @@ Nhóm chọn mức **tái lập cốt lõi** theo Mục 1.2.1 của đề vì H�
 
 ## 3. Phân công
 
-Thay TV1–TV5 bằng tên/MSSV thật. **Báo cáo: TV1–TV5 (5 người). Thực nghiệm: TV1–TV3 (3 người). Manim: TV1, TV2, TV4 (3 người). Video: TV4–TV5 (2 người).** Nhóm nào làm sản phẩm nào thì cùng ghép và kiểm chính sản phẩm đó.
+Cả năm thành viên viết và rà báo cáo. **Nhóm thực nghiệm:** Tạ Bỉnh Phong, Trịnh Khánh Linh và Nguyễn Trần Phương Thuý. **Nhóm Manim:** Tạ Bỉnh Phong, Trịnh Khánh Linh và Lâm Gia Hưng. **Nhóm video:** Lâm Gia Hưng và Đỗ Đăng Nhật Tiến. Các thành viên phụ trách cùng ghép và kiểm sản phẩm của mình.
 
-| Người | Báo cáo — cả 5 | Thực nghiệm — TV1–TV3 | Manim — TV1/TV2/TV4 | Video — TV4–TV5 |
+| Người | Báo cáo | Thực nghiệm | Manim | Video |
 |---|---|---|---|---|
-| **TV1 — dữ liệu, MLP** | Giới thiệu, ví dụ thực tế, ≥2 phương pháp trước, mô tả dữ liệu và baseline; cùng rà PDF | `Source/src/data.py`, `mlp_baseline.py`: split/seed, MLP nhiều mức tham số, log; cùng TV2–TV3 ghép Source | `Manim/scenes/01_problem_mlp.py`: bài toán, dữ liệu, MLP; cùng TV2/TV4 ghép ba cảnh | - |
-| **TV2 — KAN** | Kiến trúc KAN, spline/SiLU, ký hiệu, định lý, sơ đồ; kiểm công thức báo cáo | `Source/src/kan_model.py`, `scripts/check_kan.py`: adapter mã tác giả, forward, tham số; cùng TV1/TV3 ghép Source | `Manim/scenes/02_kan_spline.py`: hàm trên cạnh, nút cộng, spline và trực giác grid; cùng TV1/TV4 ghép ba cảnh | - |
-| **TV3 — huấn luyện/lưới** | LBFGS, grid extension, độ phức tạp, liên hệ môn học, công thức ↔ code | `Source/src/train_grid.py`, `metrics.py`, `scripts/run_core.py`, `analysis/evaluate.py`: lịch G, train, RMSE, CSV/bảng/hình; cùng TV1/TV2 ghép/chạy Source | cung cấp log, mô tả grid | - |
-| **TV4 — kết quả** | Thiết lập và kết quả nhóm, sai khác bài báo, khảo sát G; kiểm CSV/hình. | Chạy lệnh phân tích do TV3 viết để kiểm hình/JSON | `Manim/scenes/03_results.py`: đồ thị từ CSV thật, hạn chế và kết luận trực quan. | Cùng TV5 chốt storyboard, viết lời thoại và phụ đề theo timecode, kiểm số liệu trên video |
-| **TV5 — đánh giá/hậu kỳ** | Hai điểm mạnh/hạn chế, cải tiến, kết luận, đóng góp/AI/nguồn; cùng rà PDF | — | — | Cùng TV4 chốt kịch bản; thu/chỉnh audio, hậu kỳ, cân âm, chèn/soát phụ đề, xuất 1080p, đăng video, kiểm URL/hashtag |
+| **Tạ Bỉnh Phong — dữ liệu, MLP** | Giới thiệu, ví dụ thực tế, ≥2 phương pháp trước, mô tả dữ liệu và baseline; cùng rà PDF | `Source/src/data.py`, `mlp_baseline.py`: split/seed, MLP nhiều mức tham số, log; cùng Trịnh Khánh Linh và Nguyễn Trần Phương Thuý ghép Source | `Manim/scenes/01_problem_mlp.py`: bài toán, dữ liệu, MLP; cùng Trịnh Khánh Linh và Lâm Gia Hưng ghép ba cảnh | - |
+| **Trịnh Khánh Linh — KAN** | Kiến trúc KAN, spline/SiLU, ký hiệu, định lý, sơ đồ; kiểm công thức báo cáo | `Source/src/kan_model.py`, `scripts/check_kan.py`: adapter mã tác giả, forward, tham số; cùng Tạ Bỉnh Phong và Nguyễn Trần Phương Thuý ghép Source | `Manim/scenes/02_kan_spline.py`: hàm trên cạnh, nút cộng, spline và trực giác grid; cùng Tạ Bỉnh Phong và Lâm Gia Hưng ghép ba cảnh | - |
+| **Nguyễn Trần Phương Thuý — huấn luyện/lưới** | LBFGS, grid extension, độ phức tạp, liên hệ môn học, công thức ↔ code | `Source/src/train_grid.py`, `metrics.py`, `scripts/run_core.py`, `analysis/evaluate.py`: lịch G, train, RMSE, CSV/bảng/hình; cùng Tạ Bỉnh Phong và Trịnh Khánh Linh ghép/chạy Source | cung cấp log, mô tả grid | - |
+| **Lâm Gia Hưng — kết quả** | Thiết lập và kết quả nhóm, sai khác bài báo, khảo sát G; kiểm CSV/hình. | Chạy lệnh phân tích do Nguyễn Trần Phương Thuý viết để kiểm hình/JSON | `Manim/scenes/03_results.py`: đồ thị từ CSV thật, hạn chế và kết luận trực quan. | Cùng Đỗ Đăng Nhật Tiến chốt storyboard, viết lời thoại và phụ đề theo timecode, kiểm số liệu trên video |
+| **Đỗ Đăng Nhật Tiến — đánh giá/hậu kỳ** | Hai điểm mạnh/hạn chế, cải tiến, kết luận, đóng góp/AI/nguồn; cùng rà PDF | — | — | Cùng Lâm Gia Hưng chốt kịch bản; thu/chỉnh audio, hậu kỳ, cân âm, chèn/soát phụ đề, xuất 1080p, đăng video, kiểm URL/hashtag |
 
 ### 3.1. Giao diện và tự ghép trong từng nhóm
 
-1. **TV1–TV3 (thực nghiệm):** thống nhất `experiment_spec.md` (hàm, miền, split/seed, KAN/MLP, lịch G, optimizer, RMSE) và `results_schema.md`; tự ghép `data → MLP/KAN → train → metrics → CSV`, chạy thử rồi bàn giao `Source/`, README, config, log và `results/runs.csv`.
-2. **CSV:** một dòng cho mỗi cấu hình/checkpoint/seed, gồm `run_id`, `experiment_id`, `task`, `model`, `architecture`, `G`, `k`, `seed`, `split_id`, `params`, `train_rmse`, `test_rmse`, `time_s`, `optimizer`, `steps`, `config_path`, `code_commit`. `run_id` duy nhất; MLP để trống `G,k`. TV3 viết lệnh tạo bảng/hình; TV4 chạy và kiểm đầu ra, tạo `results/summary.json` cho cảnh kết quả.
-3. **TV1–TV5 (báo cáo):** chốt ký hiệu/citation/template, mỗi người viết mục riêng dưới `report/sections/`; cả năm ghép và rà PDF. TV1 chuẩn bị lệnh build, TV2 soát lý thuyết, TV3 soát code/setup, TV4 soát số liệu, TV5 soát kết luận/phụ lục. Ai có lỗi tự sửa mục của mình.
-4. **TV1, TV2, TV4 (Manim):** chốt font, tỉ lệ, màu và nguồn trên màn hình. Mỗi người render cảnh riêng; cả ba ghép/render bộ cảnh. TV3 kiểm kỹ thuật grid, TV4 kiểm đồ thị và số liệu.
-5. **TV4–TV5 (video):** TV4 soạn storyboard/lời/subtitle; TV5 thu/chỉnh tiếng và hậu kỳ. Hai người cùng xem/nghe bản nháp và xuất cuối. TV1–TV3 góp lỗi học thuật, không gánh sản xuất video.
+1. **Nhóm thực nghiệm** thống nhất `experiment_spec.md` (hàm, miền, split/seed, KAN/MLP, lịch G, optimizer, RMSE) và `results_schema.md`; tự ghép `data → MLP/KAN → train → metrics → CSV`, chạy thử rồi bàn giao `Source/`, README, config, log và `results/runs.csv`.
+2. **CSV:** một dòng cho mỗi cấu hình/checkpoint/seed, gồm `run_id`, `experiment_id`, `task`, `model`, `architecture`, `G`, `k`, `seed`, `split_id`, `params`, `train_rmse`, `test_rmse`, `time_s`, `optimizer`, `steps`, `config_path`, `code_commit`. `run_id` duy nhất; MLP để trống `G,k`. Nguyễn Trần Phương Thuý viết lệnh tạo bảng/hình; Lâm Gia Hưng chạy và kiểm đầu ra, tạo `results/summary.json` cho cảnh kết quả.
+3. **Cả nhóm** chốt ký hiệu/citation/template, mỗi người viết mục riêng dưới `report/sections/`; cả năm ghép và rà PDF. Tạ Bỉnh Phong chuẩn bị lệnh build, Trịnh Khánh Linh soát lý thuyết, Nguyễn Trần Phương Thuý soát code/setup, Lâm Gia Hưng soát số liệu, Đỗ Đăng Nhật Tiến soát kết luận/phụ lục. Ai có lỗi tự sửa mục của mình.
+4. **Nhóm Manim** chốt font, tỉ lệ, màu và nguồn trên màn hình. Mỗi người render cảnh riêng; cả ba ghép/render bộ cảnh. Nguyễn Trần Phương Thuý kiểm kỹ thuật grid, Lâm Gia Hưng kiểm đồ thị và số liệu.
+5. Trong **nhóm video**, Lâm Gia Hưng soạn storyboard/lời/subtitle; Đỗ Đăng Nhật Tiến thu/chỉnh tiếng và hậu kỳ. Hai người cùng xem/nghe bản nháp và xuất cuối. Nhóm thực nghiệm góp lỗi học thuật, không gánh sản xuất video.
 
 ### 3.2. Bàn giao
 
 | Nhóm tự ghép | Đầu ra phải hoàn chỉnh | Nhóm nhận kiểm |
 |---|---|---|
-| **TV1–TV3: thực nghiệm** | Mã chạy từ đầu đến CSV, ≥4 điểm KAN + ≥4 MLP của hàm chính, seed/config/log/README, lệnh dựng bảng/hình | TV4 kiểm RMSE/split/run ID; TV5 lấy bằng chứng cho nhận định |
-| **TV1–TV5: báo cáo** | `Report.pdf` có năm phần, hình/bảng, nguồn, phân công/AI | Cả năm đọc bản cuối và xác nhận |
-| **TV1/TV2/TV4: Manim** | Ba scene có lệnh render chung, preview, nguồn đúng lúc; cảnh kết quả dùng JSON thật | TV4–TV5 thử đưa vào timeline; báo lỗi cho người viết cảnh |
-| **TV4–TV5: video** | Storyboard, audio, phụ đề xuyên suốt, video 5–10 phút, URL công khai | TV1–TV3 xem bản nháp, rà khoa học |
+| **Nhóm thực nghiệm** | Mã chạy từ đầu đến CSV, ≥4 điểm KAN + ≥4 MLP của hàm chính, seed/config/log/README, lệnh dựng bảng/hình | Lâm Gia Hưng kiểm RMSE/split/run ID; Đỗ Đăng Nhật Tiến lấy bằng chứng cho nhận định |
+| **Cả nhóm** | `Report.pdf` có năm phần, hình/bảng, nguồn, phân công/AI | Cả năm đọc bản cuối và xác nhận |
+| **Nhóm Manim** | Ba scene có lệnh render chung, preview, nguồn đúng lúc; cảnh kết quả dùng JSON thật | nhóm video thử đưa vào timeline; báo lỗi cho người viết cảnh |
+| **Nhóm video** | Storyboard, audio, phụ đề xuyên suốt, video 5–10 phút, URL công khai | nhóm thực nghiệm xem bản nháp, rà khoa học |
 
-Nếu CSV đổi, TV4 tạo lại hình/JSON; nhóm báo cáo xuất lại PDF, nhóm Manim render lại cảnh 3 và nhóm video xuất lại video. Mỗi nhóm giữ cùng commit số liệu. Tỷ lệ hoàn thành cá nhân ghi theo công việc thực tế, không tự điền 100% vì bảng dự kiến nhìn cân.
+Nếu CSV đổi, Lâm Gia Hưng tạo lại hình/JSON; nhóm báo cáo xuất lại PDF, nhóm Manim render lại cảnh 3 và nhóm video xuất lại video. Mỗi nhóm giữ cùng commit số liệu. Tỷ lệ hoàn thành cá nhân ghi theo công việc thực tế, không tự điền 100% vì bảng dự kiến nhìn cân.
 
 ## 4. Lịch 14 ngày theo phân công
 
-| Ngày | Báo cáo — cả 5 | Thực nghiệm — TV1–TV3 | Manim — TV1/TV2/TV4 | Video — TV4–TV5 | Mốc chung |
+| Ngày | Báo cáo | Thực nghiệm | Manim | Video | Mốc chung |
 |---|---|---|---|---|---|
 | **1** | Chia năm mục, dàn bài/nguồn | Chốt dữ liệu, MLP, KAN, grid | Chia ba cảnh | Chốt mạch video 7–8 phút | Thống nhất đầu ra, ngày bàn giao |
 | **2** | Tạo file mục viết/template | Khóa đặc tả/API/CSV; smoke test | Khóa font, tỉ lệ, input cảnh 3 | Outline lời/phụ đề | Khóa giao diện giữa nhóm |
-| **3** | Mỗi người viết bản đầu | TV1 data/MLP, TV2 KAN, TV3 train/metric; đo thời gian run | TV1 cảnh mở, TV2 KAN, TV4 cảnh kết quả demo; đo preview | TV4 lời thoại nháp, TV5 timeline/audio thử | Kiểm lại ước lượng tải theo run/preview thật |
+| **3** | Mỗi người viết bản đầu | Tạ Bỉnh Phong data/MLP, Trịnh Khánh Linh KAN, Nguyễn Trần Phương Thuý train/metric; đo thời gian run | Tạ Bỉnh Phong cảnh mở, Trịnh Khánh Linh KAN, Lâm Gia Hưng cảnh kết quả demo; đo preview | Lâm Gia Hưng lời thoại nháp, Đỗ Đăng Nhật Tiến timeline/audio thử | Kiểm lại ước lượng tải theo run/preview thật |
 | **4** | Hoàn thành phần nền, rà nguồn | Cả ba ghép Source, chạy một cấu hình mỗi mô hình | Ba preview độc lập | Thu thử lời, dựng timeline | Pipeline đầu-cuối chạy được |
 | **5** | Cả năm ghép PDF nháp | Cả ba chạy thử ma trận, sửa API/log | Cả ba ghép/render cảnh nháp | Hai người ghép video nháp | Ghép thử bốn đầu việc |
-| **6** | Viết setup/kết quả sơ bộ | Hoàn thành ≥4 KAN + ≥4 MLP; seed trọng tâm | TV1/TV2 chốt cảnh ý tưởng | TV4 chốt lời, TV5 thu/chỉnh audio | Có CSV và hình đầu |
+| **6** | Viết setup/kết quả sơ bộ | Hoàn thành ≥4 KAN + ≥4 MLP; seed trọng tâm | Tạ Bỉnh Phong và Trịnh Khánh Linh chốt cảnh ý tưởng | Lâm Gia Hưng chốt lời, Đỗ Đăng Nhật Tiến thu/chỉnh audio | Có CSV và hình đầu |
 | **7** | PDF v0.5, kiểm mục mình | Bàn giao CSV/log/config/README bản chính | Cảnh 1–2 xong, cảnh 3 dữ liệu đầu | Video thô ≥ nửa thời lượng | Panel chính nghiệm thu |
-| **8** | Viết sai khác, hạn chế | Chạy G/hàm phụ nếu còn lực | TV4 cập nhật cảnh 3 từ JSON thật, cả ba render lại | Ghép audio/phụ đề từ cảnh thật | PDF/video có kết quả thật |
+| **8** | Viết sai khác, hạn chế | Chạy G/hàm phụ nếu còn lực | Lâm Gia Hưng cập nhật cảnh 3 từ JSON thật, cả ba render lại | Ghép audio/phụ đề từ cảnh thật | PDF/video có kết quả thật |
 | **9** | Khóa nội dung số liệu, rà PDF | Khóa CSV/config/commit | Khóa ba cảnh theo JSON cuối | Khóa audio/subtitle | Cùng phiên bản số liệu |
 | **10** | Năm người xuất Report.pdf v1 | Ba người đóng gói Source v1 | Ba người render Manim v1 | Hai người xuất video v1 | Ba sản phẩm đầy đủ lần đầu |
 | **11** | Rà rubric, sửa mục mình | Chạy lại một run từ môi trường sạch | Render cả ba cảnh từ source | Nghe/xem, sửa chữ/nhịp | Lỗi trả đúng người/nhóm |
@@ -118,13 +119,13 @@ Nếu CSV đổi, TV4 tạo lại hình/JSON; nhóm báo cáo xuất lại PDF, 
 
 | Phần trong PDF | Nội dung bắt buộc | Người viết chính | Người kiểm tra |
 |---|---|---|---|
-| Tóm tắt, 1. Giới thiệu, 2. Hướng trước | Bài toán, ví dụ tự đặt, ít nhất hai cách trước, đóng góp phân loại; dữ liệu và MLP đối chứng | **TV1**; tóm tắt cập nhật sau kết quả | TV2, TV5 |
-| 3. KAN và định lý | Ký hiệu, sơ đồ tự vẽ, lớp KAN, spline/SiLU, định lý và giả định | **TV2** | TV1, TV3 |
-| 4. Huấn luyện/lưới/độ phức tạp; 7. Phân tích code | LBFGS, grid extension, gradient, số tham số/thời gian/bộ nhớ; công thức ↔ code, tác động sửa/bỏ | **TV3**, TV2 hỗ trợ phần lý thuyết | TV2, TV5 |
-| 5. Thực nghiệm tác giả; 6. Thiết lập nhóm; 8. Kết quả và sai khác | Năm hàm tác giả, hàm nhóm chọn, dữ liệu/split/seed, bảng KAN–MLP, đối chiếu, khảo sát G | **TV4**, TV1–TV3 xác nhận setup | TV3, TV5 |
-| 9. Đánh giá; 10. Kết luận; phụ lục | Hai điểm mạnh/hạn chế, cải tiến gắn hạn chế, nhận định, phân công và tỷ lệ, AI, nguồn | **TV5**, TV4 cung cấp chứng cứ | TV1–TV4 |
+| Tóm tắt, 1. Giới thiệu, 2. Hướng trước | Bài toán, ví dụ tự đặt, ít nhất hai cách trước, đóng góp phân loại; dữ liệu và MLP đối chứng | **Tạ Bỉnh Phong**; tóm tắt cập nhật sau kết quả | Trịnh Khánh Linh, Đỗ Đăng Nhật Tiến |
+| 3. KAN và định lý | Ký hiệu, sơ đồ tự vẽ, lớp KAN, spline/SiLU, định lý và giả định | **Trịnh Khánh Linh** | Tạ Bỉnh Phong, Nguyễn Trần Phương Thuý |
+| 4. Huấn luyện/lưới/độ phức tạp; 7. Phân tích code | LBFGS, grid extension, gradient, số tham số/thời gian/bộ nhớ; công thức ↔ code, tác động sửa/bỏ | **Nguyễn Trần Phương Thuý**, Trịnh Khánh Linh hỗ trợ phần lý thuyết | Trịnh Khánh Linh, Đỗ Đăng Nhật Tiến |
+| 5. Thực nghiệm tác giả; 6. Thiết lập nhóm; 8. Kết quả và sai khác | Năm hàm tác giả, hàm nhóm chọn, dữ liệu/split/seed, bảng KAN–MLP, đối chiếu, khảo sát G | **Lâm Gia Hưng**, nhóm thực nghiệm xác nhận setup | Nguyễn Trần Phương Thuý, Đỗ Đăng Nhật Tiến |
+| 9. Đánh giá; 10. Kết luận; phụ lục | Hai điểm mạnh/hạn chế, cải tiến gắn hạn chế, nhận định, phân công và tỷ lệ, AI, nguồn | **Đỗ Đăng Nhật Tiến**, Lâm Gia Hưng cung cấp chứng cứ | Tạ Bỉnh Phong, Trịnh Khánh Linh, Nguyễn Trần Phương Thuý và Lâm Gia Hưng |
 
-TV1 cung cấp mẫu và lệnh xuất PDF. **Cả năm người cùng ghép, đọc và sửa báo cáo**; TV1 hỗ trợ thống nhất văn phong, TV2 kiểm lý thuyết, TV3 kiểm code/thiết lập, TV4 kiểm số liệu, TV5 kiểm nhận định/phụ lục. Phụ lục ghi đóng góp đúng nhóm việc, không yêu cầu năm người đều có code/Manim.
+Tạ Bỉnh Phong cung cấp mẫu và lệnh xuất PDF. **Cả năm người cùng ghép, đọc và sửa báo cáo**; Tạ Bỉnh Phong hỗ trợ thống nhất văn phong, Trịnh Khánh Linh kiểm lý thuyết, Nguyễn Trần Phương Thuý kiểm code/thiết lập, Lâm Gia Hưng kiểm số liệu, Đỗ Đăng Nhật Tiến kiểm nhận định/phụ lục. Phụ lục ghi đóng góp đúng nhóm việc, không yêu cầu năm người đều có code/Manim.
 
 ### 5.1. Giải thích chính xác cơ chế KAN
 
@@ -182,7 +183,7 @@ Với batch $B$, $E=\sum_{\ell} n_{\ell}n_{\ell+1}$ cạnh và một lần forwa
 
 ### 5.5. Ánh xạ công thức với mã nguồn
 
-TV2 và TV3 cùng lập bảng dưới đây, điền tên file/hàm theo phiên bản mã nguồn thực sự sử dụng, không đoán tên API.
+Trịnh Khánh Linh và Nguyễn Trần Phương Thuý cùng lập bảng dưới đây, điền tên file/hàm theo phiên bản mã nguồn thực sự sử dụng, không đoán tên API.
 
 | Thành phần | Công thức/mục bài báo | File/hàm thực tế | Chi tiết cài đặt | Nếu sửa hoặc bỏ |
 |---|---|---|---|---|
@@ -278,15 +279,15 @@ Hướng cải tiến đề xuất: chọn G bằng validation hoặc dừng m�
 
 ## 7. Manim và sản xuất video là hai nhóm việc
 
-**Manim (TV1, TV2, TV4):** ba người cùng ghép/render ba cảnh Python. **Video (TV4–TV5):** TV4 viết lời/subtitle và kiểm số liệu, TV5 thu/chỉnh audio và hậu kỳ; hai người cùng duyệt bản xuất. TV3 cung cấp log và kiểm cách mô tả grid extension, không phải dựng cảnh.
+**Nhóm Manim** gồm ba người cùng ghép/render ba cảnh Python. Trong **nhóm video**, Lâm Gia Hưng viết lời/subtitle và kiểm số liệu, Đỗ Đăng Nhật Tiến thu/chỉnh audio và hậu kỳ; hai người cùng duyệt bản xuất. Nguyễn Trần Phương Thuý cung cấp log và kiểm cách mô tả grid extension, không phải dựng cảnh.
 
 | Cảnh Manim / người viết | Thời lượng gợi ý | Hình ảnh và ý chính | File bàn giao |
 |---|---|---|---|
-| **1 — TV1** | 0:00–1:50 | Bài toán xấp xỉ hàm, điểm dữ liệu, MLP với activation tại nút | `Manim/scenes/01_problem_mlp.py` + preview |
-| **2 — TV2** | 1:50–4:50 | KAN với hàm trên cạnh, nút cộng, B-spline và trực giác lưới thưa/dày; TV3 duyệt phần lịch mở rộng | `Manim/scenes/02_kan_spline.py` + preview |
-| **3 — TV4** | 4:50–8:00 | Đồ thị KAN–MLP từ CSV thật, so sánh tác giả–nhóm, giới hạn/kết luận và nguồn | `Manim/scenes/03_results.py` đọc `summary.json` + preview |
+| **1 — Tạ Bỉnh Phong** | 0:00–1:50 | Bài toán xấp xỉ hàm, điểm dữ liệu, MLP với activation tại nút | `Manim/scenes/01_problem_mlp.py` + preview |
+| **2 — Trịnh Khánh Linh** | 1:50–4:50 | KAN với hàm trên cạnh, nút cộng, B-spline và trực giác lưới thưa/dày; Nguyễn Trần Phương Thuý duyệt phần lịch mở rộng | `Manim/scenes/02_kan_spline.py` + preview |
+| **3 — Lâm Gia Hưng** | 4:50–8:00 | Đồ thị KAN–MLP từ CSV thật, so sánh tác giả–nhóm, giới hạn/kết luận và nguồn | `Manim/scenes/03_results.py` đọc `summary.json` + preview |
 
-**TV4 bàn giao video:** `video/storyboard.md`, lời thoại, phụ đề theo timecode và nguồn cần hiện lúc dùng. **TV5 bàn giao video:** audio đã thu/chỉnh, bản hậu kỳ 5–10 phút, 1080p, URL công khai/hashtag. Hai người cùng nghe/xem và sửa bản cuối. Cảnh dùng dữ liệu demo phải thay bằng số thật; không chèn trực tiếp hình bài báo.
+**Lâm Gia Hưng bàn giao video:** `video/storyboard.md`, lời thoại, phụ đề theo timecode và nguồn cần hiện lúc dùng. **Đỗ Đăng Nhật Tiến bàn giao video:** audio đã thu/chỉnh, bản hậu kỳ 5–10 phút, 1080p, URL công khai/hashtag. Hai người cùng nghe/xem và sửa bản cuối. Cảnh dùng dữ liệu demo phải thay bằng số thật; không chèn trực tiếp hình bài báo.
 
 ### Yêu cầu kiểm tra video
 
@@ -347,42 +348,42 @@ Hướng cải tiến đề xuất: chọn G bằng validation hoặc dừng m�
 
 ```text
 KAN-project/
-├── experiment_spec.md              # TV1–TV3 chốt
+├── experiment_spec.md              # nhóm thực nghiệm chốt
 ├── results_schema.md               # Giao diện CSV/JSON
-├── Source/                         # TV1–TV3 làm/ghép/chạy
+├── Source/                         # nhóm thực nghiệm làm/ghép/chạy
 │   ├── README.md
 │   ├── requirements.txt
 │   ├── configs/
 │   ├── src/
-│   │   ├── data.py                 # TV1
-│   │   ├── mlp_baseline.py         # TV1
-│   │   ├── kan_model.py            # TV2
-│   │   ├── train_grid.py           # TV3
-│   │   └── metrics.py              # TV3
+│   │   ├── data.py                 # Tạ Bỉnh Phong
+│   │   ├── mlp_baseline.py         # Tạ Bỉnh Phong
+│   │   ├── kan_model.py            # Trịnh Khánh Linh
+│   │   ├── train_grid.py           # Nguyễn Trần Phương Thuý
+│   │   └── metrics.py              # Nguyễn Trần Phương Thuý
 │   └── scripts/
-│       ├── check_kan.py            # TV2
-│       └── run_core.py             # TV3
+│       ├── check_kan.py            # Trịnh Khánh Linh
+│       └── run_core.py             # Nguyễn Trần Phương Thuý
 ├── results/
-│   ├── runs.csv                    # TV1–TV3 chạy/khóa
-│   └── summary.json                # TV4 kiểm/xuất từ CSV
+│   ├── runs.csv                    # nhóm thực nghiệm chạy/khóa
+│   └── summary.json                # Lâm Gia Hưng kiểm/xuất từ CSV
 ├── analysis/
-│   └── evaluate.py                 # TV3 viết, TV4 chạy/kiểm
+│   └── evaluate.py                 # Nguyễn Trần Phương Thuý viết, Lâm Gia Hưng chạy/kiểm
 ├── report/
 │   ├── sections/                   # Cả 5 viết/ghép
 │   ├── figures/
-│   └── build.sh                    # TV1 chuẩn bị, cả nhóm chạy/kiểm
-├── Manim/                          # TV1, TV2, TV4 làm/ghép
+│   └── build.sh                    # Tạ Bỉnh Phong chuẩn bị, cả nhóm chạy/kiểm
+├── Manim/                          # nhóm Manim làm/ghép
 │   ├── README.md
 │   ├── scenes/
-│   │   ├── 01_problem_mlp.py       # TV1
-│   │   ├── 02_kan_spline.py        # TV2
-│   │   └── 03_results.py           # TV4
+│   │   ├── 01_problem_mlp.py       # Tạ Bỉnh Phong
+│   │   ├── 02_kan_spline.py        # Trịnh Khánh Linh
+│   │   └── 03_results.py           # Lâm Gia Hưng
 │   └── assets/
-├── video/                          # TV4–TV5 làm/ghép
+├── video/                          # nhóm video làm/ghép
 └── fixtures/                       # Demo phát triển; không dùng trong kết quả cuối
 ```
 
-**Chuỗi bàn giao:** TV1–TV3 ghép/chạy Source, chốt CSV → TV4 kiểm CSV, chạy lệnh tạo hình/JSON → TV1–TV5 ghép bài viết/hình thành `Report.pdf` → TV1/TV2/TV4 ghép ba cảnh Manim với JSON thật → TV4–TV5 ghép video/audio/phụ đề, xuất và đăng, ghi `url.txt` → cả nhóm đối chiếu số liệu PDF/video/CSV và đóng gói. Nhóm nào nhận đầu vào đổi thì tự xuất lại sản phẩm của nhóm mình.
+**Chuỗi bàn giao:** nhóm thực nghiệm ghép/chạy Source, chốt CSV → Lâm Gia Hưng kiểm CSV, chạy lệnh tạo hình/JSON → cả nhóm ghép bài viết/hình thành `Report.pdf` → nhóm Manim ghép ba cảnh Manim với JSON thật → nhóm video ghép video/audio/phụ đề, xuất và đăng, ghi `url.txt` → cả nhóm đối chiếu số liệu PDF/video/CSV và đóng gói. Nhóm nào nhận đầu vào đổi thì tự xuất lại sản phẩm của nhóm mình.
 
 ```text
 MSSV1_MSSV2_MSSV3_MSSV4_MSSV5/
@@ -398,13 +399,13 @@ MSSV1_MSSV2_MSSV3_MSSV4_MSSV5/
 
 ### 10.1. Đóng góp theo nhóm việc
 
-| Người / họ tên / MSSV | Báo cáo — cả 5 | Thực nghiệm — TV1–TV3 | Manim — TV1/TV2/TV4 | Video — TV4–TV5 | Minh chứng, tỷ lệ hoàn thành |
+| Họ tên / MSSV | Báo cáo | Thực nghiệm | Manim | Video | Minh chứng, tỷ lệ hoàn thành |
 |---|---|---|---|---|---|
-| TV1 / Điền | Giới thiệu/related/dữ liệu/MLP; rà PDF | Data + MLP, cùng ghép Source | Cảnh 1, cùng render bộ cảnh | — | Phần viết, commit, log, preview; điền cuối kỳ |
-| TV2 / Điền | KAN/định lý; rà PDF | KAN adapter/check, cùng ghép Source | Cảnh 2, cùng render bộ cảnh | — | Phần viết, commit, preview; điền cuối kỳ |
-| TV3 / Điền | Grid/huấn luyện/code; rà PDF | Train, metric, CSV, script hình, cùng ghép Source | —; duyệt kỹ thuật grid | — | Phần viết, CSV/log, lệnh tái chạy; điền cuối kỳ |
-| TV4 / Điền | Setup/kết quả/sai khác; rà PDF | —; kiểm CSV/hình để viết | Cảnh 3, cùng render bộ cảnh | Storyboard, lời thoại, phụ đề; cùng ghép video | Phần viết, hình/JSON, preview, script/subtitle; điền cuối kỳ |
-| TV5 / Điền | Đánh giá/kết luận/phụ lục; rà PDF | — | — | Thu/chỉnh audio, hậu kỳ, xuất/đăng; cùng ghép video | Phần viết, audio, video/URL; điền cuối kỳ |
+| Tạ Bỉnh Phong / 24127100 | Giới thiệu/related/dữ liệu/MLP; rà PDF | Data + MLP, cùng ghép Source | Cảnh 1, cùng render bộ cảnh | — | Phần viết, commit, log, preview; điền cuối kỳ |
+| Trịnh Khánh Linh / 24127437 | KAN/định lý; rà PDF | KAN adapter/check, cùng ghép Source | Cảnh 2, cùng render bộ cảnh | — | Phần viết, commit, preview; điền cuối kỳ |
+| Nguyễn Trần Phương Thuý / 24127248 | Grid/huấn luyện/code; rà PDF | Train, metric, CSV, script hình, cùng ghép Source | —; duyệt kỹ thuật grid | — | Phần viết, CSV/log, lệnh tái chạy; điền cuối kỳ |
+| Lâm Gia Hưng / 24127389 | Setup/kết quả/sai khác; rà PDF | —; kiểm CSV/hình để viết | Cảnh 3, cùng render bộ cảnh | Storyboard, lời thoại, phụ đề; cùng ghép video | Phần viết, hình/JSON, preview, script/subtitle; điền cuối kỳ |
+| Đỗ Đăng Nhật Tiến / 23127269 | Đánh giá/kết luận/phụ lục; rà PDF | — | — | Thu/chỉnh audio, hậu kỳ, xuất/đăng; cùng ghép video | Phần viết, audio, video/URL; điền cuối kỳ |
 
 Bảng chia dự kiến nhằm cân **độ nặng**, không phải cam kết mỗi người sẽ hoàn thành đúng bằng nhau. Tỷ lệ hoàn thành cuối kỳ dựa vào đầu ra và thời gian thực tế, có minh chứng, cả nhóm xác nhận.
 
@@ -419,11 +420,11 @@ Không khai công cụ chưa sử dụng; cập nhật khi dùng AI để hỗ t
 
 ## 11. Mốc tự ghép và nghiệm thu giữa các nhóm
 
-- **Ngày 2:** TV1–TV3 chốt đặc tả/CSV, cả năm chốt dàn báo cáo, TV1/TV2/TV4 chốt template ba cảnh, TV4–TV5 chốt storyboard/audio/subtitle.
+- **Ngày 2:** nhóm thực nghiệm chốt đặc tả/CSV, cả năm chốt dàn báo cáo, nhóm Manim chốt template ba cảnh, nhóm video chốt storyboard/audio/subtitle.
 - **Ngày 3:** Đo một run KAN/MLP và một preview cảnh; rà lại ước lượng tải ở Mục 3.1, giảm hàm phụ/điểm thưởng nếu quá sức.
 - **Ngày 5:** Các nhóm tự ghép thử: Source chạy một cấu hình, PDF năm mục, Manim ba cảnh demo, video cảnh/audio nháp. Lỗi trả đúng người sở hữu.
-- **Ngày 7:** TV1–TV3 bàn giao panel KAN–MLP/CSV/log; TV4 kiểm hình/JSON; nhóm báo cáo ghép v0.5, nhóm Manim/video cập nhật.
-- **Ngày 9:** TV1–TV3 khóa CSV/config/commit, TV4 khóa hình/JSON; cả năm chốt báo cáo, TV1/TV2/TV4 render cảnh thật, TV4–TV5 khóa video theo cùng số liệu.
+- **Ngày 7:** nhóm thực nghiệm bàn giao panel KAN–MLP/CSV/log; Lâm Gia Hưng kiểm hình/JSON; nhóm báo cáo ghép v0.5, nhóm Manim/video cập nhật.
+- **Ngày 9:** nhóm thực nghiệm khóa CSV/config/commit, Lâm Gia Hưng khóa hình/JSON; cả năm chốt báo cáo, nhóm Manim render cảnh thật, nhóm video khóa video theo cùng số liệu.
 - **Ngày 10:** Nhóm báo cáo xuất Report.pdf v1, nhóm thực nghiệm Source v1, nhóm Manim ba cảnh v1, nhóm video video v1; mỗi nhóm chạy/kiểm lại.
 - **Ngày 11–12:** Thử pipeline sạch, render cảnh, nghe/xem phụ đề; lỗi nhóm nào nhóm đó sửa, nhóm phụ thuộc xuất lại bản mới nhất.
 - **Ngày 13–14:** Cả nhóm kiểm PDF–Source–Manim–video/URL, đóng gói và nộp trước hạn Moodle.
@@ -434,23 +435,23 @@ Không có người ghép toàn dự án. Mỗi nhóm cùng kiểm và chịu tr
 
 | Yêu cầu trong đề | Vị trí dự kiến | Người kiểm tra | Tiêu chí đạt |
 |---|---|---|---|
-| Bài báo đã qua bình duyệt | Mở đầu + tài liệu tham khảo | TV1 | Ghi đúng bản **arXiv v5, 09/02/2025**, trên PDF có dòng được nhận tại **ICLR 2025** |
-| Bài toán, ví dụ tự đặt, ≥2 phương pháp trước, đóng góp phân loại | Báo cáo mục 1–2 | TV2 | Mỗi phương pháp có ý tưởng, hạn chế, hệ quả; ví dụ đủ đầu vào/đầu ra |
-| Ký hiệu, sơ đồ tự vẽ, từng thành phần, định lý, độ phức tạp | Báo cáo mục 3–4 | TV1 | Có công thức giải nghĩa biến, giả định và phạm vi áp dụng; số tham số/tính toán/bộ nhớ tách biệt |
-| Thực nghiệm tác giả và liên hệ môn học | Báo cáo mục 4–5 | TV2 | Nêu 5 bài toán ở Hình 3.1, thiết lập tác giả; liên hệ loss, gradient, regularization và bias–variance |
-| Phạm vi tái lập, dữ liệu, cấu hình, seed, thay đổi | Báo cáo mục 6 + `Source/configs` | TV4 | Chỉ rõ một panel chính, danh mục sai khác, split, môi trường, phần cứng và lệnh chạy |
-| Phân tích code và tác động khi bỏ/sửa thành phần | Báo cáo mục 7 + source cố định commit | TV2 | Bảng công thức ↔ file/hàm/đoạn code thật, chi tiết mã và hậu quả dự kiến hoặc đo được |
-| Kết quả tác giả–nhóm, độ lệch và lý giải | Báo cáo mục 8 + `results/` | TV3 | Có đồ thị RMSE–tham số hai mô hình, run ID từng điểm, sai khác định lượng nơi so được |
-| ≥2 điểm mạnh, ≥2 hạn chế kiểm chứng được, ≥1 cải tiến gắn hạn chế | Báo cáo mục 9 | TV1 | Mỗi nhận định gắn chứng cứ hoặc kế hoạch kiểm chứng; cải tiến có đối chứng nếu nhận là đã làm |
-| Video Manim 5–10 phút, phụ đề, nguồn, công khai | `Manim/`, URL công khai | TV4 + TV5, TV2 duyệt khoa học | Render từ mã được, hình tự dựng, lời rõ, phụ đề suốt, nguồn lúc dùng, đủ 4 hashtag |
+| Bài báo đã qua bình duyệt | Mở đầu + tài liệu tham khảo | Tạ Bỉnh Phong | Ghi đúng bản **arXiv v5, 09/02/2025**, trên PDF có dòng được nhận tại **ICLR 2025** |
+| Bài toán, ví dụ tự đặt, ≥2 phương pháp trước, đóng góp phân loại | Báo cáo mục 1–2 | Trịnh Khánh Linh | Mỗi phương pháp có ý tưởng, hạn chế, hệ quả; ví dụ đủ đầu vào/đầu ra |
+| Ký hiệu, sơ đồ tự vẽ, từng thành phần, định lý, độ phức tạp | Báo cáo mục 3–4 | Tạ Bỉnh Phong | Có công thức giải nghĩa biến, giả định và phạm vi áp dụng; số tham số/tính toán/bộ nhớ tách biệt |
+| Thực nghiệm tác giả và liên hệ môn học | Báo cáo mục 4–5 | Trịnh Khánh Linh | Nêu 5 bài toán ở Hình 3.1, thiết lập tác giả; liên hệ loss, gradient, regularization và bias–variance |
+| Phạm vi tái lập, dữ liệu, cấu hình, seed, thay đổi | Báo cáo mục 6 + `Source/configs` | Lâm Gia Hưng | Chỉ rõ một panel chính, danh mục sai khác, split, môi trường, phần cứng và lệnh chạy |
+| Phân tích code và tác động khi bỏ/sửa thành phần | Báo cáo mục 7 + source cố định commit | Trịnh Khánh Linh | Bảng công thức ↔ file/hàm/đoạn code thật, chi tiết mã và hậu quả dự kiến hoặc đo được |
+| Kết quả tác giả–nhóm, độ lệch và lý giải | Báo cáo mục 8 + `results/` | Nguyễn Trần Phương Thuý | Có đồ thị RMSE–tham số hai mô hình, run ID từng điểm, sai khác định lượng nơi so được |
+| ≥2 điểm mạnh, ≥2 hạn chế kiểm chứng được, ≥1 cải tiến gắn hạn chế | Báo cáo mục 9 | Tạ Bỉnh Phong | Mỗi nhận định gắn chứng cứ hoặc kế hoạch kiểm chứng; cải tiến có đối chứng nếu nhận là đã làm |
+| Video Manim 5–10 phút, phụ đề, nguồn, công khai | `Manim/`, URL công khai | Lâm Gia Hưng + Đỗ Đăng Nhật Tiến, Trịnh Khánh Linh duyệt khoa học | Render từ mã được, hình tự dựng, lời rõ, phụ đề suốt, nguồn lúc dùng, đủ 4 hashtag |
 | Phân công, tỷ lệ hoàn thành, AI, tài liệu tham khảo | Cuối Report.pdf | Cả nhóm | Tỷ lệ thực tế theo nhiệm vụ; khai đúng công cụ/mục đích; dẫn nguồn cho code/dữ liệu/hình |
 | Gói nộp trên Moodle | ZIP/RAR hoặc link Drive nếu >25 MB | Cả nhóm kiểm, một người thao tác nộp | Đúng tên MSSV, PDF + source/Manim hoặc link repo công khai + `url.txt`; truy cập được, nộp trước hạn |
 
-**Ngưỡng ngày 7:** TV1–TV3 tạo CSV có ≥4 điểm KAN và ≥4 điểm MLP cùng test split, run ID đầy đủ và seed lặp ở ít nhất một cặp cấu hình; TV4 dựng đồ thị tham số–RMSE; nhóm báo cáo ghép bản nháp, nhóm Manim ghép ba cảnh. **Ngưỡng ngày 10:** PDF có bảng/hình thật từ TV4, video xem từ đầu đến cuối, Source và Manim chạy được. **Ngưỡng ngày 13:** PDF/video/CSV cùng phiên bản, URL công khai hoạt động; xác nhận đóng góp đúng nhóm việc và khai báo AI.
+**Ngưỡng ngày 7:** nhóm thực nghiệm tạo CSV có ≥4 điểm KAN và ≥4 điểm MLP cùng test split, run ID đầy đủ và seed lặp ở ít nhất một cặp cấu hình; Lâm Gia Hưng dựng đồ thị tham số–RMSE; nhóm báo cáo ghép bản nháp, nhóm Manim ghép ba cảnh. **Ngưỡng ngày 10:** PDF có bảng/hình thật từ Lâm Gia Hưng, video xem từ đầu đến cuối, Source và Manim chạy được. **Ngưỡng ngày 13:** PDF/video/CSV cùng phiên bản, URL công khai hoạt động; xác nhận đóng góp đúng nhóm việc và khai báo AI.
 
 ## 13. Nguồn dùng để triển khai kế hoạch
 
 1. **Đề đồ án CSC14005**, `ML - Course Project(1).pdf`: Mục 1.1–1.3 (lý thuyết, tái lập và video), Mục 2 (nộp bài), Mục 3 (tỷ trọng).
 2. **Liu và cộng sự, “KAN: Kolmogorov–Arnold Networks”**, `2404.19756v5(1).pdf`: Mục 2.2 (kiến trúc/cài đặt), Định lý 2.1 ở Mục 2.3, Mục 2.4 (grid extension), Mục 2.5 (diễn giải), Hình 3.1 và Mục 3.1 (năm bài toán và so sánh KAN–MLP).
 
-Trước khi chạy mã, TV3 ghi commit/release thực tế của kho mã tác giả và nguồn của MLP, thư viện, dữ liệu. Tài liệu tham khảo của **báo cáo cuối** phải trích dẫn bibliographic đầy đủ theo định dạng nhóm chọn; danh sách hai PDF trên chỉ là nguồn của kế hoạch này.
+Trước khi chạy mã, Nguyễn Trần Phương Thuý ghi commit/release thực tế của kho mã tác giả và nguồn của MLP, thư viện, dữ liệu. Tài liệu tham khảo của **báo cáo cuối** phải trích dẫn bibliographic đầy đủ theo định dạng nhóm chọn; danh sách hai PDF trên chỉ là nguồn của kế hoạch này.

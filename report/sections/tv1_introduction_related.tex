@@ -95,19 +95,8 @@ sử dụng kiến trúc KAN $[2, 1, 1]$ đối chứng trực tiếp với họ
 Hàm~\eqref{eq:main-task} có cấu trúc hợp thành rõ ràng: hai phép biến đổi một biến $\sin(\pi x)$ và $y^2$, phép cộng tại nút giữa và hàm ngoài $\exp(\cdot)$. Cấu trúc này giúp giải thích lựa chọn KAN $[2,1,1]$. Nhóm khảo sát sai số qua năm mốc tăng lưới nối tiếp. Chênh lệch giữa hai mốc phản ánh đồng thời kích thước lưới, số tham số và quá trình huấn luyện tiếp.
 
 \section{Dữ liệu tổng hợp và MLP đối chứng}
-Phần này tóm tắt quy cách dữ liệu chuẩn và danh mục cấu hình MLP đối chứng dùng chung cho toàn bộ thực nghiệm (chi tiết cài đặt mã nguồn và ánh xạ thuật toán được trình bày ở Chương~\ref{ch:training}, quy trình chạy chính thức ở Chương~\ref{ch:experiments}).
-
-\subsection{Cơ chế dữ liệu và phân chia tập}
 \label{sec:tv1-data-mechanism}
-Nhóm đối chiếu đồng thời văn bản bài báo~\cite{liu2025kan} và mã nguồn công bố của tác giả (\codepath{pykan}, hàm \codepath{create_dataset}) để tách bạch tham số gốc với quy ước mở rộng của nhóm:
-\begin{itemize}
-\item \textbf{Tham số từ bài báo gốc và \codepath{pykan}:} Hàm mục tiêu $f(x,y)=\exp(\sin(\pi x)+y^2)$ và kiến trúc KAN $[2,1,1]$ tại Mục~3.1 (tr.~14); số mẫu $n_{\mathrm{train}} = 1000$ nêu ở Mục~2.4 (tr.~10); mặc định trong \codepath{pykan} (\codepath{create_dataset}) gồm miền lấy mẫu \codepath{ranges=[-1, 1]}, \codepath{train_num=1000} và \codepath{test_num=1000}.
-\item \textbf{Thiết lập dữ liệu của nhóm.} Cấu hình dữ liệu của đợt chạy được lưu trong \codepath{results/official/manifest.json} và dùng chung cho KAN và MLP:
-  \begin{enumerate}
-  \item \textbf{Phân chia dữ liệu.} Với mỗi seed, nhóm lấy mẫu đều trên $[-1,1]^2$ và chia thành 1000 mẫu train, 200 mẫu validation và 1000 mẫu test. Bộ sinh \codepath{make_dataset()} tạo ba luồng ngẫu nhiên độc lập và kiểm tra các tập không trùng điểm đầu vào. KAN và MLP dùng chung \codepath{split_id} tại mỗi seed. Tập test chỉ được chấm tại các mốc đã định trước.
-  \item \textbf{Độ chính xác.} Hàm mục tiêu có miền giá trị $[e^{-1}, e^2]$, xấp xỉ từ $0.37$ đến $7.39$. Gần $7.39$, khoảng cách giữa hai giá trị \codepath{float32} liên tiếp xấp xỉ $4.77\times 10^{-7}$. Nhóm dùng \codepath{float64} cho dữ liệu và tham số để giảm ảnh hưởng của làm tròn khi đo RMSE nhỏ. Đầu vào và đầu ra giữ nguyên thang đo gốc để đối chiếu RMSE với bài báo.
-  \end{enumerate}
-\end{itemize}
+Các mô hình dùng chung split trong mỗi seed. Hình~\ref{fig:data-pipeline} mô tả quy trình từ sinh dữ liệu đến đánh giá. Nhóm dùng \codepath{float64} để giảm sai số làm tròn khi đo RMSE nhỏ. Số mẫu, lịch huấn luyện và cấu hình từng mô hình ở Chương~\ref{ch:experiments}.
 
 \reportfigure{figures/tv1/data_pipeline.pdf}{Sơ đồ quy trình dữ liệu, chia tập và huấn luyện đối chứng MLP--KAN.}{Quy trình sinh dữ liệu dùng chung ở độ chính xác \codepath{float64}, phân chia cố định và thiết lập đối chứng cùng ngân sách tối ưu giữa MLP và KAN.}{fig:data-pipeline}
 
@@ -117,24 +106,4 @@ MLP dùng khởi tạo Xavier uniform trực tiếp trên CPU ở độ chính x
 P([2,h,1]) = 4h+1, \qquad P([2,h,h,1]) = h^2+5h+1, \qquad P([2,h,h,h,1]) = 2h^2+6h+1.
 \end{equation}
 
-\textbf{Hàm kích hoạt.} Nhóm dùng $\mathrm{SiLU}(z) = z/(1+e^{-z})$ cho tám cấu hình để dùng cùng hàm cơ sở với KAN. Hai cấu hình Tanh tại 45 và 177 tham số giúp so sánh ảnh hưởng của hàm kích hoạt ở cùng kiến trúc. Kiểm tra phát triển trên kiến trúc $[2,11,1]$ dùng ba seed $\{42,43,44\}$, 10 lần gọi LBFGS với \codepath{max_iter=20}, khởi tạo và tính toán ở \codepath{float64}. RMSE trên validation, tính trung bình và độ lệch chuẩn qua ba seed, là $0.0994 \pm 0.0196$ với SiLU, $0.0957 \pm 0.0232$ với Tanh và $0.1924 \pm 0.0115$ với ReLU. Kiểm tra này chỉ dùng tập train và validation và làm cơ sở mô tả các cấu hình trong Bảng~\ref{tab:mlp-configs-locked}.
-
-\textbf{Ngân sách tối ưu.} KAN dùng lịch $G\in\{3,5,10,20,50\}$ với 200 lần gọi LBFGS mỗi giai đoạn và tạo optimizer mới sau khi tăng lưới. Mỗi MLP giữ cùng optimizer qua 1000 lần gọi và ghi kết quả ở các mốc tích lũy $200,400,600,800,1000$. Hai họ mô hình dùng \codepath{max_iter=20} và line search strong Wolfe. Log ghi \codepath{steps} (số lần gọi optimizer tích lũy), \codepath{max_iter} (giới hạn vòng lặp nội bộ) và \codepath{closure_evals} (số lần đánh giá closure thực tế). Thời gian đo trên CPU gồm huấn luyện, tăng lưới KAN và đánh giá train/validation, tách khỏi việc chấm test.
-
-\textbf{Phạm vi lặp seed và nguồn số liệu.} Seed 42 dùng cho KAN và cả mười MLP. Seed 43 và 44 được chạy thêm cho cặp trọng tâm KAN và MLP SiLU \codepath{mlp_d2_w11}. Cả hai có 45 tham số tại mốc 600 lần gọi optimizer ($G=10$ đối với KAN). Mỗi seed thay đổi cả khởi tạo mô hình và cách sinh split. Kết quả theo từng seed được lưu trong \href{https://github.com/bphong-cyrus/KAN-project/blob/82e6fb044a7082f16ac874aee00e5f927c08eb16/results/official/runs.csv}{\codepath{results/official/runs.csv}} và tổng hợp ở Chương~\ref{ch:experiments}.
-
-\begin{table}[htbp]\centering\small
-\caption{Mười cấu hình MLP đối chứng khóa trước (\codepath{mlp_panel.yaml}, độ sâu $L$ = số tầng trọng số).}\label{tab:mlp-configs-locked}
-\begin{tabularx}{\linewidth}{@{}lccccY@{}}\toprule
-\textbf{Config ID} & \textbf{Kiến trúc} & \textbf{Độ sâu ($L$)} & \textbf{Activation} & \textbf{Tham số} & \textbf{Vai trò đối chứng}\\\midrule
-\codepath{mlp_d2_w6}       & $[2, 6, 1]$          & 2 & $\mathrm{SiLU}$ & 25   & Sát mức KAN $[2,1,1], G=3$\\
-\codepath{mlp_d2_w11}      & $[2, 11, 1]$         & 2 & $\mathrm{SiLU}$ & 45   & Sát mức KAN $G=10$ (cặp lặp 3 seed)\\
-\codepath{mlp_tanh_d2_w11} & $[2, 11, 1]$         & 2 & $\mathrm{Tanh}$ & 45   & Đối chứng $\mathrm{Tanh}$ tại 45 tham số\\
-\codepath{mlp_d2_w19}      & $[2, 19, 1]$         & 2 & $\mathrm{SiLU}$ & 77   & Sát mức KAN $[2,1,1], G=20$\\
-\codepath{mlp_d2_w41}      & $[2, 41, 1]$         & 2 & $\mathrm{SiLU}$ & 165  & Sát mức KAN $[2,1,1], G=50$\\
-\codepath{mlp_d3_w11}      & $[2, 11, 11, 1]$     & 3 & $\mathrm{SiLU}$ & 177  & Ảnh hưởng độ sâu ($L=3$) gần $G=50$\\
-\codepath{mlp_tanh_d3_w11} & $[2, 11, 11, 1]$     & 3 & $\mathrm{Tanh}$ & 177  & Đối chứng $\mathrm{Tanh}$ tại độ sâu $L=3$\\
-\codepath{mlp_d3_w20}      & $[2, 20, 20, 1]$     & 3 & $\mathrm{SiLU}$ & 501  & Điểm trung bình ở độ sâu $L=3$\\
-\codepath{mlp_d4_w24}      & $[2, 24, 24, 24, 1]$ & 4 & $\mathrm{SiLU}$ & 1297 & Mở rộng dung lượng cao ($L=4$)\\
-\codepath{mlp_d4_w32}      & $[2, 32, 32, 32, 1]$ & 4 & $\mathrm{SiLU}$ & 2241 & Mốc cận trên $>2000$ tham số ($L=4$)\\\bottomrule
-\end{tabularx}\end{table}
+Nhóm chọn SiLU cho tám cấu hình MLP để cùng dùng hàm cơ sở với KAN. Hai cấu hình Tanh kiểm tra ảnh hưởng của hàm kích hoạt tại cùng kiến trúc và số tham số. Bảng~\ref{tab:tv4-mlp-configs} liệt kê mười cấu hình khóa trước.

@@ -12,7 +12,7 @@
 \MemberFour{} & Thiết lập, kết quả, Cảnh 3, kịch bản và phụ đề; hậu kỳ, ghép, xuất và đăng video & Chương~\ref{ch:experiments}, biểu đồ, mã Cảnh 3 và phụ đề chính thức của cảnh qua \href{https://github.com/bphong-cyrus/KAN-project/pull/11}{PR \#11}. & Chưa chốt\\
 \MemberFive{} & Đánh giá, kết luận, phụ lục; soạn lời đọc và thu âm & Chương~\ref{ch:evaluation} gồm hai điểm mạnh, hai hạn chế, đề xuất dừng tăng lưới theo validation và kết luận; hai phụ lục; lời đọc và thu âm cho toàn bộ video. & Chưa chốt\\\bottomrule
 \end{tabularx}\end{table}
-Tỷ lệ ở Bảng~\ref{tab:contributions} tính theo nhiệm vụ được giao cho từng người. \href{https://github.com/bphong-cyrus/KAN-project/blob/main/report/docs/Project-Plan.md}{Kế hoạch 14 ngày} lưu phân công và các mốc dự kiến của nhóm.
+Bảng~\ref{tab:contributions} ghi tỷ lệ hoàn thành theo nhiệm vụ của từng thành viên. \href{https://github.com/bphong-cyrus/KAN-project/blob/main/report/docs/Project-Plan.md}{Kế hoạch 14 ngày} ghi tên người phụ trách và các mốc dự kiến.
 
 \section{Khai báo công cụ AI}
 \begin{table}[H]\centering\small
@@ -20,7 +20,7 @@ Tỷ lệ ở Bảng~\ref{tab:contributions} tính theo nhiệm vụ được gi
 \begin{tabularx}{\linewidth}{@{}P{34mm}YYY@{}}\toprule
 \textbf{Công cụ} & \textbf{Mục đích} & \textbf{Phần ảnh hưởng} & \textbf{Cách kiểm chứng}\\\midrule
 Codex (\MemberOne) & Tra cứu tài liệu về KAN, MLP và tái lập thực nghiệm; giải thích công thức, cấu hình và kết quả & Chương~\ref{ch:introduction}, các tài liệu kỹ thuật và phần đối chiếu tại Mục~\ref{sec:tv1-reproduction-audit} & Đối chiếu bài báo~\cite{liu2025kan}, mã nguồn, cấu hình và CSV thực nghiệm.\\
-Claude Code (\MemberFive) & Hỗ trợ kiểm tra nội dung và thiết kế bảng biểu cho Chương~\ref{ch:evaluation}; hỗ trợ từ ngữ cho lời đọc cảnh 1--3: rà câu chữ, so độ dài lời đọc với thời lượng từng cảnh và chỉnh câu cho phù hợp & Bảng~\ref{tab:claims}, Bảng~\ref{tab:early-stop} và câu chữ trong \codepath{tv5_evaluation_conclusion.tex}; lời đọc cảnh 1--3 & Đối chiếu nội dung với bài báo~\cite{liu2025kan} và số liệu trong \codepath{runs.csv}; đọc thử lời đọc theo video để kiểm thời lượng; các thành viên khác kiểm các nhận định.\\
+Claude Code (\MemberFive) & Hỗ trợ kiểm tra nội dung và thiết kế bảng biểu cho Chương~\ref{ch:evaluation}; hỗ trợ từ ngữ cho lời đọc cảnh 1--3: rà câu chữ, so độ dài lời đọc với thời lượng từng cảnh và chỉnh câu cho phù hợp & Bảng~\ref{tab:early-stop} và câu chữ trong \codepath{tv5_evaluation_conclusion.tex}; lời đọc cảnh 1--3 & Đối chiếu nội dung với bài báo~\cite{liu2025kan} và số liệu trong \codepath{runs.csv}; đọc thử lời đọc theo video để kiểm thời lượng; các thành viên khác kiểm các nhận định.\\
 Codex (\MemberTwo) & Hỗ trợ soạn lý thuyết, minh họa và ghép Chương 2; đối chiếu các note với adapter, source thư viện và fixture & \codepath{tv2_kan_theory.tex}, hai hình TV2, mô tả tensor, khởi tạo, số tham số và phạm vi log & Đã đối chiếu tĩnh với source nhóm tại \texttt{c283c52}, \texttt{pykan==0.2.8}, YAML/JSON và nguồn lý thuyết. Không chạy lại huấn luyện; TV2 cần đọc và xác nhận nội dung trước khi nộp.\\
 Codex (\MemberThree) & Đối chiếu code, diễn giải gradient/LBFGS, biên tập Chương 3 và kiểm tra biên dịch & \codepath{tv3_training_code.tex}, trích code và manifest TV3 & Đối chiếu pykan 0.2.8 và PyTorch 2.5.1; chạy lại 21 test và script kiểm tra năm mức lưới. TV3 cần đọc lại để giải thích khi vấn đáp.\\
 \end{tabularx}\end{table}
