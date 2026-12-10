@@ -93,11 +93,11 @@ class ResultsScene(Scene):
         self.timings = []
         self.expected_time = 0.0
         self.layout_issues = []
-        self.watermark = label('DEMO — CHƯA CÓ KẾT QUẢ THẬT' if self.demo
-                               else 'KẾT QUẢ ĐÃ ĐỐI CHIẾU CSV', 16,
-                               DATA_CORAL if self.demo else KAN_TEAL, width=7)
-        self.watermark.to_edge(UP, buff=.15).to_edge(RIGHT, buff=.45)
-        self.add(self.watermark)
+        self.watermark = None
+        if self.demo:
+            self.watermark = label('DEMO — CHƯA CÓ KẾT QUẢ THẬT', 16, DATA_CORAL, width=7)
+            self.watermark.to_edge(UP, buff=.15).to_edge(RIGHT, buff=.45)
+            self.add(self.watermark)
         self._intro()
         self._setup()
         self._parameters()
@@ -119,7 +119,7 @@ class ResultsScene(Scene):
         if old:
             self.play_scaled(*[FadeOut(obj) for obj in old], duration=.35)
         header = make_section_header(title, subtitle)
-        # Reserve the top line for the persistent provenance watermark.
+        # Keep the heading in the same position in both render modes.
         header.shift(DOWN*.3)
         badge = make_citation_badge(source)
         if badge.width > 9:
@@ -403,7 +403,6 @@ class ResultsScene(Scene):
             else:
                 body = 'Chưa có đủ cặp trọng tâm\nđể đưa nhận xét định lượng.'
         self.play_scaled(FadeIn(card(title,body,width=10,height=3.2,color=KAN_TEAL)),duration=1)
-        self.note('Nhận xét định lượng cần được nhóm rà soát trước khi ghép lời đọc.')
         self.end_part(10)
 
     def _manifest(self,path):
