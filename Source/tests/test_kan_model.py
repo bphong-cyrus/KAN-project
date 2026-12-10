@@ -15,6 +15,8 @@ from Source.src.mlp_baseline import count_trainable_params
 def snapshot_state():
     return (
         torch.get_default_dtype(),
+        torch.get_deterministic_debug_mode(),
+        torch.is_deterministic_algorithms_warn_only_enabled(),
         torch.get_rng_state().clone(),
         np.random.get_state(),
         random.getstate(),
@@ -22,8 +24,10 @@ def snapshot_state():
 
 
 def assert_state_unchanged(before):
-    dtype, torch_state, numpy_state, python_state = before
+    dtype, deterministic_mode, warn_only, torch_state, numpy_state, python_state = before
     assert torch.get_default_dtype() == dtype
+    assert torch.get_deterministic_debug_mode() == deterministic_mode
+    assert torch.is_deterministic_algorithms_warn_only_enabled() == warn_only
     assert torch.equal(torch.get_rng_state(), torch_state)
     current_numpy = np.random.get_state()
     assert current_numpy[0] == numpy_state[0]
@@ -52,6 +56,7 @@ def test_global_state_restored_on_constructor_error():
     before = snapshot_state()
 
     def fail(**kwargs):
+        assert torch.are_deterministic_algorithms_enabled()
         torch.manual_seed(123)
         np.random.seed(123)
         random.seed(123)
@@ -100,9 +105,12 @@ def test_full_grid_schedule_without_checkpoint_files(tmp_path, monkeypatch):
 
 def test_refinement_independent_of_last_evaluation_and_default_dtype():
     bundle = make_dataset(task="exp_sin_y2", seed=42, dtype="float64")
-    models = [build_kan(seed=42), build_kan(seed=42)]
     previous_dtype = torch.get_default_dtype()
+    previous_deterministic = torch.are_deterministic_algorithms_enabled()
+    previous_warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
     try:
+        torch.use_deterministic_algorithms(False, warn_only=True)
+        models = [build_kan(seed=42), build_kan(seed=42)]
         refined = []
         for model, dtype, inputs in zip(
             models, (torch.float32, torch.float64), (bundle.x_val, bundle.x_train)
@@ -111,9 +119,12 @@ def test_refinement_independent_of_last_evaluation_and_default_dtype():
             model.eval()
             with torch.no_grad():
                 model(inputs)
+            before = snapshot_state()
             refined.append(refine_kan(model, 5, bundle.x_train))
+            assert_state_unchanged(before)
             assert not refined[-1].training
     finally:
+        torch.use_deterministic_algorithms(previous_deterministic, warn_only=previous_warn_only)
         torch.set_default_dtype(previous_dtype)
     for name, parameter in refined[0].state_dict().items():
         torch.testing.assert_close(parameter, refined[1].state_dict()[name], rtol=1e-10, atol=1e-10)

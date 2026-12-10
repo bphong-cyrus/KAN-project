@@ -13,7 +13,7 @@ Nhóm tái lập một panel của Hình 3.1 trên hàm $f(x,y)=\exp(\sin(\pi x)
 | Kết quả và cách chạy lại | [Hướng dẫn tái lập](results/README.md) · [CSV chính thức](results/official/runs.csv) · [Bảng tổng hợp](results/exports/table.md) |
 | Kiểm tra độc lập | [CSV đối chiếu 75 checkpoint](results/verification/tv1_comparison.csv) |
 | Mã dựng ba cảnh | [Hướng dẫn Manim](Manim/README.md) |
-| Video | [Mạng Kolmogorov–Arnold trên YouTube](https://www.youtube.com/watch?v=SVk53LG_XG4) |
+| Video | [Mạng Kolmogorov–Arnold trên YouTube](https://youtu.be/NGjCkFNw46I) |
 | Phân công và tiến độ | [Kế hoạch nhóm](report/docs/Project-Plan.md) |
 
 Từ thư mục gốc, cài môi trường Source và chạy kiểm thử nhanh:

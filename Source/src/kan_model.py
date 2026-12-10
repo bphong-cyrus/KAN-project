@@ -20,17 +20,23 @@ _PYKAN_LOCK = RLock()
 def _isolated_pykan_state():
     """Cô lập các mặc định toàn cục mà pykan dùng khi tạo lớp spline.
 
-    Lock tuần tự hóa các lời gọi adapter; không dùng adapter song song với
-    code khác tự thay đổi dtype hoặc RNG toàn cục.
+    Lock tuần tự hóa các lời gọi adapter. Tránh gọi đồng thời với mã tự đổi
+    dtype, RNG hoặc chế độ xác định toàn cục.
     """
     with _PYKAN_LOCK, torch.random.fork_rng():
         previous_dtype = torch.get_default_dtype()
+        previous_deterministic = torch.are_deterministic_algorithms_enabled()
+        previous_warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
         numpy_state = np.random.get_state()
         python_state = random.getstate()
         try:
             torch.set_default_dtype(torch.float64)
+            # CPU least squares trong pykan có thể trả hệ số khác nhau với cùng đầu vào.
+            if not previous_deterministic:
+                torch.use_deterministic_algorithms(True)
             yield
         finally:
+            torch.use_deterministic_algorithms(previous_deterministic, warn_only=previous_warn_only)
             torch.set_default_dtype(previous_dtype)
             np.random.set_state(numpy_state)
             random.setstate(python_state)
