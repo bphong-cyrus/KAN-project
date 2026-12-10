@@ -1,8 +1,8 @@
 \begin{table}[htbp]\centering\small
-\caption{Đối chứng cập nhật vị trí knot ở mốc 600 lần gọi LBFGS, 45 tham số. Ba cột seed là test RMSE. Độ lệch chuẩn mẫu tính qua ba seed. Các cột chi phí là trung bình của cùng ba lượt chạy.}
+\caption{Đối chứng cập nhật vị trí nút lưới ở mốc 600 lần gọi LBFGS, 45 tham số. Ba cột hạt giống là RMSE kiểm tra. Độ lệch chuẩn mẫu tính qua ba hạt giống. Các cột chi phí là trung bình của cùng ba lượt chạy.}
 \label{tab:bonus-grid-update}
-\begin{tabular}{@{}lrrrrrr@{}}\toprule
-\textbf{Thiết lập} & \textbf{42} & \textbf{43} & \textbf{44} & \textbf{RMSE $\pm$ SD} & \textbf{CPU (s)} & \textbf{Closure}\\\midrule
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+\textbf{Thiết lập} & \textbf{42} & \textbf{43} & \textbf{44} & \textbf{\shortstack{RMSE kiểm tra\\$\pm$ độ lệch chuẩn}} & \textbf{\shortstack{CPU\\(giây)}} & \textbf{\shortstack{Số lượt\\tính lại}}\\\midrule
 KAN, tắt & 0.539014 & 0.540177 & 0.005438 & $0.361543\pm0.308396$ & 124.2 & 6104\\
 KAN, bật & 0.632000 & 0.502979 & 0.000352 & $0.378443\pm0.333731$ & 156.3 & 7809\\
 MLP SiLU & 0.023484 & 0.022512 & 0.030817 & $0.025604\pm0.004540$ & 87.1 & 11685\\\bottomrule
