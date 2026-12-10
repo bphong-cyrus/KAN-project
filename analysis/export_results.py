@@ -63,8 +63,8 @@ def main():
     points = aggregate(rows)
     out.mkdir(parents=True, exist_ok=True)
     summary = dict(schema_version='2.1', is_demo_fixture=False, generated_at=datetime.now(timezone.utc).isoformat(),
-                   source_csv=str(source/'runs.csv'), source_csv_sha256=hashlib.sha256((source/'runs.csv').read_bytes()).hexdigest(),
-                   code_commit=manifest['code_commit'], manifest=str(source/'manifest.json'),
+                   source_csv=(source/'runs.csv').as_posix(), source_csv_sha256=hashlib.sha256((source/'runs.csv').read_bytes()).hexdigest(),
+                   code_commit=manifest['code_commit'], manifest=(source/'manifest.json').as_posix(),
                    std_ddof=1, time_scope=manifest['time_scope'], seed_policy=manifest['seed_policy'],
                    scaling_points=points, grid_extension_curve=[p for p in points if p['model']=='KAN'])
     (out/'summary.json').write_text(json.dumps(summary, indent=2, allow_nan=False), encoding='utf-8')
