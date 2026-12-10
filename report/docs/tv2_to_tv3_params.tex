@@ -1,7 +1,7 @@
 % Tài liệu bàn giao TV2 cho TV3: nội dung dành cho Mục 3.4.
 % Chưa input vào báo cáo; TV3 tự biên tập và chèn bảng khi viết.
 % Nhãn tab:tv3-kan-params sẽ nhận số bảng tự động theo vị trí chèn.
-Với thiết lập của nhóm, chỉ ba loại tensor \texttt{coef}, \texttt{scale\_base} và \texttt{scale\_sp} được huấn luyện. Phép đếm bằng \codepath{count_trainable_params} trong \codepath{Source/src/mlp_baseline.py}, kết hợp \codepath{build_kan} tại commit \texttt{c283c52}, cho~\cite{kanGroupTV2}:
+Với thiết lập của nhóm, chỉ ba loại tensor \texttt{coef}, \texttt{scale\_base} và \texttt{scale\_sp} được huấn luyện. Phép đếm bằng \codepath{count_trainable_params} trong \codepath{Source/src/mlp_baseline.py}, kết hợp \codepath{build_kan} tại \href{https://github.com/bphong-cyrus/KAN-project/blob/c283c52a8dc6b86748521da454834a58cf158b6d/Source/src/kan_model.py}{commit \texttt{c283c52}}, cho:
 \[
 P_{\rm coef}=3(G+k),\qquad P=3(G+k)+2\cdot3=3(G+5)\quad(k=3).
 \]
