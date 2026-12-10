@@ -1,6 +1,6 @@
 # Báo cáo đồ án KAN: Kolmogorov–Arnold Networks
 
-Nhóm 2 · Lớp 24HMT3 · 12/2026
+Nhóm 2 · Lớp 24KHMT3 · 12/2026
 
 **Giảng viên**
 
