@@ -11,10 +11,10 @@
 \newcommand{\SiLU}{\operatorname{SiLU}}
 \newcommand{\codepath}[1]{\nolinkurl{#1}}
 % Chưa có ảnh vẫn biên dịch được; khi có ảnh, chép vào đúng đường dẫn.
-\newcommand{\reportfigure}[4]{%
+\newcommand{\reportfigure}[5][.9\linewidth]{%
  \begin{figure}[htbp]\centering
- \IfFileExists{#1}{\includegraphics[width=.9\linewidth,height=.32\textheight,keepaspectratio]{#1}}%
+ \IfFileExists{#2}{\includegraphics[width=#1,height=.32\textheight,keepaspectratio]{#2}}%
  {\fbox{\parbox[c][35mm][c]{.87\linewidth}{\centering\small
  \textbf{KHUNG HÌNH -- CHƯA CÓ DỮ LIỆU}\\[5pt]
- \codepath{#1}\\[5pt]#2}}}%
- \caption{#3}\label{#4}\end{figure}}
+ \codepath{#2}\\[5pt]#3}}}%
+ \caption{#4}\label{#5}\end{figure}}

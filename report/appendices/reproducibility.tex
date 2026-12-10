@@ -12,11 +12,10 @@ Lệnh chạy panel chính & \texttt{python -m} \codepath{Source.scripts.run_off
 Lệnh dựng bảng / hình & \texttt{python} \codepath{analysis/export_results.py} \texttt{--input} \codepath{results/reproduction} \texttt{--output} \codepath{results/reproduction_exports}; \texttt{python} \codepath{analysis/build_tv4_artifacts.py} cho bốn hình và bảng của Chương~\ref{ch:experiments}.\\
 CSV / config / log & \codepath{results/official/runs.csv}, \codepath{manifest.json} và \codepath{source_snapshot.zip} trong cùng thư mục. Cấu hình chính ở \codepath{Source/configs/official_panel.yaml}.\\
 Commit số liệu PDF--video & Bộ dữ liệu \href{https://github.com/bphong-cyrus/KAN-project/pull/9}{PR \#9} (\texttt{82e6fb0}). Ngày 10/12/2026, \MemberOne{} đối chiếu kết quả cặp 45 tham số ở mốc 600 bước qua ba seed giữa bản video ghép, Bảng~\ref{tab:core-results} và CSV.\\
-Kết quả thử môi trường sạch & \MemberOne{} xác nhận 75/75 checkpoint và 55 nhóm thống kê ở Mục~\ref{sec:tv1-reproduction-audit}.\\
 Mã dựng video & \codepath{Manim/README.md} ghi lệnh render và yêu cầu môi trường cho ba cảnh.\\\bottomrule
 \end{tabularx}\end{table}
 
-Bảng~\ref{tab:code-mapping} đối chiếu công thức với mã. Bảng~\ref{tab:core-results} và Mục~\ref{sec:bonus-grid-update} trình bày kết quả chính và đối chứng. Bảng~\ref{tab:contributions} ghi đóng góp của từng thành viên. \href{\VideoURL}{Video YouTube} dài 7 phút 20 giây, có phụ đề tiếng Việt. Tệp \codepath{url.txt} lưu liên kết video cho gói nộp.
+\href{\VideoURL}{Video YouTube} dài 7 phút 20 giây, có phụ đề tiếng Việt. Tệp \codepath{url.txt} lưu liên kết video cho gói nộp.
 
 \section{Chạy lại panel từ checkout sạch}\label{sec:tv1-reproduction-audit}
 Ngày 06/12/2026, \MemberOne{} chạy lại panel từ commit \href{https://github.com/bphong-cyrus/KAN-project/commit/e4b4ef2}{\texttt{e4b4ef2}}. Môi trường gồm Python 3.12.10, PyTorch 2.5.1+cpu, NumPy 2.1.3 và pykan 0.2.8. Lần chạy dùng CPU Intel Core i5-12450HX, một thread PyTorch và dữ liệu \texttt{float64}. Tệp snapshot chính thức và mã tại commit này khớp nội dung sau khi chuẩn hóa xuống dòng.
@@ -31,6 +30,6 @@ Kiểm tra nhanh ở \codepath{fixtures/tv3_grid_smoke_report.json} chỉ chạy
 \input{appendices/tv2_implementation}
 
 \section{Đối chiếu mã và nhật ký kết quả}\label{sec:tv3-repro-details}
-\codepath{report/code/tv3_source_manifest.json} lưu commit, phiên bản và SHA-256 của các tệp được đối chiếu trong Chương~\ref{ch:training}. Listing~\ref{lst:core} trích \codepath{Source/scripts/smoke_tv1.py}, dòng 291--313, tại \texttt{e68e80c}. Runner chính thức dùng \codepath{lr=1.0}, \codepath{history_size=100} và hai ngưỡng dừng \codepath{tolerance_grad} và \codepath{tolerance_change} bằng \(10^{-12}\). PyTorch mặc định \codepath{max_eval} là \(\lfloor1.25\,\texttt{max\_iter}\rfloor\), còn log ghi số lần đánh giá closure thực tế.
+\codepath{report/code/tv3_source_manifest.json} lưu commit, phiên bản và SHA-256 của các tệp đối chiếu trong Chương~\ref{ch:training}. Runner chính thức dùng \codepath{lr=1.0}, \codepath{history_size=100} và hai ngưỡng dừng \codepath{tolerance_grad} và \codepath{tolerance_change} bằng \(10^{-12}\). PyTorch mặc định \codepath{max_eval} là \(\lfloor1.25\,\texttt{max\_iter}\rfloor\), còn log ghi số lần đánh giá closure thực tế.
 
 Mỗi dòng trong \codepath{results/official/runs.csv} là một checkpoint theo seed, nhận diện bằng \codepath{run_id}. Trường \codepath{run_ids} trong JSON tổng hợp dẫn về các dòng tương ứng. Định dạng đầy đủ ở \codepath{results_schema.md}. Manifest và \codepath{source_snapshot.zip} lưu phiên bản mã thực chạy. Lệnh chạy đối chứng knot và manifest tương ứng nằm trong \codepath{results/README.md}.
