@@ -35,6 +35,9 @@ Ngày 01/12/2026, kiểm tra trực tiếp tập tham số được học tại 
 
 \input{appendices/tv2_implementation}
 
+\paragraph{Lặp lại phép kiểm chuyển lưới.}
+Ngày 10/12/2026, nhóm chạy riêng phép kiểm trên 20 lần trong mỗi cấu hình của PyTorch 2.5.1+cpu. Khi tắt chế độ xác định, phép kiểm đạt 6/20 với một luồng và 6/20 với tám luồng. Khi bật \codepath{torch.use_deterministic_algorithms(True)}, kết quả là 20/20 ở cả hai mức số luồng. Toàn bộ 50 kiểm thử Source và Manim đạt khi chạy theo thiết lập của runner chính thức (chế độ xác định, một luồng). Phép lặp xác định được điều kiện để phép kiểm ổn định trong môi trường đã đo. Nguyên nhân số học chính xác bên trong bước khớp spline vẫn cần kiểm tra ở mức lời gọi thư viện.
+
 \section{Chi tiết cài đặt và kiểm chứng của Chương 3}
 \label{sec:tv3-repro-details}
 \subsection{Mốc mã nguồn và môi trường}
