@@ -1,0 +1,35 @@
+[
+  {
+    "point": "after_fit",
+    "grid": 20,
+    "max_abs_coef": 190.56331282376678,
+    "max_abs_prediction_train_val_test": [
+      6.276983368158714,
+      6.270040865842182,
+      6.276969312493361
+    ],
+    "test_rmse": 0.3333415726396087
+  },
+  {
+    "point": "after_refine_before_fit",
+    "grid": 50,
+    "max_abs_coef": 13675436.134778077,
+    "max_abs_prediction_train_val_test": [
+      2044.8393140039448,
+      906.9424332417512,
+      310974.01690744795
+    ],
+    "test_rmse": 9866.046907227052
+  },
+  {
+    "point": "after_fit",
+    "grid": 50,
+    "max_abs_coef": 13675436.134778077,
+    "max_abs_prediction_train_val_test": [
+      6.27117241297702,
+      1077.1833223720455,
+      325397.6483308032
+    ],
+    "test_rmse": 10310.813352335772
+  }
+]

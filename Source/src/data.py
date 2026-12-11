@@ -6,6 +6,7 @@ Phụ trách: Tạ Bỉnh Phong (TV1 - 24127100).
 from __future__ import annotations
 
 import hashlib
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
@@ -414,6 +415,28 @@ def make_dataset(
         split_id=split_id,
         metadata=metadata,
     )
+
+
+def load_frozen_dataset(
+    directory: str | Path, seed: int, dataset_config: dict[str, Any]
+) -> DatasetBundle:
+    """Verify and load the recorded train, validation, and test tensors."""
+    directory = Path(directory)
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    if manifest["schema_version"] != 1 or manifest["dataset_config"] != dataset_config:
+        raise ValueError("Frozen dataset manifest does not match the dataset configuration.")
+    entry = manifest["splits"][str(seed)]
+    path = directory / f"seed_{seed}.pt"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+        raise ValueError(f"Frozen dataset checksum mismatch: {path}")
+    bundle = DatasetBundle.load(path)
+    digest, fingerprints = _compute_split_digest(
+        dataset_config["task"], seed, tuple(t.numpy() for t in bundle.as_tuple())
+    )
+    if (bundle.split_id != entry["split_id"] or not bundle.split_id.endswith(f"_{digest}")
+            or fingerprints != entry["fingerprints_sha256_16"]):
+        raise ValueError(f"Frozen dataset fingerprints mismatch: {path}")
+    return bundle
 
 
 def load_dataset_from_yaml(

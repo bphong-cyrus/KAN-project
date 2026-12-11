@@ -1,0 +1,158 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-10T15:59:31.283562+00:00",
+  "code_commit": "ea7d51cba10d863734fda6ce247ad5140d1bba3d",
+  "config": {
+    "threads": 1,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "grids": [
+      3,
+      5,
+      10,
+      20,
+      50
+    ],
+    "k": 3,
+    "steps_per_grid": 200,
+    "max_iter": 20,
+    "checkpoints": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "mlp_panel": "Source/configs/mlp_panel.yaml",
+    "focal_config_id": "mlp_d2_w11",
+    "dataset": {
+      "task": "exp_sin_y2",
+      "n_train": 1000,
+      "n_val": 200,
+      "n_test": 1000,
+      "dtype": "float64",
+      "sampling": "uniform",
+      "normalize_x": false
+    }
+  },
+  "grids": [
+    3,
+    5,
+    10
+  ],
+  "active_update_steps_zero_based": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "torch": "2.5.1+cu121",
+    "torch_threads": 1
+  },
+  "pairs": [
+    [
+      "baseline",
+      42,
+      42
+    ],
+    [
+      "initialization",
+      42,
+      45
+    ],
+    [
+      "split",
+      46,
+      42
+    ]
+  ],
+  "splits": {
+    "42": {
+      "task": "exp_sin_y2",
+      "formula": "f(x, y) = exp(sin(pi * x) + y^2)",
+      "priority": "P1",
+      "input_dim": 2,
+      "output_dim": 1,
+      "domain": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "sampling": "uniform",
+      "n_train": 1000,
+      "n_val": 200,
+      "n_test": 1000,
+      "seed": 42,
+      "dtype": "float64",
+      "normalize_x": false,
+      "normalize_y": false,
+      "normalization": null,
+      "split_id": "exp_sin_y2_s42_1000_200_1000_9f2a4341",
+      "fingerprints_sha256_16": {
+        "x_train": "9595b537a1e4a95b",
+        "y_train": "2fc02decd3a80836",
+        "x_val": "1dd32ae1fab76725",
+        "y_val": "ca5fdd37ee34484a",
+        "x_test": "08507a18ce99eae4",
+        "y_test": "5f1dce368dbd969f"
+      }
+    },
+    "46": {
+      "task": "exp_sin_y2",
+      "formula": "f(x, y) = exp(sin(pi * x) + y^2)",
+      "priority": "P1",
+      "input_dim": 2,
+      "output_dim": 1,
+      "domain": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "sampling": "uniform",
+      "n_train": 1000,
+      "n_val": 200,
+      "n_test": 1000,
+      "seed": 46,
+      "dtype": "float64",
+      "normalize_x": false,
+      "normalize_y": false,
+      "normalization": null,
+      "split_id": "exp_sin_y2_s46_1000_200_1000_7c333d5d",
+      "fingerprints_sha256_16": {
+        "x_train": "10a83db3d3cf4dcb",
+        "y_train": "1116161831c687a6",
+        "x_val": "0e7bb5c8ce5760b5",
+        "y_val": "a4ce55602df2739d",
+        "x_test": "2ae7e8fb85a16103",
+        "y_test": "1b9882c6cbf68391"
+      }
+    }
+  },
+  "alternate_split_sha256": "d56f228f5aeceb678f65df974e6636c1231e8d2b29925ff50b7defab9d6536e7",
+  "csv_sha256": "6266108bd3649f063c02c2eab4bc8379a4cc4942f93eca077ebb3021edb4b305",
+  "n_rows": 18,
+  "finished_at": "2026-12-10T16:04:36.483127+00:00"
+}

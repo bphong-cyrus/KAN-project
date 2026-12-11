@@ -16,14 +16,18 @@ Nhóm tái lập một panel của Hình 3.1 trên hàm $f(x,y)=\exp(\sin(\pi x)
 | Video | [Mạng Kolmogorov–Arnold trên YouTube](https://youtu.be/NGjCkFNw46I) |
 | Phân công và tiến độ | [Kế hoạch nhóm](report/docs/Project-Plan.md) |
 
-Từ thư mục gốc, cài môi trường Source và chạy kiểm thử nhanh:
+## Cài môi trường để tự chạy
+
+Từ thư mục gốc, chạy các lệnh sau trong môi trường Python của dự án trên Windows hoặc Linux:
 
 ```powershell
 python -m pip install -r Source/requirements.txt
-python -m pytest -q Source/tests
+python -m pytest -q Source/tests Manim/tests
 ```
 
-Lệnh chạy đầy đủ và cách xuất lại bảng/hình nằm trong hướng dẫn tái lập. Lệnh dựng từng cảnh và các phụ thuộc nằm trong hướng dẫn Manim.
+Hướng dẫn tái lập có lệnh nạp bộ dữ liệu đã khóa, chạy mốc trọng tâm, chạy đủ 75 checkpoint và xuất bảng/hình. Hướng dẫn Manim ghi phụ thuộc và lệnh dựng ba cảnh.
+
+Nếu mở từ gói nộp, tệp `submission_source.json` ghi phiên bản mã nguồn để trình chạy lưu cùng kết quả.
 
 ## Thành viên
 

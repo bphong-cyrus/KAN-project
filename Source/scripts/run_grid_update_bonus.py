@@ -138,7 +138,7 @@ def main():
     n_rows = 0
     try:
         with (out / "runs.csv").open("w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=FIELDS)
+            writer = csv.DictWriter(handle, fieldnames=FIELDS, lineterminator="\n")
             writer.writeheader()
             handle.flush()
             for index, seed in enumerate(config["seeds"]):

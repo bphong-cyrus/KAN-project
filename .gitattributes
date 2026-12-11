@@ -1,0 +1,4 @@
+*.csv text eol=lf
+results/exports/summary.json text eol=lf
+results/official/splits/manifest.json text eol=lf
+*.pt binary

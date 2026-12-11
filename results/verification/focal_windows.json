@@ -1,0 +1,27 @@
+{
+  "reference_commit": "976c6e396a4523911cdf73352227960293344a4a",
+  "replay_commit": "9ee517bfd57df9ddf5f009e4054bd26a510d2935",
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12450HX",
+    "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.5.1+cu121",
+    "torch_threads": 1
+  },
+  "input_splits": {
+    "path": "results\\official\\splits",
+    "sha256": "751018cca409e7967c6fed06c477aaaa3896325bf0bd64ed10255fe80e5c5bb5"
+  },
+  "n_rows": 6,
+  "matching_identity_rows": 6,
+  "matching_closure_rows": 6,
+  "exact_rmse_rows": 6,
+  "max_absolute_rmse_delta": {
+    "train_rmse": 0.0,
+    "val_rmse": 0.0,
+    "test_rmse": 0.0
+  },
+  "reference_csv_sha256": "a3678f8672dcff2cfc24445a04c4a30fe7302f46ebc28023f7566ff85f75beec",
+  "replay_csv_sha256": "83c099429c0552126e9b27749b5de96bb4ec66e69fb8ca7931826f70e3fcff98",
+  "checkpoints_csv_sha256": "d071cf4c964713aabc8d24df870e167eb462326d38b861fe83c3426d40bd2ce0"
+}
