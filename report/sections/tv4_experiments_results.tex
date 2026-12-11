@@ -184,20 +184,19 @@ Các lượt chạy dùng một luồng CPU, số thực 64 bit và chế độ 
 
 \input{tables/bonus_grid_update}
 
-\Needspace{9\baselineskip}
 \paragraph{Ảnh hưởng lên sai số.}
-Tại mốc 600, cập nhật nút lưới giảm RMSE kiểm tra ở hạt giống 43 và 44. Riêng hạt giống 44 giảm từ $0.005438$ xuống $0.000352$, khoảng 15,5 lần. Ở hạt giống 42, RMSE kiểm tra tăng từ $0.539014$ lên $0.632000$ và RMSE huấn luyện tăng từ $0.497943$ lên $0.655472$. Do mức tăng ở hạt giống 42 lớn hơn tổng mức giảm ở hai hạt giống còn lại, RMSE kiểm tra trung bình tăng khoảng $4,7\%$ và vẫn cao hơn MLP khoảng 14,8 lần. Tại mọi mốc khảo sát, RMSE trên tập huấn luyện, tập xác thực và tập kiểm tra của nhánh tắt và MLP khớp với các dòng tương ứng trong CSV chính thức.
+Tại mốc 600, RMSE giảm ở hạt giống 43 và 44. Riêng hạt giống 44 giảm khoảng 15,5 lần, xuống $0.000352$. Mức tăng từ $0.539014$ lên $0.632000$ ở hạt giống 42 lớn hơn tổng hai mức giảm, khiến RMSE trung bình tăng $4,7\%$ và cao hơn MLP khoảng 14,8 lần. Nhánh tắt và MLP khớp CSV chính thức trên cả ba tập tại mọi mốc khảo sát.
 
 \paragraph{Ảnh hưởng lên chi phí.}
-Thời gian CPU trung bình ở mốc 600 là 124,2 giây khi tắt và 156,3 giây khi bật, so với 87,1 giây của MLP. Thời gian thực lần lượt là 128,8, 161,8 và 90,8 giây. Trong lần chạy này, tỷ số thời gian CPU của hai nhánh KAN so với MLP là 1,43 và 1,80, dù mỗi nhánh có số lần gọi hàm đánh giá lại trung bình thấp hơn MLP. Thời gian CPU vẫn gộp đánh giá, chuyển lưới và cập nhật nút lưới. Mỗi thiết lập và hạt giống chỉ có một lượt đo nên kết quả mô tả chi phí quan sát được tại mốc 600.
+Thời gian CPU của KAN khi tắt và bật lần lượt bằng 1,43 và 1,80 lần MLP. Thời gian thực trung bình tương ứng là 128,8 và 161,8 giây, so với 90,8 giây của MLP. Mỗi tổ hợp chỉ có một lượt đo.
 
 \paragraph{Phạm vi giải thích.}
-Cập nhật vị trí nút lưới có thể giúp đáng kể ở một hạt giống, song lịch cập nhật được thử không khắc phục sai số cao ở hạt giống 42 và 43. Đối chứng giữ PyTorch LBFGS và cách chia dữ liệu của nhóm, trong khi \codepath{pykan.fit()} dùng bộ tối ưu LBFGS riêng. Ảnh hưởng của lịch dài tới $G=1000$ trong Hình~3.1 vẫn cần một phép kiểm cùng dữ liệu và bộ tối ưu.
+Lịch cập nhật được thử vẫn cho sai số cao ở hạt giống 42 và 43. Ảnh hưởng của lịch tới $G=1000$ còn cần kiểm tra với cùng dữ liệu và bộ tối ưu.
 
 \subsection{Tách thay đổi khởi tạo và cách chia dữ liệu}\label{sec:seed-controls}
-Mỗi cặp giữ cùng dữ liệu và khởi tạo giữa hai nhánh bật/tắt, với kiến trúc $[2,1,1]$, lịch $G=3,5,10$ và 200 bước mỗi mức. Từ cặp gốc $(42,42)$, một cặp giữ cách chia 42 và đổi khởi tạo sang 45. Cặp kia giữ khởi tạo 42 và đổi cách chia sang 46. Bảng~\ref{tab:seed-controls} ghi kết quả tại 600 bước. Nhật ký và bản dữ liệu bổ sung nằm ở \codepath{results/seed_controls/}.
+Mỗi cặp bật/tắt dùng cùng dữ liệu, khởi tạo, kiến trúc $[2,1,1]$ và $G=3,5,10$ với 200 bước mỗi mức. So với cặp gốc $(42,42)$, phép thử lần lượt đổi khởi tạo sang 45 hoặc cách chia sang 46. Bảng~\ref{tab:seed-controls} ghi mốc 600 bước; nhật ký ở \codepath{results/seed_controls/}.
 
-\begin{table}[htbp]\centering\footnotesize
+\begin{table}[!htbp]\centering\footnotesize
 \caption{RMSE kiểm tra, giây CPU và số lần gọi closure theo cặp. $\Delta=\RMSE_{\text{bật}}-\RMSE_{\text{tắt}}$.}
 \label{tab:seed-controls}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
@@ -208,4 +207,4 @@ Mỗi cặp giữ cùng dữ liệu và khởi tạo giữa hai nhánh bật/t�
 \end{tabular}
 \end{table}
 
-Giữ cách chia 42 và đổi khởi tạo làm RMSE giảm mạnh ở cả hai nhánh. Giữ khởi tạo 42 và đổi cách chia chỉ làm RMSE giảm từ $0.539014$ xuống $0.532956$ ở nhánh tắt, đồng thời đổi dấu tác động cập nhật lưới. Kết quả phân biệt được tác động trong các cặp đã chạy. Mỗi yếu tố chỉ có một mức thay thế nên chưa ước lượng được ảnh hưởng trung bình qua nhiều khởi tạo hoặc cách chia.
+Đổi khởi tạo làm RMSE giảm mạnh ở cả hai nhánh. Đổi cách chia làm RMSE ở nhánh tắt giảm ít hơn và đổi dấu tác động cập nhật lưới. Mỗi yếu tố có một mức thay thế, nên các chênh lệch chỉ mô tả những cặp đã chạy.

@@ -1,0 +1,27 @@
+{
+  "reference_commit": "976c6e396a4523911cdf73352227960293344a4a",
+  "replay_commit": "9ee517bfd57df9ddf5f009e4054bd26a510d2935",
+  "environment": {
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "torch": "2.5.1+cpu",
+    "torch_threads": 1
+  },
+  "input_splits": {
+    "path": "results/official/splits",
+    "sha256": "9a9625ee18e2ad1f6f7005368d661db88a3b8389fa202fe23c229fcf214e9c65"
+  },
+  "n_rows": 75,
+  "matching_identity_rows": 75,
+  "matching_closure_rows": 0,
+  "exact_rmse_rows": 0,
+  "max_absolute_rmse_delta": {
+    "train_rmse": 0.15632130322369697,
+    "val_rmse": 75.34719478000264,
+    "test_rmse": 10309.961839838616
+  },
+  "reference_csv_sha256": "a3678f8672dcff2cfc24445a04c4a30fe7302f46ebc28023f7566ff85f75beec",
+  "replay_csv_sha256": "7a8728ec30eec45d6d457852236567c9489871e1eeab337ddff7de66ed86a43b",
+  "checkpoints_csv_sha256": "736fa5be3ac32ae96ed6941e2c806603ee093141070e4e13cdfbf530fe5b024e"
+}

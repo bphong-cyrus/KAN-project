@@ -72,6 +72,8 @@ Công cụ xuất kiểm tra trạng thái, số dòng, commit/split, dữ liệ
 
 Các CSV được ghi theo LF để phép kiểm SHA-256 dùng cùng dãy byte trên Windows và Linux. Khi kiểm từ checkout sạch, giữ nguyên bản CSV chính thức làm mốc. Tệp kết quả đối chiếu tách RMSE và số closure khỏi thời gian chạy.
 
+[Biên bản tái lập](verification/replay/README.md) ghi kết quả đối chiếu 75 checkpoint trên Windows và Linux, lần dựng ba cảnh cùng các sai khác đo được.
+
 ## Cấu hình huấn luyện
 
 - **File cấu hình chung:** `Source/configs/official_panel.yaml`.
