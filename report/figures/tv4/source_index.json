@@ -5,7 +5,7 @@
   "run_manifest": "results\\official\\manifest.json",
   "std_ddof": 1,
   "rmse_params": {
-    "detail": "Mười cấu hình MLP và KAN G=10; riêng hạt giống 42, 600 bước tối ưu bên ngoài.",
+    "detail": "Mười cấu hình MLP và KAN G=10; riêng seed 42, 600 bước tối ưu bên ngoài.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "mlp_d2_w11_g_s42_step600",
@@ -21,7 +21,7 @@
     ]
   },
   "rmse_grid": {
-    "detail": "Dòng gốc của hạt giống 42 ở mọi mức G; mức lưới và ngân sách tích lũy cùng thay đổi.",
+    "detail": "Dòng gốc của seed 42 ở mọi mức G; mức lưới và ngân sách tích lũy cùng thay đổi.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "kan_d2_w1_seq_g20_s42_step800",
@@ -46,7 +46,7 @@
     ]
   },
   "seed_variability": {
-    "detail": "Ba cặp hạt giống từ dữ liệu gốc; giữ cả kết quả KAN thuận lợi và bất lợi.",
+    "detail": "Hai mô hình trên cùng ba seed; giữ cả kết quả KAN thuận lợi và bất lợi.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "kan_d2_w1_seq_g10_s43_step600",

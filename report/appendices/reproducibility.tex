@@ -3,9 +3,9 @@
 \label{app:reproducibility}
 \section{Nguồn, phiên bản và lệnh chạy}
 \begin{table}[htbp]\centering\small
-\caption{Bằng chứng đủ để người khác chạy lại.}\label{tab:reproducibility}
+\caption{Thông tin và hướng dẫn tái lập thực nghiệm.}\label{tab:reproducibility}
 \begin{tabularx}{\linewidth}{@{}P{42mm}Y@{}}\toprule
-Đường dẫn README Source & \codepath{Source/README.md}; đặc tả \codepath{experiment_spec.md}, schema \codepath{results_schema.md}\\
+Cách chạy theo gói mã & Các lệnh dưới đây dùng bố cục kho GitHub. Với ZIP nộp bài, chạy theo \codepath{Source/README.md}. Đặc tả và lược đồ dữ liệu đi kèm mã nguồn.\\
 Lệnh tạo môi trường & \texttt{pip install -r} \codepath{Source/requirements.txt}. Các phiên bản thực tế lưu ở \codepath{results/official/requirements-actual.txt}. Manim cài riêng theo README. Lần chạy chính thức: Python 3.12.10, PyTorch 2.5.1+cpu, NumPy 2.1.3, SciPy 1.15.2, \codepath{pykan} 0.2.8, CPU Intel i3-1215U, 1 luồng.\\
 Kiểm thử mã nguồn & 50/50 kiểm thử Source và Manim đạt. Xem Mục~\ref{sec:tv2-evidence}.\\
 Lệnh chạy panel chính & \texttt{python -m} \codepath{Source.scripts.run_official} \texttt{--splits} \codepath{results/official/splits} \texttt{--output} \codepath{results/reproduction}\\
@@ -18,15 +18,15 @@ Mã dựng video & \codepath{Manim/README.md} ghi lệnh render và yêu cầu m
 
 \href{\VideoURL}{Video YouTube} dài 7 phút 20 giây, có phụ đề tiếng Việt. Tệp \codepath{url.txt} lưu liên kết video cho gói nộp.
 
-\section{Chạy lại panel từ checkout sạch}\label{sec:tv1-reproduction-audit}
+\section{Chạy lại thực nghiệm từ mã nguồn trên Git}\label{sec:tv1-reproduction-audit}
 Lượt chạy lại của nhóm ngày 06/12/2026 khớp 75 checkpoint và 55 nhóm thống kê ngoài thời gian. Lượt này mất 20 phút 44 giây trên CPU Intel Core i5-12450HX, so với 28 phút 41 giây của lần chạy gốc trên i3-1215U. Chi tiết ở \codepath{results/verification/tv1_comparison.csv}.
 
-Trên Windows và Linux, Git giữ dấu xuống dòng LF cho CSV, nên checksum không phụ thuộc thiết lập checkout. Các tensor khóa cho ba hạt giống khớp toàn bộ dấu vân tay đã ghi trong manifest gốc. Khi sinh lại trên Linux để kiểm tra, cả chín tensor đầu vào khớp từng byte nhưng chín tensor nhãn khác tới $1.78\cdot10^{-15}$. Lệnh chạy với dữ liệu đã khóa loại bỏ sai khác này trước khi tối ưu.
+Trên Windows và Linux, Git giữ dấu xuống dòng LF cho CSV, nên checksum không phụ thuộc thiết lập checkout. Mã băm của các tensor dữ liệu đã cố định cho ba seed đều khớp với manifest gốc. Khi sinh lại trên Linux để kiểm tra, cả chín tensor đầu vào khớp từng byte nhưng chín tensor nhãn khác tới $1.78\cdot10^{-15}$. Lệnh chạy với dữ liệu đã khóa loại bỏ sai khác này trước khi tối ưu.
 
-Lượt chạy ngày 10/12/2026 từ checkout sạch đối chiếu đủ 75 checkpoint trên mỗi hệ. Windows khớp toàn bộ RMSE và số closure. Linux trên WSL2 khớp định danh 75/75 dòng và có trung vị chênh lệch RMSE kiểm tra $0.00114$. Tại mốc 600 bước của hạt giống 42, Linux cho KAN $0.439151$ và MLP $0.022340$, so với $0.539014$ và $0.023484$ của lần chạy gốc. Sai lệch lớn nhất xuất hiện ở $G=50$ của cùng hạt giống. Phép kiểm riêng trên Linux ghi RMSE kiểm tra tăng từ $0.333342$ tại $G=20$ lên $9866.05$ ngay sau chuyển lưới, trước khi tối ưu ở $G=50$, rồi đạt $10310.81$ sau tối ưu. Hệ số spline lớn nhất tăng từ $191$ lên khoảng $1.37\cdot10^7$ khi chuyển lưới. Nhật ký từng checkpoint và mô tả môi trường nằm ở \codepath{results/verification/replay/}.
+Lượt chạy ngày 10/12/2026 từ bản mã nguồn mới lấy từ Git đã đối chiếu đủ 75 checkpoint trên mỗi hệ. Windows khớp toàn bộ RMSE và số lần gọi closure. Trên Linux qua WSL2, mã định danh của cả 75 dòng đều khớp. Trung vị chênh lệch RMSE trên tập kiểm tra là $0.00114$. Tại mốc 600 bước của seed 42, Linux cho KAN $0.439151$ và MLP $0.022340$, so với $0.539014$ và $0.023484$ của lần chạy gốc. Sai lệch lớn nhất xuất hiện ở $G=50$ của cùng seed. Phép kiểm riêng trên Linux ghi RMSE kiểm tra tăng từ $0.333342$ tại $G=20$ lên $9866.05$ ngay sau chuyển lưới, trước khi tối ưu ở $G=50$, rồi đạt $10310.81$ sau tối ưu. Hệ số spline lớn nhất tăng từ $191$ lên khoảng $1.37\cdot10^7$ khi chuyển lưới. Nhật ký từng checkpoint và mô tả môi trường nằm ở \codepath{results/verification/replay/}.
 
 \section{Kiểm chứng chuyển lưới}\label{sec:tv2-evidence}
-Với cùng đầu vào khớp spline trên CPU, \codepath{torch.linalg.lstsq} trả hạng ước lượng 6 hoặc 7 khi tắt chế độ xác định (PyTorch 2.5.1). Adapter bật chế độ này trong lời gọi pykan rồi khôi phục cấu hình của caller. Test đạt 20/20 lượt ở mỗi cấu hình một và tám luồng dù caller tắt chế độ xác định. Hai runner đã bật sẵn chế độ này. So với bản trước, tham số khớp qua năm mức lưới và RMSE khớp trong lượt chạy ngắn hai nhánh bonus qua ba seed.
+Với cùng đầu vào khớp spline trên CPU, \codepath{torch.linalg.lstsq} trả về hạng ma trận ước lượng bằng 6 hoặc 7 khi tắt chế độ tính toán tất định (PyTorch 2.5.1). Adapter bật chế độ này trong lời gọi pykan rồi khôi phục cấu hình trước khi gọi. Bài kiểm thử đạt 20/20 lượt ở từng cấu hình một luồng và tám luồng, kể cả khi chế độ tính toán tất định đang tắt trước khi gọi adapter. Hai chương trình thực nghiệm đã bật sẵn chế độ này. So với bản trước, tham số khớp qua năm mức lưới và RMSE khớp trong phép chạy ngắn của cả hai cấu hình đối chứng qua ba seed.
 
 Kiểm tra nhanh ở \codepath{fixtures/tv3_grid_smoke_report.json} chỉ chạy \(G=3,5\), 2 bước mỗi mức, \codepath{max_iter=5} và ghi train/validation. Lịch và test RMSE chính thức ở Chương~\ref{ch:experiments}.
 

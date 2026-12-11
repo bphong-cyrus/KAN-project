@@ -63,9 +63,9 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
                         (p['params'], p['test_rmse_mean']), xytext=(12, 8),
                         textcoords='offset points', fontsize=9)
     ax.set(xscale='log', yscale='log', xlabel='Số tham số học được (thang logarit)',
-           ylabel='RMSE kiểm tra (thang logarit)', title='600 bước tối ưu bên ngoài, tối đa 20 vòng lặp/bước\nCùng cách chia dữ liệu, hạt giống 42')
+           ylabel='RMSE kiểm tra (thang logarit)', title='600 bước tối ưu bên ngoài, tối đa 20 vòng lặp/bước\nCùng cách chia dữ liệu, seed 42')
     ax.legend()
-    save(fig, 'rmse_params', overview, 'Mười cấu hình MLP và KAN G=10; riêng hạt giống 42, 600 bước tối ưu bên ngoài.')
+    save(fig, 'rmse_params', overview, 'Mười cấu hình MLP và KAN G=10; riêng seed 42, 600 bước tối ưu bên ngoài.')
 
     fig, ax = plt.subplots(figsize=(8, 4.4))
     positions = list(range(len(curve)))
@@ -77,9 +77,9 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
                     xytext=(0, 9), textcoords='offset points', ha='center', fontsize=8)
     ax.set_xticks(positions, [str(p['G']) for p in curve])
     ax.set(yscale='log', xlabel='Mức lưới G theo thứ tự huấn luyện', ylabel='RMSE (thang logarit)',
-           title='Diễn biến RMSE của KAN, hạt giống 42\nMỗi giai đoạn thêm 200 bước tối ưu bên ngoài')
+           title='Diễn biến RMSE của KAN, seed 42\nMỗi giai đoạn thêm 200 bước tối ưu bên ngoài')
     ax.legend()
-    save(fig, 'rmse_grid', curve, 'Dòng gốc của hạt giống 42 ở mọi mức G; mức lưới và ngân sách tích lũy cùng thay đổi.')
+    save(fig, 'rmse_grid', curve, 'Dòng gốc của seed 42 ở mọi mức G; mức lưới và ngân sách tích lũy cùng thay đổi.')
 
     fig, ax = plt.subplots(figsize=(8, 4.4))
     for points, title, color, marker in [(curve, 'KAN, tăng lưới nối tiếp', colors['KAN'], 'o'),
@@ -93,7 +93,7 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
             ax.annotate(str(p['steps']), (p['time_s_mean'], p['test_rmse_mean']),
                         xytext=(4, 6), textcoords='offset points', fontsize=8)
     ax.set(yscale='log', xlabel='Thời gian tích lũy đo được (giây)', ylabel='RMSE kiểm tra (thang logarit)',
-           title='Hạt giống 42: thời gian quan sát\nMáy có tải nền trong đợt chạy')
+           title='Seed 42: thời gian quan sát\nMáy có tải nền trong đợt chạy')
     ax.legend()
     save(fig, 'rmse_time', [*curve, *mlp_curve], 'Cùng CPU và phạm vi đo; thời gian chỉ mô tả đợt chạy, tải nền chưa được cách ly.')
 
@@ -113,11 +113,11 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
             ax.annotate(f'{y:.3g}', (i+offset, y), xytext=(0, 10 if model == 'KAN' else -16),
                         textcoords='offset points', ha='center', fontsize=9)
     ax.set_xticks([0, 1, 2], ['42', '43', '44'])
-    ax.set(yscale='log', xlabel='Hạt giống (thay đổi cả khởi tạo và cách chia dữ liệu)', ylabel='RMSE kiểm tra (thang logarit)',
-           title='Cùng 45 tham số, 600 bước tối ưu bên ngoài\nKết quả của cả ba hạt giống ghép cặp')
+    ax.set(yscale='log', xlabel='Seed (thay đổi cả khởi tạo và cách chia dữ liệu)', ylabel='RMSE kiểm tra (thang logarit)',
+           title='Cùng 45 tham số, 600 bước tối ưu bên ngoài\nSo sánh hai mô hình trên cùng ba seed')
     ax.margins(y=.18)
     ax.legend()
-    save(fig, 'seed_variability', pairs, 'Ba cặp hạt giống từ dữ liệu gốc; giữ cả kết quả KAN thuận lợi và bất lợi.')
+    save(fig, 'seed_variability', pairs, 'Hai mô hình trên cùng ba seed; giữ cả kết quả KAN thuận lợi và bất lợi.')
 
     def clean(p): return {k: v for k, v in p.items() if not k.startswith('_')}
     facts = {'official_rows': data['_manifest']['n_rows'], 'summary_groups': len(data['scaling_points']),
@@ -127,9 +127,9 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
              'kan_to_mlp_focal_rmse_ratio': focal['KAN']['test_rmse_mean']/focal['MLP']['test_rmse_mean'],
              'source_csv_sha256': data['source_csv_sha256']}
     table = [r'\begin{table}[htbp]\centering\small',
-             r'\caption{Cặp trọng tâm: 45 tham số, 600 bước tối ưu bên ngoài, tối đa 20 vòng lặp/bước. Trung bình và độ lệch chuẩn mẫu qua hạt giống 42/43/44; thời gian chỉ mô tả lần chạy có tải nền.}\label{tab:core-results}',
+             r'\caption{Cặp trọng tâm: 45 tham số, 600 bước tối ưu bên ngoài, tối đa 20 vòng lặp/bước. Trung bình và độ lệch chuẩn mẫu qua seed 42/43/44; thời gian chỉ mô tả lần chạy có tải nền.}\label{tab:core-results}',
              r'\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}P{33mm}rrrYr@{}}\toprule',
-             r'\textbf{Mô hình} & \textbf{Tham số} & \textbf{\shortstack{Số hạt\\giống}} & \textbf{\shortstack{RMSE\\huấn luyện}} & \textbf{\shortstack{RMSE kiểm tra\\$\pm$ độ lệch chuẩn}} & \textbf{Giây}\\\midrule']
+             r'\textbf{Mô hình} & \textbf{Tham số} & \textbf{Số seed} & \textbf{\shortstack{RMSE\\huấn luyện}} & \textbf{\shortstack{RMSE kiểm tra\\$\pm$ độ lệch chuẩn}} & \textbf{Giây}\\\midrule']
     for model in ('KAN', 'MLP'):
         p = focal[model]
         name = r'KAN $[2,1,1]$, $G=10$' if model == 'KAN' else r'MLP SiLU $[2,11,1]$'

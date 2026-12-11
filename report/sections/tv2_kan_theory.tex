@@ -35,7 +35,7 @@ Ký hiệu
 \(\phi_{\ell,j,i}:\mathbb{R}\to\mathbb{R}\) & Hàm một biến trên cạnh từ nút \(i\) ở tầng \(\ell\) đến nút \(j\) ở tầng \(\ell+1\). \\
 \(\Phi_\ell:\mathbb{R}^{n_\ell}\to\mathbb{R}^{n_{\ell+1}}\) & Ánh xạ của toàn bộ lớp KAN thứ \(\ell\). \\
 \(G\), \(k\) & Số khoảng của lưới cơ bản và bậc đa thức spline; \(k=3\) tương ứng spline bậc ba. \\
-\(t_r\), \(B_{r,k}\), \(c_r\) & Knot, hàm cơ sở B-spline bậc \(k\) và hệ số của cơ sở đó. \\
+\(t_r\), \(B_{r,k}\), \(c_r\) & Knot (điểm nút của spline), hàm cơ sở B-spline bậc \(k\) và hệ số của cơ sở đó. \\
 \(w_b\), \(w_s\) & Hệ số điều chỉnh nhánh cơ sở và nhánh spline của một cạnh. \\
 \(B\), \(E\) & Kích thước batch và tổng số cạnh, \(E=\sum_{\ell=0}^{L-1}n_\ell n_{\ell+1}\). \\
 \(\theta\), \(P\) & Tập tham số mô hình và tổng số phần tử tham số được huấn luyện. \\
@@ -153,7 +153,7 @@ Nhánh SiLU cung cấp một phép biến đổi trơn có sẵn. Khi spline đ�
 
 SiLU là một lựa chọn kỹ thuật giúp tối ưu hóa, không phải điều kiện toán học bắt buộc để định nghĩa KAN. Nếu bỏ nhánh này, mạng vẫn có thể biểu diễn và học thông qua spline; tuy nhiên, tín hiệu và gradient ban đầu sẽ phụ thuộc hoàn toàn vào spline, cách khởi tạo và miền knot. Không thể kết luận rằng mô hình chắc chắn không học được chỉ vì không có SiLU.
 
-\subsection{Cơ sở B-spline, bậc và giá đỡ cục bộ}\label{cux1a1-sux1edf-b-spline-bux1eadc-vuxe0-giuxe1-ux111ux1ee1-cux1ee5c-bux1ed9}
+\subsection{Hàm cơ sở B-spline, bậc đa thức và miền hỗ trợ cục bộ}\label{cux1a1-sux1edf-b-spline-bux1eadc-vuxe0-giuxe1-ux111ux1ee1-cux1ee5c-bux1ed9}
 
 Spline là hàm đa thức từng đoạn được ghép tại các knot. Với vector knot không giảm \(\tau_0,\ldots,\tau_{M-1}\), cơ sở bậc không được định nghĩa bởi
 
@@ -173,7 +173,7 @@ B_{r,k}(x)=
 +\frac{\tau_{r+k+1}-x}{\tau_{r+k+1}-\tau_{r+1}}B_{r+1,k-1}(x).
 \]
 
-Quy ước một hạng có mẫu số bằng không đóng góp bằng không. Mỗi \(B_{r,k}\) chỉ khác không trong khoảng \([\tau_r,\tau_{r+k+1}]\), thể hiện giá đỡ cục bộ. Vì vậy, khi giữ knot cố định, thay đổi một hệ số \(c_r\) chỉ thay đổi spline trên vùng mà cơ sở tương ứng hoạt động. Điều này không có nghĩa toàn mạng chỉ bị ảnh hưởng cục bộ: thay đổi tín hiệu ở một lớp vẫn có thể lan truyền qua các lớp sau.
+Nếu mẫu số của một số hạng bằng 0, số hạng đó được quy ước bằng 0. Mỗi \(B_{r,k}\) chỉ khác không trong khoảng \([\tau_r,\tau_{r+k+1}]\), thể hiện miền hỗ trợ cục bộ. Vì vậy, khi giữ knot cố định, thay đổi một hệ số \(c_r\) chỉ thay đổi spline trên vùng mà cơ sở tương ứng hoạt động. Điều này không có nghĩa toàn mạng chỉ bị ảnh hưởng cục bộ: thay đổi tín hiệu ở một lớp vẫn có thể lan truyền qua các lớp sau.
 
 Với \(k=3\), spline là đa thức bậc ba trên từng khoảng; tại knot đơn bên trong, spline bậc ba có độ liên tục \(C^2\). Tăng \(k\) thay đổi bậc đa thức và độ trơn có thể đạt được. Tăng \(G\) chia miền thành nhiều khoảng hơn để điều chỉnh hình dạng chi tiết hơn mà vẫn giữ nguyên bậc. Vì vậy, \(G\) và \(k\) là hai khái niệm khác nhau.
 
@@ -185,7 +185,7 @@ Xét miền một biến \([a,b]\) có lưới cơ bản \(t_0=a<t_1<\cdots<t_G=
 t_{-k},\ldots,t_{-1},t_0,\ldots,t_G,t_{G+1},\ldots,t_{G+k}.
 \]
 
-Vector mở rộng có \(G+1+2k\) knot. Số hàm cơ sở bậc \(k\), cũng là số hệ số spline trên mỗi cạnh theo quy ước này, là
+Vector knot mở rộng có \(G+1+2k\) knot. Số hàm cơ sở bậc \(k\), cũng là số hệ số spline trên mỗi cạnh theo quy ước này, là
 
 \[
 (G+1+2k)-k-1=G+k.
@@ -201,11 +201,11 @@ Ví dụ, \(G=5,k=3\) tương ứng 6 điểm lưới cơ bản, 12 knot sau m�
 
 Tăng \(G\) làm tăng số hệ số và năng lực biểu diễn chi tiết của các hàm cạnh, đồng thời tăng số lượng tự do cần ước lượng. Sai số kiểm tra có thể giảm hoặc tăng tùy dữ liệu và quá trình học; chỉ riêng việc tăng số khoảng không đủ để kết luận mô hình đã overfit.
 
-\subsection{Khởi tạo và thích nghi miền lưới}\label{khux1edfi-tux1ea1o-vuxe0-thuxedch-nghi-miux1ec1n-lux1b0ux1edbi}
+\subsection{Khởi tạo và điều chỉnh lưới theo dữ liệu}\label{khux1edfi-tux1ea1o-vuxe0-thuxedch-nghi-miux1ec1n-lux1b0ux1edbi}
 
 Trong phần Implementation details ở Mục 2.2, tác giả mô tả khởi tạo \(w_s=1\), spline gần bằng không và \(w_b\) theo nguyên tắc Xavier \cite{liu2025kan}. Mục đích là bắt đầu với một phép biến đổi có độ lớn được kiểm soát thay vì các hàm cạnh có biên độ quá lớn. Độ lớn khởi tạo của spline nhỏ không đồng nghĩa toàn bộ hàm cạnh bằng không, vì còn nhánh cơ sở.
 
-Miền đầu vào của một cạnh ở tầng sâu là miền giá trị của đặc trưng do tầng trước tạo ra; miền này có thể khác miền dữ liệu ban đầu và thay đổi trong quá trình học. Bài báo cập nhật lưới dựa trên phân bố activation để thích nghi với sự thay đổi đó. Cần phân biệt thao tác thay đổi vị trí knot khi giữ nguyên số khoảng với \emph{grid extension}, tức tăng số khoảng và chuyển biểu diễn spline sang lưới mới. Quy trình chuyển hệ số và lịch huấn luyện thuộc Chương 3.
+Miền đầu vào của một cạnh ở tầng sâu là miền giá trị của đặc trưng do tầng trước tạo ra; miền này có thể khác miền dữ liệu ban đầu và thay đổi trong quá trình học. Bài báo cập nhật lưới dựa trên phân bố giá trị kích hoạt để thích nghi với sự thay đổi đó. Cần phân biệt thao tác thay đổi vị trí knot khi giữ nguyên số khoảng với \emph{grid extension}, tức tăng số khoảng và chuyển biểu diễn spline sang lưới mới. Quy trình chuyển hệ số và lịch huấn luyện thuộc Chương 3.
 
 Khởi tạo trong thư viện \texttt{pykan} 0.2.8 có khác biệt so với mô tả của bài báo, đặc biệt ở cách fit nhiễu để tạo hệ số spline và chuẩn hóa biên độ theo số đầu vào~\cite{pykan028}. Phần thực thi và thiết lập của nhóm được đối chiếu tại Mục~\ref{sec:tv2-implementation}.
 
@@ -233,7 +233,7 @@ Tuy nhiên, định lý biểu diễn không bảo đảm các hàm một biến
 f=\Phi_{L-1}\circ\cdots\circ\Phi_0,
 \]
 
-trong đó mỗi hàm cạnh \(\phi_{\ell,j,i}\) có đạo hàm liên tục đến cấp \(k+1\) trên các miền activation liên quan. Khi đó, có thể chọn các hàm cạnh B-spline bậc \(k\) trên lưới cỡ \(G\), tạo thành các lớp \(\Phi_\ell^G\), sao cho với \(0\leq m\leq k\):
+trong đó mỗi hàm cạnh \(\phi_{\ell,j,i}\) có đạo hàm liên tục đến cấp \(k+1\) trên các miền giá trị kích hoạt liên quan. Khi đó, có thể chọn các hàm cạnh B-spline bậc \(k\) trên lưới gồm \(G\) khoảng, tạo thành các lớp \(\Phi_\ell^G\), sao cho với \(0\leq m\leq k\):
 
 \[
 \left\|f-(\Phi_{L-1}^{G}\circ\cdots\circ\Phi_0^{G})\right\|_{C^m}
@@ -246,7 +246,7 @@ Hằng số \(C\) phụ thuộc vào \(f\) và biểu diễn KAN đang xét như
 \|g\|_{C^m}=\max_{|\beta|\leq m}\sup_{\mathbf{x}\in[0,1]^d}|D^\beta g(\mathbf{x})|,
 \]
 
-với \(\beta=(\beta_1,\ldots,\beta_d)\) là đa chỉ số, \(|\beta|=\sum_i\beta_i\) và \(D^\beta\) là đạo hàm riêng tương ứng. Khi \(m=0\), đây là sai số tuyệt đối lớn nhất trên miền. Báo cáo dẫn lại chặn xấp xỉ và ký hiệu chuẩn \(C^m\) theo Định lý 2.1 của Liu và cộng sự~\cite{liu2025kan}. Trong phần liên hệ thực nghiệm, nhóm chỉ sử dụng trường hợp \(m=0\), tương ứng chuẩn sai số đều.
+với \(\beta=(\beta_1,\ldots,\beta_d)\) là đa chỉ số, \(|\beta|=\sum_i\beta_i\) và \(D^\beta\) là đạo hàm riêng tương ứng. Khi \(m=0\), đây là sai số tuyệt đối lớn nhất trên miền. Báo cáo dẫn lại cận trên của sai số xấp xỉ và ký hiệu chuẩn \(C^m\) theo Định lý 2.1 của Liu và cộng sự~\cite{liu2025kan}. Trong phần liên hệ thực nghiệm, nhóm chỉ sử dụng trường hợp \(m=0\), tương ứng chuẩn sai số đều.
 
 Với spline bậc ba, trường hợp \(k=3,m=0\) cho
 
@@ -255,7 +255,7 @@ Với spline bậc ba, trường hợp \(k=3,m=0\) cho
 \qquad f_G=\Phi_{L-1}^{G}\circ\cdots\circ\Phi_0^{G}.
 \]
 
-Điều này mô tả tốc độ giảm của một chặn sai số xấp xỉ khi lưới được làm mịn, dưới các giả định đã nêu. Nó không khẳng định mọi mô hình KAN bậc ba đều đạt đúng tốc độ đó sau huấn luyện. Định lý được phát biểu trên \([0,1]^d\); miền hữu hạn \([-1,1]^d\) có thể liên hệ bằng phép đổi biến affine \(u_i=(x_i+1)/2\). Phép đổi biến này giải thích mối liên hệ giữa hai miền trong phân tích lý thuyết.
+Điều này mô tả tốc độ giảm của một cận trên của sai số xấp xỉ khi lưới được làm mịn, dưới các giả định đã nêu. Nó không khẳng định mọi mô hình KAN bậc ba đều đạt đúng tốc độ đó sau huấn luyện. Định lý được phát biểu trên \([0,1]^d\); miền hữu hạn \([-1,1]^d\) có thể liên hệ bằng phép đổi biến affine \(u_i=(x_i+1)/2\). Phép đổi biến này giải thích mối liên hệ giữa hai miền trong phân tích lý thuyết.
 
 \subsubsection*{Trực giác và phác thảo chứng minh}
 
@@ -271,15 +271,15 @@ Cần phân biệt ba câu hỏi có vai trò khác nhau.
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Tồn tại xấp xỉ tốt:} Trong lớp mô hình đang xét, có bộ tham số biểu diễn hàm gần mục tiêu đến mức nào? Định lý 2.1 trả lời câu hỏi này khi giả định biểu diễn trơn được thỏa mãn.
+  \textbf{Sự tồn tại của nghiệm xấp xỉ tốt:} Trong lớp mô hình đang xét, có bộ tham số biểu diễn hàm gần mục tiêu đến mức nào? Định lý 2.1 trả lời câu hỏi này khi giả định biểu diễn trơn được thỏa mãn.
 \item
   \textbf{Khả năng tối ưu:} Với khởi tạo, optimizer và ngân sách cụ thể, thuật toán có tìm được bộ tham số tốt đó hay không? Định lý không bảo đảm LBFGS hay một thuật toán học bất kỳ sẽ tìm được nghiệm này.
 \item
   \textbf{Khả năng tổng quát hóa:} Mô hình học từ số mẫu hữu hạn dự đoán trên dữ liệu chưa quan sát tốt đến đâu? Kết quả này còn phụ thuộc lấy mẫu, nhiễu, cấu hình, regularization và quá trình chọn mô hình.
 \end{enumerate}
 
-Nếu một hàm xấp xỉ cụ thể đã thỏa \(\|f-f_G\|_\infty\leq\varepsilon\), thì RMSE của hàm đó trên bất kỳ tập điểm nào trong miền cũng không vượt quá \(\varepsilon\). Tuy nhiên, định lý chỉ khẳng định có thể chọn một xấp xỉ như vậy; nó không chứng minh mô hình mà nhóm huấn luyện chính là xấp xỉ đó. Do đó không được đồng nhất chặn \(G^{-4}\) với một bảo đảm về test RMSE.
+Nếu một hàm xấp xỉ cụ thể đã thỏa \(\|f-f_G\|_\infty\leq\varepsilon\), thì RMSE của hàm đó trên bất kỳ tập điểm nào trong miền cũng không vượt quá \(\varepsilon\). Tuy nhiên, định lý chỉ khẳng định có thể chọn một xấp xỉ như vậy; nó không chứng minh mô hình mà nhóm huấn luyện chính là xấp xỉ đó. Do đó không được đồng nhất chặn \(G^{-4}\) với một bảo đảm về RMSE trên tập kiểm tra.
 
-Khi kiến trúc và \(k\) cố định, quy ước spline ở trên cho phần số tham số tăng tuyến tính theo \(G\). Điều này giải thích liên hệ giữa chặn theo lưới và nhận định scaling theo số tham số của tác giả. Việc đối chiếu dữ liệu thực nghiệm với xu hướng này phải dùng các cấu hình và kết quả thật ở Chương 4, đồng thời xét các thay đổi của lịch tối ưu. Lý thuyết này không chứng minh KAN luôn chính xác hơn hoặc chạy nhanh hơn MLP.
+Khi kiến trúc và \(k\) cố định, quy ước spline ở trên cho thấy số tham số tăng tuyến tính theo \(G\). Điều này giải thích liên hệ giữa cận sai số theo lưới và nhận định về tốc độ giảm sai số khi tăng số tham số của tác giả. Việc đối chiếu dữ liệu thực nghiệm với xu hướng này phải dùng các cấu hình và kết quả thật ở Chương 4, đồng thời xét các thay đổi của lịch tối ưu. Lý thuyết này không chứng minh KAN luôn chính xác hơn hoặc chạy nhanh hơn MLP.
 
-Cấu hình dữ liệu, lịch lưới và phạm vi số liệu chạy thử được tập hợp tại Mục~\ref{sec:tv2-evidence}. Việc đánh giá ở Chương~\ref{ch:experiments} cần phân biệt chặn xấp xỉ lý thuyết với sai số của mô hình được tối ưu từ dữ liệu hữu hạn.
+Cấu hình dữ liệu, lịch lưới và phạm vi số liệu chạy thử được tập hợp tại Mục~\ref{sec:tv2-evidence}. Việc đánh giá ở Chương~\ref{ch:experiments} cần phân biệt cận trên của sai số xấp xỉ lý thuyết với sai số của mô hình được tối ưu từ dữ liệu hữu hạn.
