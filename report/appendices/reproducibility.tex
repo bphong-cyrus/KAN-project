@@ -19,7 +19,7 @@ Mã dựng video & \codepath{Manim/README.md} ghi lệnh render và yêu cầu m
 \href{\VideoURL}{Video YouTube} dài 7 phút 20 giây, có phụ đề tiếng Việt. Tệp \codepath{url.txt} lưu liên kết video cho gói nộp.
 
 \section{Chạy lại panel từ checkout sạch}\label{sec:tv1-reproduction-audit}
-Lượt chạy ngày 06/12/2026 của \MemberOne{} khớp 75 checkpoint và 55 nhóm thống kê ngoài thời gian. Lượt này mất 20 phút 44 giây trên CPU Intel Core i5-12450HX, so với 28 phút 41 giây của lần chạy gốc trên i3-1215U. Chi tiết ở \codepath{results/verification/tv1_comparison.csv}.
+Lượt chạy lại của nhóm ngày 06/12/2026 khớp 75 checkpoint và 55 nhóm thống kê ngoài thời gian. Lượt này mất 20 phút 44 giây trên CPU Intel Core i5-12450HX, so với 28 phút 41 giây của lần chạy gốc trên i3-1215U. Chi tiết ở \codepath{results/verification/tv1_comparison.csv}.
 
 Trên Windows và Linux, Git giữ dấu xuống dòng LF cho CSV, nên checksum không phụ thuộc thiết lập checkout. Các tensor khóa cho ba hạt giống khớp toàn bộ dấu vân tay đã ghi trong manifest gốc. Khi sinh lại trên Linux để kiểm tra, cả chín tensor đầu vào khớp từng byte nhưng chín tensor nhãn khác tới $1.78\cdot10^{-15}$. Lệnh chạy với dữ liệu đã khóa loại bỏ sai khác này trước khi tối ưu.
 
