@@ -1,12 +1,12 @@
 % TV1. Số liệu lấy từ đợt chạy lưu trong results/official/runs.csv.
 \chapter*{Tóm tắt}
 \phantomsection\addcontentsline{toc}{chapter}{Tóm tắt}
-Báo cáo nghiên cứu \emph{Kolmogorov--Arnold Networks} (KAN)~\cite{liu2025kan} cho bài toán xấp xỉ hàm nhiều biến. KAN học hàm phi tuyến một biến trên từng cạnh bằng B-spline và một nhánh cơ sở SiLU. Báo cáo trình bày kiến trúc, điều kiện của định lý xấp xỉ, cách mở rộng lưới và các thành phần tương ứng trong mã nguồn.
+Báo cáo này tìm hiểu kiến trúc \emph{Kolmogorov--Arnold Networks} (KAN)~\cite{liu2025kan} trong bài toán xấp xỉ hàm nhiều biến. Khác với mạng nơ-ron truyền thẳng truyền thống, KAN đặt các hàm phi tuyến một biến học được lên từng cạnh thông qua tổ hợp giữa B-spline và một nhánh cơ sở SiLU. Nội dung báo cáo hệ thống hóa cấu trúc mạng, các điều kiện của định lý xấp xỉ, cơ chế mở rộng lưới cũng như đối chiếu trực tiếp với phần cài đặt trong mã nguồn.
 
-Nhóm tái lập một panel của Hình~3.1 với hàm $f(x,y)=\exp(\sin(\pi x)+y^2)$ trên miền $[-1,1]^2$. Thực nghiệm so sánh KAN $[2,1,1]$ dùng spline bậc ba với mười cấu hình MLP từ 25 đến 2241 tham số. Trong mỗi seed, hai mô hình dùng chung tập dữ liệu ở độ chính xác kép và được đánh giá tại các mốc có cùng ngân sách LBFGS.
+Về mặt thực nghiệm, nhóm tái lập một trường hợp thử nghiệm trong Hình~3.1 của bài báo gốc với hàm mục tiêu $f(x,y)=\exp(\sin(\pi x)+y^2)$ trên miền $[-1,1]^2$. Thí nghiệm đối chứng giữa KAN $[2,1,1]$ sử dụng spline bậc ba và mười cấu hình MLP có số tham số trải từ 25 đến 2241. Ở mỗi seed, cả hai họ mô hình được huấn luyện trên cùng một bộ dữ liệu ở độ chính xác kép và được đánh giá tại các mốc có cùng số bước tối ưu LBFGS.
 
-Tại mốc 600 lần gọi optimizer, KAN với $G=10$ và MLP SiLU $[2,11,1]$ cùng có 45 tham số. Qua ba seed, RMSE kiểm tra trung bình $\pm$ độ lệch chuẩn mẫu là $0.3615\pm0.3084$ với KAN và $0.02560\pm0.00454$ với MLP. Thời gian tích lũy trung bình ghi nhận trên CPU lần lượt là 90.1 và 70.5 giây trong điều kiện có tải nền. MLP có sai số trung bình thấp hơn ở cặp đối chứng này. KAN có sai số thấp hơn tại seed~44, cho thấy kết quả của cặp đối chứng thay đổi đáng kể theo seed.
+Tại mốc 600 bước LBFGS, cấu hình KAN với $G=10$ và MLP SiLU $[2,11,1]$ cùng sở hữu 45 tham số. Tính trung bình qua ba seed, RMSE kiểm tra (trung bình $\pm$ độ lệch chuẩn mẫu) đạt $0.3615\pm0.3084$ đối với KAN và $0.02560\pm0.00454$ đối với MLP, với thời gian chạy tích lũy trung bình trên CPU lần lượt là 90,1 và 70,5 giây trong điều kiện máy có tải nền. Dù MLP cho sai số trung bình thấp hơn ở cặp đối chứng này, KAN lại vượt trội tại seed~44, cho thấy hiệu năng của cặp mô hình phụ thuộc rõ rệt vào cách chia dữ liệu và khởi tạo theo seed.
 
-\noindent\textbf{Từ khóa:} KAN, MLP, B-spline, grid extension, tái lập thực nghiệm.
+\noindent\textbf{Từ khóa:} KAN, MLP, B-spline, mở rộng lưới, tái lập thực nghiệm.
 
 \input{frontmatter/project_info}
