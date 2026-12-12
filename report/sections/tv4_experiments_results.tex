@@ -159,45 +159,45 @@ Thời gian KAN seed 42 tích lũy từ 61,51 giây ở $G=3$ lên 343,11 giây 
 \section{Đối chiếu tác giả và phân tích sai khác}
 \input{tables/paper_rmse}
 
-Nhóm ước lượng các giá trị trong Bảng~\ref{tab:paper-comparison} bằng cách đọc tâm điểm trên đồ thị vector thang logarit. Độ lệch tương đối dùng giá trị trước khi làm tròn,
+Nhóm ước lượng các giá trị trong Bảng~\ref{tab:paper-comparison} bằng cách đọc tâm điểm trên đồ thị vector thang logarit, đồng thời tính độ lệch tương đối từ giá trị trước khi làm tròn:
 \[
 \Delta_{\mathrm{rel}}=\frac{\RMSE_{\text{nhóm}}-\RMSE_{\text{bài}}}{\RMSE_{\text{bài}}}.
 \]
-Nhật ký tọa độ nằm ở \codepath{results/verification/figure31.md}. Các điểm KAN được ghép theo thứ tự lịch lưới của tác giả. Số tham số đọc trên trục tương ứng $3G$, còn nhóm đếm $3(G+5)$. Điểm MLP của tác giả nằm trên đường hai lớp, còn nhóm dùng $[2,11,1]$ SiLU. Hai điểm MLP khác ngân sách và số tham số.
+Chi tiết tọa độ trích xuất được ghi trong \codepath{results/verification/figure31.md}. Các điểm KAN được ghép theo đúng thứ tự lịch lưới của tác giả; lưu ý rằng số tham số trên trục hoành của bài báo tương ứng $3G$, trong khi cách đếm của nhóm tính cả các tham số nhánh nền nên bằng $3(G+5)$. Đối với MLP, giá trị tham chiếu của tác giả nằm trên đường cong của mạng hai lớp, còn đối chứng của nhóm sử dụng kiến trúc $[2,11,1]$ với hàm kích hoạt SiLU ở ngân sách bước tối ưu và số tham số khác biệt.
 
 \paragraph{Bằng chứng và giả thuyết.}
-Đối chứng ở Mục~\ref{sec:bonus-grid-update} đo tác động của cập nhật vị trí knot khi giữ bộ tối ưu, lịch và dữ liệu của nhóm. Sai số giảm ở hai trong ba seed nhưng tăng ở seed 42. Vì thế việc bật cập nhật lưới vẫn để lại chênh lệch lớn với kết quả của tác giả. Những khác biệt còn lại giữa hai bộ kết quả gồm bộ tối ưu, cách chia tập, ngân sách và môi trường tính toán. Bảng~\ref{tab:paper-comparison} cho thấy mức chênh lệch quan sát được, còn từng nguyên nhân cần phép đối chứng riêng.
+Phép đối chứng ở Mục~\ref{sec:bonus-grid-update} tách riêng tác động của việc cập nhật vị trí knot khi giữ cố định bộ tối ưu, lịch lưới và tập dữ liệu của nhóm. Kết quả cho thấy sai số giảm ở hai trong ba seed nhưng lại tăng ở seed 42, do đó riêng việc bật cập nhật vị trí knot vẫn chưa lý giải được khoảng cách lớn so với số liệu bài báo. Những khác biệt còn lại giữa hai quy trình — gồm biến thể bộ tối ưu, cách chia dữ liệu, tổng ngân sách bước chạy và môi trường tính toán — đòi hỏi các phép thử kiểm soát riêng biệt hơn mới xác định được mức đóng góp của từng yếu tố bên cạnh chênh lệch tổng thể ở Bảng~\ref{tab:paper-comparison}.
 
 \paragraph{Đối chứng thu nhỏ với mã của tác giả.}
-Cùng bộ dữ liệu seed 42, khởi tạo 42, kiến trúc $[2,1,1]$ và lịch $G=3,5,10$ qua 600 lần gọi LBFGS, \codepath{pykan.fit()} 0.2.8 cho RMSE kiểm tra $0.463031$. Runner nhóm đạt $0.539014$ khi tắt và $0.632000$ khi bật cập nhật knot. Nhóm dùng tập xác thực để ghi log trong \codepath{pykan.fit()} và đánh giá trên tập kiểm tra tại mốc đã định. So với runner nhóm, lời gọi này thay đồng thời bộ tối ưu LBFGS và cách thực hiện vòng lặp. Đây là đối chứng bổ sung ở một seed, với kết quả đầy đủ tại \codepath{results/verification/author_fit.json}.
+Khi giữ nguyên bộ dữ liệu seed 42, khởi tạo 42, kiến trúc $[2,1,1]$ và lịch lưới $G=3,5,10$ qua 600 bước LBFGS, hàm \codepath{pykan.fit()} của thư viện \codepath{pykan} 0.2.8 đạt RMSE kiểm tra $0.463031$, so với $0.539014$ khi tắt và $0.632000$ khi bật cập nhật vị trí knot trên chương trình thực nghiệm của nhóm. Trong phép kiểm tra này, tập xác thực chỉ dùng để ghi nhận nhật ký bên trong \codepath{pykan.fit()} còn tập kiểm tra được đánh giá tại các mốc đã định. Vì lời gọi trực tiếp vào \codepath{pykan.fit()} thay đổi đồng thời cả bộ tối ưu LBFGS lẫn cách tổ chức vòng lặp huấn luyện, đây là một đối chứng bổ sung trên một seed với dữ liệu lưu đầy đủ tại \codepath{results/verification/author_fit.json}.
 
 \paragraph{Liên hệ mục tiêu tối ưu với mục tiêu đánh giá.}
-Chương trình tối ưu MSE trên tập huấn luyện; lấy căn là biến đổi đơn điệu nên tối thiểu hóa MSE tương đương tối thiểu hóa RMSE trên cùng tập. Điều đó không trực tiếp tối ưu RMSE kiểm tra, độ ổn định giữa các cách chia dữ liệu hoặc chi phí thời gian. Kết quả $G=50$ cho thấy cần xét khoảng cách huấn luyện--kiểm tra thay vì chỉ nhìn hàm mất mát tối ưu. Dữ liệu được lấy mẫu từ phân phối đều, không có nhiễu và có cấu trúc đã biết cũng chưa đại diện cho dữ liệu thực có tương quan, ngoại lai hay dịch chuyển phân phối.
+Quá trình huấn luyện tối thiểu hóa MSE trên tập huấn luyện; do phép lấy căn bậc hai là biến đổi đơn điệu nên việc giảm MSE tương đương với giảm RMSE trên cùng tập đó, nhưng không trực tiếp bảo đảm RMSE kiểm tra thấp, độ ổn định qua các seed hay thời gian chạy ngắn. Biến động bất lợi tại $G=50$ cho thấy cần theo dõi khoảng cách giữa sai số huấn luyện và sai số kiểm tra thay vì chỉ nhìn vào hàm mất mát tối ưu. Bên cạnh đó, dữ liệu tổng hợp lấy mẫu đều, không nhiễu và có cấu trúc giải tích biết trước cũng chưa đại diện cho các bài toán thực tế có tương quan phức tạp, ngoại lai hay dịch chuyển phân phối.
 
-Nhóm đánh giá hiệu quả thực tiễn trong phạm vi đã chạy: KAN có khả năng đạt sai số thấp với ít tham số ở một seed, nhưng độ ổn định của cấu hình hiện tại chưa tốt bằng MLP trọng tâm. Kết quả chính thức và phép thử cập nhật knot ở mục tiếp theo đều báo sai số, biến thiên qua seed và chi phí của từng thiết lập.
+Xét trong phạm vi đã khảo sát, KAN cho thấy khả năng đạt sai số rất thấp với ít tham số ở một số seed thuận lợi, song độ ổn định của cấu hình hiện tại vẫn kém hơn mô hình MLP đối chứng. Phần tiếp theo trình bày chi tiết thực nghiệm bổ sung về cơ chế cập nhật vị trí knot kèm sai số, độ biến thiên qua các seed và chi phí tính toán tương ứng.
 
 \section{Thực nghiệm bổ sung về cập nhật vị trí knot}
 \label{sec:bonus-grid-update}
-Nhóm kiểm tra trực tiếp một khác biệt giữa bộ thí nghiệm chính và cách huấn luyện của pykan. Trong mỗi seed 42, 43 và 44, hai nhánh KAN dùng cùng cách chia dữ liệu, khởi tạo, kiến trúc $[2,1,1]$, B-spline bậc ba và lịch $G=3,5,10$ với 200 lần gọi PyTorch LBFGS mỗi mức. Hai nhánh đều chuyển hệ số khi tăng số khoảng lưới. Cấu hình có cập nhật gọi \codepath{update_grid_from_samples} trên toàn bộ tập huấn luyện trước các bước có chỉ số $0,5,\ldots,45$ ở mỗi mức, theo lịch mặc định của pykan 0.2.8. Cấu hình không cập nhật giữ vị trí knot cố định trong mỗi mức. Quá trình tối ưu dùng cùng \codepath{strong_wolfe} và \codepath{max_iter=20}. Nhóm chạy lại MLP SiLU 45 tham số trên cùng cách chia dữ liệu để làm mốc đối chiếu.
+Nhóm thực hiện một cặp đối chứng trực tiếp nhằm tách riêng điểm khác biệt về cơ chế cập nhật lưới giữa thí nghiệm chính và quy trình mặc định của \codepath{pykan}. Trên từng seed 42, 43 và 44, hai nhánh KAN cùng sử dụng chung cách chia dữ liệu, điểm khởi tạo, kiến trúc $[2,1,1]$, B-spline bậc ba và lịch lưới $G=3,5,10$ với 200 bước PyTorch LBFGS cho mỗi mức, đồng thời đều thực hiện chuyển hệ số khi tăng số khoảng lưới. Nhánh bật cập nhật gọi \codepath{update_grid_from_samples} trên toàn bộ tập huấn luyện ngay trước các bước có chỉ số $0,5,\ldots,45$ ở từng mức lưới theo lịch mặc định của \codepath{pykan} 0.2.8, còn nhánh tắt cập nhật giữ nguyên vị trí knot trong suốt mỗi giai đoạn. Cả hai đều dùng \codepath{strong_wolfe} với \codepath{max_iter=20}, và cấu hình MLP SiLU 45 tham số được chạy lại trên cùng cách chia dữ liệu để làm mốc đối chiếu.
 
-Các lượt chạy dùng một luồng CPU, số thực 64 bit và chế độ tính toán tất định. Tập kiểm tra chỉ được đánh giá ở mốc 200, 400 và 600 sau bước tối ưu. Thời gian thực và thời gian CPU của tiến trình đều tính từ khởi tạo bộ tối ưu, cập nhật knot, chuyển lưới, các bước huấn luyện và đánh giá huấn luyện/xác thực. Việc ghi tệp và đánh giá trên tập kiểm tra nằm ngoài khoảng đo. Thời gian CPU giúp giảm ảnh hưởng của thời gian chờ do tiến trình khác, còn mỗi tổ hợp seed và phương pháp chỉ chạy một lần. Nhật ký từng mốc và cấu hình nằm trong \codepath{results/bonus_grid_update/}.
+Tất cả các lượt chạy được thực hiện trên một luồng CPU ở độ chính xác \codepath{float64} và chế độ tính toán tất định, trong đó tập kiểm tra chỉ được đánh giá sau các bước thứ 200, 400 và 600. Cả thời gian thực lẫn thời gian CPU của tiến trình đều bao gồm khâu khởi tạo bộ tối ưu, cập nhật vị trí knot, chuyển lưới, các bước tối ưu và đánh giá trên tập huấn luyện/xác thực, nhưng loại trừ việc ghi tệp và đánh giá tập kiểm tra. Việc ghi nhận thêm thời gian CPU giúp giảm ảnh hưởng từ thời gian chờ do tiến trình nền, với mỗi tổ hợp seed và phương pháp được đo một lần; toàn bộ nhật ký được lưu trong \codepath{results/bonus_grid_update/}.
 
 \input{tables/bonus_grid_update}
 
-\medskip
-\noindent\textbf{Ảnh hưởng lên sai số.}\ Tại mốc 600, RMSE giảm ở seed 43 và 44. Riêng seed 44 giảm khoảng 15,5 lần, xuống $0.000352$. Mức tăng từ $0.539014$ lên $0.632000$ ở seed 42 lớn hơn tổng hai mức giảm, khiến RMSE trung bình tăng $4,7\%$ và cao hơn MLP khoảng 14,8 lần. KAN không cập nhật và MLP khớp CSV chính thức trên cả ba tập tại mọi mốc khảo sát.
+\paragraph{Ảnh hưởng lên sai số.}
+Tại mốc 600, việc cập nhật vị trí knot giúp giảm RMSE kiểm tra ở cả seed 43 và 44, đặc biệt seed 44 giảm khoảng 15,5 lần xuống còn $0.000352$. Tuy nhiên, mức tăng từ $0.539014$ lên $0.632000$ tại seed 42 lớn hơn tổng phần cải thiện ở hai seed còn lại, làm RMSE trung bình tăng $4{,}7\%$ và vẫn cao hơn MLP đối chứng khoảng 14,8 lần. Ngoài ra, nhánh KAN tắt cập nhật và nhánh MLP trong phép thử này đều trùng khớp với tệp CSV chính thức trên cả ba tập dữ liệu tại mọi mốc khảo sát.
 
 \paragraph{Ảnh hưởng lên chi phí.}
-Thời gian CPU của KAN khi tắt và bật lần lượt bằng 1,43 và 1,80 lần MLP. Thời gian thực trung bình tương ứng là 128,8 và 161,8 giây, so với 90,8 giây của MLP. Mỗi tổ hợp chỉ có một lượt đo.
+Xét về chi phí tính toán, thời gian CPU của KAN khi tắt và bật cập nhật vị trí knot lần lượt gấp 1,43 và 1,80 lần so với MLP, tương ứng thời gian thực trung bình là 128,8 giây và 161,8 giây so với 90,8 giây của MLP trên cùng cấu hình một luồng (mỗi tổ hợp đo một lượt).
 
 \paragraph{Phạm vi giải thích.}
-Lịch cập nhật được thử vẫn cho sai số cao ở seed 42 và 43. Ảnh hưởng của lịch tới $G=1000$ còn cần kiểm tra với cùng dữ liệu và bộ tối ưu.
+Ngay cả với lịch cập nhật vị trí knot mặc định, sai số ở seed 42 và 43 vẫn ở mức cao; bên cạnh đó, tác động của lịch cập nhật này nếu tiếp tục mở rộng tới $G=1000$ trên cùng dữ liệu và bộ tối ưu vẫn chưa được kiểm nghiệm trong đợt chạy này.
 
 \subsection{Tách thay đổi khởi tạo và cách chia dữ liệu}\label{sec:seed-controls}
-Mỗi cặp bật/tắt dùng cùng dữ liệu, khởi tạo, kiến trúc $[2,1,1]$ và $G=3,5,10$ với 200 bước mỗi mức. So với cặp gốc $(42,42)$, phép thử lần lượt đổi khởi tạo sang 45 hoặc cách chia sang 46. Bảng~\ref{tab:seed-controls} ghi mốc 600 bước; nhật ký ở \codepath{results/seed_controls/}.
+Để tách riêng độ nhạy theo cách chia dữ liệu khỏi độ nhạy theo điểm khởi tạo tham số, mỗi cặp bật/tắt cập nhật knot trong phép thử bổ sung này tiếp tục giữ cố định kiến trúc $[2,1,1]$ và lịch $G=3,5,10$ (200 bước mỗi mức), nhưng thay đổi từng yếu tố so với cặp gốc $(42,42)$: lần lượt đổi seed khởi tạo sang 45 hoặc đổi seed chia dữ liệu sang 46. Bảng~\ref{tab:seed-controls} tổng hợp kết quả tại mốc 600 bước, với nhật ký lưu tại \codepath{results/seed_controls/}.
 
 \begin{table}[!htbp]\centering\footnotesize
-\caption{RMSE kiểm tra, giây CPU và số lần gọi closure theo cặp. $\Delta=\RMSE_{\text{bật}}-\RMSE_{\text{tắt}}$.}
+\caption{RMSE kiểm tra, thời gian CPU (giây) và số lần gọi closure theo từng cặp seed chia dữ liệu / khởi tạo, với $\Delta=\RMSE_{\text{bật}}-\RMSE_{\text{tắt}}$.}
 \label{tab:seed-controls}
 \begin{tabular}{@{}lrrrrr@{}}\toprule
 \textbf{Chia / khởi tạo} & \textbf{RMSE tắt} & \textbf{RMSE bật} & $\Delta$ & \textbf{CPU tắt / bật} & \textbf{Closure tắt / bật}\\\midrule
@@ -207,4 +207,4 @@ Mỗi cặp bật/tắt dùng cùng dữ liệu, khởi tạo, kiến trúc $[2,
 \end{tabular}
 \end{table}
 
-Đổi khởi tạo làm RMSE giảm mạnh ở cả hai nhánh. Đổi cách chia làm RMSE của cấu hình không cập nhật giảm ít hơn. Với cách chia này, bật cập nhật làm RMSE giảm, trong khi ở cặp gốc RMSE tăng. Mỗi yếu tố có một mức thay thế, nên các chênh lệch chỉ mô tả những cặp đã chạy.
+Việc đổi seed khởi tạo sang 45 làm RMSE giảm mạnh ở cả hai nhánh xuống dưới $10^{-3}$, trong khi đổi cách chia dữ liệu sang 46 chỉ giúp nhánh tắt cập nhật giảm nhẹ sai số. Đáng chú ý, trên cách chia dữ liệu mới này thì bật cập nhật knot lại cải thiện RMSE, trái ngược với xu hướng tăng sai số ở cặp gốc $(42,42)$. Vì mỗi yếu tố mới chỉ thử nghiệm thêm một giá trị thay thế, các kết quả trên chủ yếu minh họa mức độ nhạy cảm rõ rệt theo từng tổ hợp cụ thể thay vì cho phép suy rộng cho toàn bộ không gian seed.
