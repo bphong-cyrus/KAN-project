@@ -4,35 +4,36 @@
 \label{ch:evaluation}
 \owner{TV5 -- \MemberFive}{TV1--TV4}
 
-\section{Điểm mạnh và minh chứng}
+\section{Hai điểm mạnh có bằng chứng}
 
-\subsection{Hiệu quả sử dụng tham số trên hàm có cấu trúc hợp thành trơn}\label{sec:eval-param-efficiency}
+\subsection{Hiệu quả tham số trên hàm có cấu trúc hợp thành trơn}\label{sec:eval-param-efficiency}
 
-Định lý~2.1 cho cận trên của sai số xấp xỉ cỡ $CG^{-4}$ với spline bậc ba. Hằng số $C$ phụ thuộc biểu diễn và có thể phụ thuộc số chiều. Trên năm hàm có biểu diễn KAN trơn đã biết, tác giả ghi nhận sai số của KAN giảm gần theo $P^{-4}$ trong khi các MLP được thử giảm chậm hơn~\cite{liu2025kan,sharma2020neural}. Kết quả dựa trên kiến trúc được chọn phù hợp với hàm. Định lý bảo đảm sự tồn tại của biểu diễn xấp xỉ, còn quá trình tìm biểu diễn phụ thuộc vào tối ưu và dữ liệu.
+Định lý~2.1 cho chặn trên của sai số xấp xỉ cỡ $CG^{-4}$ khi dùng spline bậc ba. Hằng số $C$ phụ thuộc vào biểu diễn nên vẫn có thể phụ thuộc số chiều. Trên năm hàm đã biết có biểu diễn KAN trơn, tác giả cho thấy test RMSE của KAN giảm gần theo $P^{-4}$, trong khi các MLP được thử giảm chậm hơn~\cite{liu2025kan,sharma2020neural}. Cần lưu ý hai điều: kiến trúc KAN trong các thí nghiệm này được chọn khớp với cấu trúc của hàm, và định lý chỉ nói rằng biểu diễn tốt \emph{tồn tại}. Tìm được biểu diễn đó hay không còn tùy vào quá trình tối ưu và dữ liệu.
 
-Ở cặp 45 tham số, RMSE trên tập kiểm tra trung bình của KAN cao hơn MLP khoảng 14 lần. KAN đạt sai số thấp hơn ở seed 44. RMSE trên tập huấn luyện vẫn ở mức $0.45$--$0.50$ tại seed 42 và 43, gợi ý khó khăn đã xuất hiện khi khớp dữ liệu huấn luyện (Bảng~\ref{tab:core-results}, Hình~\ref{fig:seed-variability}).
+Thí nghiệm của nhóm chưa xác nhận được điểm mạnh này. Ở cặp 45 tham số, test RMSE trung bình của KAN cao hơn MLP khoảng 14 lần. KAN chỉ tốt hơn MLP ở seed 44. Ở seed 42 và 43, train RMSE vẫn còn khoảng $0.45$--$0.50$, nghĩa là mô hình đã khớp kém ngay trên tập train chứ không chỉ kém khi tổng quát hóa (Bảng~\ref{tab:core-results}, Hình~\ref{fig:seed-variability}). Phép thử ở Mục~\ref{sec:seed-controls} cho thấy chỉ cần đổi seed khởi tạo từ 42 sang 45, giữ nguyên split, test RMSE đã xuống dưới $10^{-3}$. Như vậy cùng một kiến trúc vẫn có thể đạt sai số rất thấp, nhưng kết quả phụ thuộc nhiều vào điểm khởi tạo.
 
 \subsection{Khả năng diễn giải}\label{sec:eval-interpretability}
 
-Mỗi hàm cạnh là hàm một biến và có thể vẽ trực tiếp. Tác giả kết hợp trực quan hóa với chính quy hóa để tăng tính thưa, cắt tỉa nút và tìm biểu thức giải tích. Trong bài toán lý thuyết nút của tác giả, quan sát độ lớn các hàm cạnh giúp chọn ba biến đầu vào. Mô hình huấn luyện lại trên ba biến đạt độ chính xác 78,2\%, so với 81,6\% khi dùng đủ 17 biến~\cite{liu2025kan}. Khả năng diễn giải phụ thuộc vào bài toán và lựa chọn của người dùng khi đơn giản hóa. Thí nghiệm nhóm tập trung vào sai số hồi quy và chưa kiểm tra hình dạng các hàm cạnh đã học.
+Mỗi hàm cạnh của KAN là một hàm một biến nên có thể vẽ ra và nhìn trực tiếp. Tác giả kết hợp việc trực quan hóa với sparsity regularization, pruning và symbolic regression để rút gọn mô hình. Trong bài toán lý thuyết nút, chỉ cần nhìn độ lớn các hàm cạnh, tác giả đã chọn ra ba biến đầu vào quan trọng. Mô hình huấn luyện lại trên ba biến này đạt độ chính xác 78,2\%, so với 81,6\% khi dùng đủ 17 biến~\cite{liu2025kan}. Dù vậy, khả năng diễn giải còn tùy bài toán và tùy cách người dùng chọn khi rút gọn. Thí nghiệm của nhóm chỉ tập trung vào sai số hồi quy, chưa kiểm tra hình dạng các hàm cạnh đã học.
 
 \section{Hai hạn chế có thể kiểm chứng}
 
 \subsection{Huấn luyện chậm}\label{sec:eval-slow}
 
-Tác giả báo cáo rằng phép đánh giá các hàm cạnh của KAN làm tăng chi phí so với MLP~\cite{liu2025kan}. Trong bộ thí nghiệm chính, thời gian tích lũy trung bình tại cặp 45 tham số là 90,09 giây với KAN và 70,54 giây với MLP. Máy có tải nền và số lần gọi closure thay đổi đáng kể giữa các seed (Hình~\ref{fig:rmse-time}). Chia thời gian cho số lần gọi closure chỉ cho một xấp xỉ vì thời gian đo gộp cả đánh giá và chuyển lưới. Phép chạy bổ sung ghi riêng thời gian CPU và số lần gọi closure tại cùng ngân sách (Bảng~\ref{tab:bonus-grid-update}).
+Tác giả thừa nhận việc tính các hàm cạnh làm KAN tốn chi phí hơn MLP, thường chậm hơn khoảng 10 lần ở cùng số tham số~\cite{liu2025kan}. Trong thí nghiệm chính, thời gian tích lũy trung bình tại cặp 45 tham số là 90,09 giây với KAN và 70,54 giây với MLP, tức KAN chậm hơn khoảng 1,3 lần. Con số này chỉ mang tính tham khảo vì máy có tải nền và số closure khác nhau khá nhiều giữa các seed (Hình~\ref{fig:rmse-time}). Lấy thời gian chia cho số closure cũng chỉ ra được một ước lượng thô, vì thời gian đo còn gộp cả bước đánh giá và chuyển lưới. Phép chạy bổ sung đo riêng thời gian CPU trên một luồng và cho tỉ lệ khoảng 1,4 lần (124,2 giây so với 87,1 giây, Bảng~\ref{tab:bonus-grid-update}). Cả hai phép đo đều cho thấy KAN chậm hơn, nhưng chưa tới mức mà tác giả nêu.
 
-\subsection{Độ nhạy với số khoảng lưới và kiến trúc mạng}\label{sec:eval-grid}
-Tác giả quan sát đường test loss dạng chữ U ở KAN $[2,5,1]$ và liên hệ với đánh đổi bias--variance~\cite{liu2025kan}. Với $[2,1,1]$ của nhóm, công thức $P=3(G+5)$ cho ngưỡng $P\approx1000$ quanh $G=328$. Trong thực nghiệm, RMSE trên tập kiểm tra ở seed 42 đã tăng từ $0.539014$ tại $G=10$ lên $0.851512$ tại $G=50$ dù RMSE trên tập huấn luyện giảm. Seed 43 cải thiện và seed 44 thay đổi ít ở cùng khoảng $G$ (Hình~\ref{fig:rmse-grid} và CSV chính thức). Lịch tăng lưới gộp ảnh hưởng của số tham số và số bước. Đối chứng lưới cố định cùng ngân sách sẽ giúp tách tác động của $G$.
+\subsection{Nhạy với số khoảng lưới và kiến trúc mạng}\label{sec:eval-grid}
 
-\section{Hướng cải tiến đề xuất}
+Với KAN $[2,5,1]$, tác giả quan sát test loss đi theo hình chữ U khi tăng $G$ và giải thích bằng bias--variance trade-off~\cite{liu2025kan}. Với KAN $[2,1,1]$ của nhóm, số tham số là $P=3(G+5)$, nên ngưỡng $P\approx1000$ (bằng số mẫu train) rơi vào khoảng $G=328$. Lịch của nhóm chỉ đi tới $G=50$, còn rất xa ngưỡng này. Dù vậy, ở seed 42, test RMSE đã tăng từ $0.539014$ tại $G=10$ lên $0.851512$ tại $G=50$ trong khi train RMSE vẫn giảm. Seed 43 thì cải thiện, còn seed 44 gần như không đổi trong cùng khoảng $G$ (Hình~\ref{fig:rmse-grid}). Vì lịch tăng lưới chạy nối tiếp, mỗi lần tăng $G$ cũng là lúc số tham số và số bước tăng theo, nên chưa tách được tác động riêng của $G$. Muốn tách cần thêm một đối chứng huấn luyện với lưới cố định và cùng ngân sách.
 
-Để xử lý hạn chế ở Mục~\ref{sec:eval-grid}, nhóm đề xuất dừng tăng lưới khi RMSE trên tập xác thực cải thiện dưới $1\%$ so với mức tốt nhất trước đó, rồi giữ checkpoint có RMSE trên tập xác thực nhỏ nhất. Các tiêu chí đối chiếu là RMSE trên tập kiểm tra và thời gian với cùng seed và cách chia dữ liệu. Bảng~\ref{tab:early-stop} áp dụng quy tắc cho log sẵn có sau khi chạy hết lịch. Đây là kết quả tính lại từ checkpoint đã lưu, còn quy tắc chưa được triển khai trong runner.
+\section{Hướng cải tiến gắn với hạn chế}
+
+Để xử lý hạn chế ở Mục~\ref{sec:eval-grid}, nhóm đề xuất dừng tăng lưới khi validation RMSE cải thiện chưa tới $1\%$ so với mức tốt nhất trước đó, rồi giữ lại checkpoint có validation RMSE nhỏ nhất. Cách làm này giống early stopping, chỉ khác là dừng theo độ mịn của lưới thay vì theo số epoch. Để đánh giá, nhóm so test RMSE và thời gian với lịch đầy đủ trên cùng seed và cùng split. Nhóm chưa đưa quy tắc này vào runner. Bảng~\ref{tab:early-stop} là kết quả áp quy tắc lên log có sẵn sau khi đã chạy hết lịch.
 
 \begin{table}[htbp]\centering\small
-\caption{Đánh giá quy tắc dừng dựa trên nhật ký huấn luyện, KAN $[2,1,1]$. ``Dừng'' là quy tắc trên với $\delta=1\%$; thời gian tính đến hết giai đoạn cần chạy để phát hiện điểm dừng. ``Val. tốt nhất'' là chạy hết lịch rồi chọn checkpoint có RMSE trên tập xác thực nhỏ nhất.}\label{tab:early-stop}
+\caption{Áp quy tắc dừng lên log của lịch đầy đủ, KAN $[2,1,1]$. ``Dừng'' là quy tắc trên với $\delta=1\%$; thời gian tính đến hết giai đoạn cần chạy để phát hiện điểm dừng. ``Val. tốt nhất'' là chạy hết lịch rồi chọn checkpoint có validation RMSE nhỏ nhất.}\label{tab:early-stop}
 \begin{tabular}{@{}lrrrrrc@{}}\toprule
- & \multicolumn{3}{c}{\textbf{RMSE trên tập kiểm tra}} & \multicolumn{2}{c}{\textbf{Thời gian (giây)}} & \\\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+ & \multicolumn{3}{c}{\textbf{Test RMSE}} & \multicolumn{2}{c}{\textbf{Thời gian (giây)}} & \\\cmidrule(lr){2-4}\cmidrule(lr){5-6}
 \textbf{Seed} & \textbf{Đầy đủ} & \textbf{Dừng} & \textbf{Val. tốt nhất} & \textbf{Đầy đủ} & \textbf{Dừng} & \textbf{$G$ giữ lại}\\\midrule
 42 & 0.851512 & 0.594482 & 0.479843 & 343,1 & 133,6 & 3\\
 43 & 0.460429 & 0.572375 & 0.460429 & 205,5 & 81,2 & 3\\
@@ -41,12 +42,14 @@ Trung bình & 0.439402 & 0.390765 & 0.315237 & 282,3 & 80,1 & \\\bottomrule
 \end{tabular}
 \end{table}
 
-Trong phép tính lại, quy tắc giảm thời gian quan sát khoảng 3,5 lần và cải thiện RMSE trên tập kiểm tra ở seed 42, 44. Seed 43 dừng quá sớm khi RMSE trên tập xác thực tăng nhẹ ở $G=5$ và bỏ lỡ mức tốt hơn về sau. Cần lặp phép thử trên nhiều seed để đánh giá sự đánh đổi giữa thời gian và sai số.
+Theo bảng, quy tắc dừng rút ngắn thời gian khoảng 3,5 lần và giảm test RMSE ở seed 42 và 44. Seed 43 thì ngược lại: validation RMSE tăng nhẹ ở $G=5$ nên quy tắc dừng quá sớm và bỏ lỡ các mức tốt hơn phía sau. Với ba seed và kết quả không đồng nhất như vậy, nhóm chưa xem đây là một cải tiến đã được kiểm chứng. Cần chạy thêm nhiều seed để thấy rõ trade-off giữa thời gian và sai số.
 
 \section{Nhận định riêng của nhóm}
-KAN đáng cân nhắc khi hàm có cấu trúc hợp thành trơn và cần xem xét từng hàm cạnh. Nhóm ưu tiên đánh giá trên nhiều seed và chọn mô hình theo tập xác thực. Trong thực nghiệm của nhóm, MLP SiLU có sai số trung bình và thời gian tích lũy thấp hơn.
+
+Theo nhóm, KAN đáng cân nhắc khi hàm cần học có cấu trúc hợp thành trơn và người dùng muốn nhìn vào từng hàm cạnh để hiểu mô hình. Tuy nhiên, kết quả ở trên cho thấy kiến trúc đúng chưa đủ: KAN $[2,1,1]$ khớp đúng cấu trúc của hàm mà vẫn khớp kém ở hai trên ba seed. Vì vậy khi dùng KAN, nhóm sẽ chạy nhiều seed và chọn mô hình theo validation thay vì tin vào một lần chạy. Trong panel nhỏ của nhóm, MLP SiLU vừa cho sai số trung bình thấp hơn vừa chạy nhanh hơn.
 
 \section{Kết luận}
-Nhóm đã tái lập một trường hợp đối chứng tiêu biểu trong Hình~3.1 của~\cite{liu2025kan}. Tại cấu hình đối sánh 45 tham số ở mốc 600 bước tối ưu, RMSE kiểm tra trung bình qua ba seed đạt $0.361543$ đối với KAN và $0.0256041$ đối với MLP SiLU. Khi chạy lại từ mã nguồn sạch, môi trường Windows tái tạo trùng khớp RMSE ở toàn bộ 75 checkpoint, trong khi môi trường Linux qua WSL2 khớp định danh checkpoint nhưng xuất hiện sai lệch về giá trị sai số như ghi nhận ở Phụ lục~\ref{app:reproducibility}.
 
-Trong thực nghiệm kiểm tra bổ sung tại mốc 600 bước, cơ chế cập nhật vị trí knot giúp giảm RMSE kiểm tra ở hai trong ba seed, đáng kể nhất là ở seed 44 khi sai số giảm khoảng 15,5 lần từ $0.005438$ xuống $0.000352$. Dù vậy, mức tăng sai số tại seed 42 lại kéo giá trị trung bình chung tăng thêm $4{,}7\%$ (Mục~\ref{sec:bonus-grid-update}), cho thấy hiệu quả của bước cập nhật này còn nhạy cảm đáng kể với cách chia dữ liệu và điểm khởi tạo.
+Nhóm đã tái lập một panel trong Hình~3.1 của bài báo~\cite{liu2025kan}. Ở cặp 45 tham số sau 600 bước tối ưu, test RMSE trung bình qua ba seed là $0.361543$ với KAN và $0.0256041$ với MLP SiLU. Khi chạy lại từ mã nguồn sạch, bản trên Windows khớp RMSE ở đủ 75 checkpoint. Bản trên Linux qua WSL2 ra đủ 75 checkpoint nhưng giá trị RMSE có chênh lệch (Phụ lục~\ref{app:reproducibility}).
+
+Nhóm cũng chạy thêm một đối chứng bật và tắt cập nhật vị trí knot tại mốc 600 bước (Mục~\ref{sec:bonus-grid-update}). Cập nhật knot giảm test RMSE ở hai trên ba seed, rõ nhất là seed 44, giảm khoảng 15,5 lần từ $0.005438$ xuống $0.000352$. Nhưng seed 42 lại tăng sai số đủ nhiều để kéo test RMSE trung bình tăng khoảng $4{,}7\%$. Kết quả này, cùng với phép đổi seed ở Mục~\ref{sec:seed-controls}, cho thấy hiệu quả của KAN trong thí nghiệm của nhóm phụ thuộc nhiều vào điểm khởi tạo và split. Muốn kết luận chắc hơn, cần thêm nhiều seed và nhiều hàm hơn so với một panel thu gọn như nhóm đã làm.
