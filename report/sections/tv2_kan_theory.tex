@@ -173,7 +173,7 @@ B_{r,k}(x)=
 +\frac{\tau_{r+k+1}-x}{\tau_{r+k+1}-\tau_{r+1}}B_{r+1,k-1}(x).
 \]
 
-Nếu mẫu số của một số hạng bằng 0, số hạng đó được quy ước bằng 0. Mỗi \(B_{r,k}\) chỉ khác không trong khoảng \([\tau_r,\tau_{r+k+1}]\), thể hiện miền hỗ trợ cục bộ. Vì vậy, khi giữ knot cố định, thay đổi một hệ số \(c_r\) chỉ thay đổi spline trên vùng mà cơ sở tương ứng hoạt động. Điều này không có nghĩa toàn mạng chỉ bị ảnh hưởng cục bộ: thay đổi tín hiệu ở một lớp vẫn có thể lan truyền qua các lớp sau.
+Nếu mẫu số của một số hạng bằng 0, số hạng đó được quy ước bằng 0. Mỗi \(B_{r,k}\) chỉ khác không trong khoảng \([\tau_r,\tau_{r+k+1}]\), thể hiện local support. Vì vậy, khi giữ knot cố định, thay đổi một hệ số \(c_r\) chỉ thay đổi spline trên vùng mà cơ sở tương ứng hoạt động. Điều này không có nghĩa toàn mạng chỉ bị ảnh hưởng cục bộ: thay đổi tín hiệu ở một lớp vẫn có thể lan truyền qua các lớp sau.
 
 Với \(k=3\), spline là đa thức bậc ba trên từng khoảng; tại knot đơn bên trong, spline bậc ba có độ liên tục \(C^2\). Tăng \(k\) thay đổi bậc đa thức và độ trơn có thể đạt được. Tăng \(G\) chia miền thành nhiều khoảng hơn để điều chỉnh hình dạng chi tiết hơn mà vẫn giữ nguyên bậc. Vì vậy, \(G\) và \(k\) là hai khái niệm khác nhau.
 
@@ -199,13 +199,13 @@ Ví dụ, \(G=5,k=3\) tương ứng 6 điểm lưới cơ bản, 12 knot sau m�
 \caption[Minh họa cơ sở và tổng B-spline có trọng số]{Minh họa spline bậc ba trên lưới \(G=5\): các cơ sở, spline là tổng có trọng số và tác động cục bộ của việc thay đổi một hệ số. Nhóm tự dựng theo định nghĩa cơ sở B-spline~\cite{scipyBSplineTV2}; hệ số \(c=(0.4,-0.5,1.2,0.2,-0.6,0.8,0.1,0.5)\) chỉ dùng để minh họa, không phải kết quả huấn luyện.}\label{fig:spline-basis}
 \end{figure}
 
-Tăng \(G\) làm tăng số hệ số và năng lực biểu diễn chi tiết của các hàm cạnh, đồng thời tăng số lượng tự do cần ước lượng. Sai số kiểm tra có thể giảm hoặc tăng tùy dữ liệu và quá trình học; chỉ riêng việc tăng số khoảng không đủ để kết luận mô hình đã overfit.
+Tăng \(G\) làm tăng số hệ số và năng lực biểu diễn chi tiết của các hàm cạnh, đồng thời tăng số lượng tự do cần ước lượng. Test RMSE có thể giảm hoặc tăng tùy dữ liệu và quá trình học; chỉ riêng việc tăng số khoảng không đủ để kết luận mô hình đã overfitting.
 
 \subsection{Khởi tạo và điều chỉnh lưới theo dữ liệu}\label{khux1edfi-tux1ea1o-vuxe0-thuxedch-nghi-miux1ec1n-lux1b0ux1edbi}
 
 Trong phần Implementation details ở Mục 2.2, tác giả mô tả khởi tạo \(w_s=1\), spline gần bằng không và \(w_b\) theo nguyên tắc Xavier \cite{liu2025kan}. Mục đích là bắt đầu với một phép biến đổi có độ lớn được kiểm soát thay vì các hàm cạnh có biên độ quá lớn. Độ lớn khởi tạo của spline nhỏ không đồng nghĩa toàn bộ hàm cạnh bằng không, vì còn nhánh cơ sở.
 
-Miền đầu vào của một cạnh ở tầng sâu là miền giá trị của đặc trưng do tầng trước tạo ra; miền này có thể khác miền dữ liệu ban đầu và thay đổi trong quá trình học. Bài báo cập nhật lưới dựa trên phân bố giá trị kích hoạt để thích nghi với sự thay đổi đó. Cần phân biệt thao tác thay đổi vị trí knot khi giữ nguyên số khoảng với \emph{grid extension}, tức tăng số khoảng và chuyển biểu diễn spline sang lưới mới. Quy trình chuyển hệ số và lịch huấn luyện thuộc Chương 3.
+Miền đầu vào của một cạnh ở tầng sâu là miền giá trị của đặc trưng do tầng trước tạo ra; miền này có thể khác miền dữ liệu ban đầu và thay đổi trong quá trình học. Bài báo thực hiện grid update dựa trên phân bố giá trị activation để thích nghi với sự thay đổi đó. Cần phân biệt thao tác thay đổi vị trí knot khi giữ nguyên số khoảng (grid update) với \emph{grid extension}, tức tăng số khoảng và chuyển biểu diễn spline sang lưới mới. Quy trình chuyển hệ số và lịch huấn luyện thuộc Chương 3.
 
 Khởi tạo trong thư viện \texttt{pykan} 0.2.8 có khác biệt so với mô tả của bài báo, đặc biệt ở cách fit nhiễu để tạo hệ số spline và chuẩn hóa biên độ theo số đầu vào~\cite{pykan028}. Phần thực thi và thiết lập của nhóm được đối chiếu tại Mục~\ref{sec:tv2-implementation}.
 
@@ -278,7 +278,7 @@ Cần phân biệt ba câu hỏi có vai trò khác nhau.
   \textbf{Khả năng tổng quát hóa:} Mô hình học từ số mẫu hữu hạn dự đoán trên dữ liệu chưa quan sát tốt đến đâu? Kết quả này còn phụ thuộc lấy mẫu, nhiễu, cấu hình, regularization và quá trình chọn mô hình.
 \end{enumerate}
 
-Nếu một hàm xấp xỉ cụ thể đã thỏa \(\|f-f_G\|_\infty\leq\varepsilon\), thì RMSE của hàm đó trên bất kỳ tập điểm nào trong miền cũng không vượt quá \(\varepsilon\). Tuy nhiên, định lý chỉ khẳng định có thể chọn một xấp xỉ như vậy; nó không chứng minh mô hình mà nhóm huấn luyện chính là xấp xỉ đó. Do đó không được đồng nhất chặn \(G^{-4}\) với một bảo đảm về RMSE trên tập kiểm tra.
+Nếu một hàm xấp xỉ cụ thể đã thỏa \(\|f-f_G\|_\infty\leq\varepsilon\), thì RMSE của hàm đó trên bất kỳ tập điểm nào trong miền cũng không vượt quá \(\varepsilon\). Tuy nhiên, định lý chỉ khẳng định có thể chọn một xấp xỉ như vậy; nó không chứng minh mô hình mà nhóm huấn luyện chính là xấp xỉ đó. Do đó không được đồng nhất chặn \(G^{-4}\) với một bảo đảm về test RMSE.
 
 Khi kiến trúc và \(k\) cố định, quy ước spline ở trên cho thấy số tham số tăng tuyến tính theo \(G\). Điều này giải thích liên hệ giữa cận sai số theo lưới và nhận định về tốc độ giảm sai số khi tăng số tham số của tác giả. Việc đối chiếu dữ liệu thực nghiệm với xu hướng này phải dùng các cấu hình và kết quả thật ở Chương 4, đồng thời xét các thay đổi của lịch tối ưu. Lý thuyết này không chứng minh KAN luôn chính xác hơn hoặc chạy nhanh hơn MLP.
 

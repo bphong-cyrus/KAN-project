@@ -4,5 +4,5 @@ Phần này mô tả cách pykan 0.2.8~\cite{pykan028} lưu lưới và khởi t
 
 Với KAN \([2,1,1]\) ở \(G=k=3\), ba nhóm tham số học được là \codepath{coef}, \codepath{scale_base} và \codepath{scale_sp}, tổng cộng 24 phần tử. Bias và scale ở các nút giữ lần lượt ở 0 và 1, nhánh symbolic được đóng băng. Adapter lưu và khôi phục dtype mặc định cùng RNG của PyTorch, NumPy và Python.
 
-Để khởi tạo spline, pykan sinh giá trị nhiễu \((U-1/2)0.3/G\), với \(U\sim\mathcal U[0,1)\), tại \(G+1\) điểm rồi dùng \codepath{curve2coef} để khớp hệ số. Hệ số nhánh cơ sở \(w_b\) lấy đều trên \([-1/\sqrt{n_{\rm in}},1/\sqrt{n_{\rm in}}]\). Hệ số spline \(w_s\) ban đầu là \(1/\sqrt{n_{\rm in}}\)~\cite{pykan028}. Chương~\ref{ch:training} trình bày cơ chế chuyển hệ số và tác động của các lựa chọn cài đặt.
+Để khởi tạo spline, \codepath{pykan} sinh giá trị nhiễu \((U-1/2)0.3/G\), với \(U\sim\mathcal U[0,1)\), tại \(G+1\) điểm rồi dùng \codepath{curve2coef} để khớp hệ số. Hệ số nhánh cơ sở \(w_b\) lấy đều trên \([-1/\sqrt{n_{\rm in}},1/\sqrt{n_{\rm in}}]\). Hệ số spline \(w_s\) ban đầu là \(1/\sqrt{n_{\rm in}}\)~\cite{pykan028}. Chương~\ref{ch:training} trình bày cơ chế grid extension và tác động của các lựa chọn cài đặt.
 \par\endgroup
