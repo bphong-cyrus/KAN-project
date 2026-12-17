@@ -25,7 +25,7 @@ Bộ kết quả đã lưu nằm trong `results/official/`; các bản xuất t�
 Phép thử bổ sung ghép cặp KAN bật/tắt `update_grid_from_samples` theo seed trên lịch \(G=3,5,10\), 200 lần gọi LBFGS mỗi mức. Nhánh bật gọi cập nhật trước các bước đánh số từ 0 là 0, 5, …, 45 ở mỗi mức, theo lịch mặc định của pykan 0.2.8. Hai nhánh dùng chung dữ liệu train, khởi tạo, cách chuyển sang lưới dày và PyTorch LBFGS. MLP SiLU 45 tham số được chạy lại trên cùng split để đối chiếu.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m Source.scripts.run_grid_update_bonus --output results/bonus_grid_update_replay
+.\.venv\Scripts\python.exe -m Source.scripts.run_grid_update_bonus --splits results/official/splits --output results/bonus_grid_update_replay
 ~~~
 
 Bằng chứng của lần chạy gồm [CSV checkpoint](bonus_grid_update/runs.csv) và [manifest](bonus_grid_update/manifest.json). Cột `wall_seconds` đo thời gian thực, còn `cpu_seconds` đo thời gian CPU của tiến trình. Cả hai đều loại thời gian chấm test và ghi tệp.

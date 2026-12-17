@@ -59,9 +59,14 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
                        s=65, label=legend, zorder=3)
     for p in overview:
         if p['model'] == 'KAN' or p['config_id'] == 'mlp_d2_w11':
-            ax.annotate('KAN G=10' if p['model'] == 'KAN' else 'MLP SiLU, 45 tham số',
-                        (p['params'], p['test_rmse_mean']), xytext=(12, 8),
-                        textcoords='offset points', fontsize=9)
+            is_kan = p['model'] == 'KAN'
+            ax.annotate('KAN G=10' if is_kan else 'MLP SiLU, 45 tham số',
+                        (p['params'], p['test_rmse_mean']),
+                        xytext=(12, -2) if is_kan else (14, -16),
+                        textcoords='offset points',
+                        va='center' if is_kan else 'top',
+                        arrowprops=None if is_kan else {'arrowstyle': '-', 'color': '#4b5563', 'lw': 0.8},
+                        fontsize=9)
     ax.set(xscale='log', yscale='log', xlabel='Số tham số học được (thang logarit)',
            ylabel='RMSE kiểm tra (thang logarit)', title='600 bước tối ưu bên ngoài, tối đa 20 vòng lặp/bước\nCùng cách chia dữ liệu, seed 42')
     ax.legend()
@@ -133,8 +138,8 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
     for model in ('KAN', 'MLP'):
         p = focal[model]
         name = r'KAN $[2,1,1]$, $G=10$' if model == 'KAN' else r'MLP SiLU $[2,11,1]$'
-        table.append(f'{name} & {p["params"]} & {p["n_seeds"]} & {p["train_rmse_mean"]:.6g} & '
-                     f'${p["test_rmse_mean"]:.6g} \\pm {p["test_rmse_std"]:.6g}$ & {p["time_s_mean"]:.2f}'+r'\\')
+        table.append(f'{name} & {p["params"]} & {p["n_seeds"]} & {p["train_rmse_mean"]:.6f} & '
+                     f'${p["test_rmse_mean"]:.6f} \\pm {p["test_rmse_std"]:.6f}$ & {p["time_s_mean"]:.2f}'+r'\\')
     table.extend([r'\bottomrule\end{tabularx}', r'\end{table}'])
     table_path = Path(table_path); table_path.parent.mkdir(parents=True, exist_ok=True)
     table_path.write_text('\n'.join(table)+'\n', encoding='utf-8')

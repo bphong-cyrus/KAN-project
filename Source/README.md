@@ -130,7 +130,7 @@ timing và lệnh tái lập; chọn output mới, giữ nguyên bộ `results/o
 
 ```powershell
 python -m Source.scripts.run_official --help
-python -m Source.scripts.run_official --config Source/configs/official_panel.yaml --output results/reproduction
+python -m Source.scripts.run_official --config Source/configs/official_panel.yaml --splits results/official/splits --output results/reproduction
 python analysis/export_results.py --input results/reproduction --output results/reproduction_exports
 ```
 

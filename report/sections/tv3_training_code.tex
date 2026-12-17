@@ -20,7 +20,7 @@ KAN thay đổi phép biến đổi trên cạnh so với MLP, nhưng vẫn tín
 \frac{\partial\mathcal{L}}{\partial x_{s,i}^{(\ell)}}
  &=\sum_j\delta_{s,j}^{(\ell+1)}\,\phi'_{\ell,j,i}(x_{s,i}^{(\ell)}).
 \end{align}
-Ở đây $w^{\mathrm{sp}}_{\ell,j,i}$ ký hiệu hệ số $w_s$ của nhánh spline, tách biệt với chỉ số mẫu $s$. Tại đầu ra, $\delta_{s,1}^{(L)}=2(f_\theta(\mathbf{x}_s)-y_s)/n$. Hai hệ số nhánh nhận gradient thông qua $\partial\phi/\partial w_b=\SiLU(z)$ và $\partial\phi/\partial w_s=\sum_r c_r B_r(z)$. Các biểu thức trên áp dụng quy tắc lan truyền ngược cho tham số hóa KAN. Trong mã nguồn, PyTorch tính những đạo hàm này bằng autograd.
+Ở đây $w^{\mathrm{sp}}_{\ell,j,i}$ ký hiệu hệ số $w_s$ của nhánh spline, tách biệt với chỉ số mẫu $s$. Tại đầu ra, $\delta_{s,1}^{(L)}=2(f_\theta(\mathbf{x}_s)-y_s)/n$. Hai hệ số nhánh nhận gradient thông qua $\partial\phi/\partial w_b=\SiLU(z)$ và $\partial\phi/\partial w_s=\sum_r c_r B_r(z)$. Các biểu thức trên áp dụng quy tắc lan truyền ngược cho tham số hóa KAN. Trong mã nguồn, PyTorch tính những đạo hàm này bằng cơ chế autograd~\cite{paszke2019pytorch}.
 
 Theo phương trình~\eqref{eq:spline-gradient}, gradient của một hệ số chỉ nhận đóng góp trực tiếp từ các mẫu thuộc miền hỗ trợ của hàm cơ sở B-spline tương ứng. Ảnh hưởng có thể lan sang các lớp sau. Thay đổi hàm cạnh ở lớp đầu vẫn có thể làm thay đổi tín hiệu truyền đến lớp sau. Cài đặt của nhóm tối ưu hệ số bằng gradient và giữ cố định vị trí knot giữa hai lần chuyển lưới.
 
@@ -52,7 +52,7 @@ Lưới thưa cho spline ít hệ số, thuận lợi khi bắt đầu huấn lu
 Mở rộng lưới kế thừa hàm đã học trên lưới thưa để khởi tạo mô hình trên lưới dày hơn. Với $G_1$ khoảng và spline bậc $k$, biểu diễn cũ có $G_1+k$ hệ số. Chuyển sang $G_2>G_1$ làm thay đổi cơ sở và số hệ số. Để giữ xấp xỉ hàm đã học, nhóm xét bài toán khớp spline cũ trong cơ sở mới. Gọi $s_{\mathrm{old}}$ là spline cũ và $z_q$ là các đầu vào train tại lớp đang xét, ta có
 \begin{equation}\label{eq:grid-transfer}
 \mathbf{c}_{\mathrm{new}}\in\arg\min_{\mathbf c}
-\sum_{q=1}^{n}\left[\sum_{r=1}^{G_2+k}c_r B_r^{\mathrm{new}}(z_q)-s_{\mathrm{old}}(z_q)\right]^2.
+\sum_{q=1}^{n}\left[\sum_{r=0}^{G_2+k-1}c_r B_r^{\mathrm{new}}(z_q)-s_{\mathrm{old}}(z_q)\right]^2.
 \end{equation}
 Phương trình trên là dạng thực nghiệm của bài toán chuyển lưới (2.16) trong bài báo~\cite{liu2025kan}. Bước chuyển lưới tìm hệ số mới sao cho đầu ra xấp xỉ spline cũ. Sau đó mô hình tiếp tục tối ưu theo giá trị mục tiêu của bài toán hồi quy.
 
@@ -106,7 +106,7 @@ Sau giai đoạn khuyến khích tính thưa, bước cắt tỉa loại các n�
 
 Công thức~\eqref{eq:tv3-reg} mô tả phương pháp trong bài báo. Phiên bản pykan nhóm khảo sát còn có các lựa chọn metric, chuẩn hóa dùng hằng số ổn định và penalty hệ số; hàm cắt tỉa nút dùng điểm attribution. Mục~\ref{sec:tv3-implementation} đối chiếu các API này với mô tả phương pháp.
 
-\section{Số tham số và chi phí tính toán}
+\section{Số tham số và chi phí tính toán}\label{sec:tv3-complexity}
 \subsection{Số tham số của biểu diễn spline}
 Số tham số của KAN phụ thuộc đồng thời vào cấu trúc mạng và độ phân giải mỗi cạnh. Đặt $E=\sum_{\ell=0}^{L-1}n_\ell n_{\ell+1}$ là tổng số cạnh. Trong KAN số được nhóm sử dụng, mỗi cạnh có $G+k$ hệ số spline và hai hệ số nhân cho nhánh cơ sở và nhánh spline. Với cùng $G,k$ ở mọi lớp, số tham số học được là
 \begin{equation}\label{eq:tv3-exact-params}
@@ -123,7 +123,15 @@ P_{\mathrm{MLP}}=O(LN^2).
 Ước lượng trên cho biết kích thước không gian tham số. Để so sánh chi phí tính toán, còn cần xét số phép toán trên mỗi tham số và các tensor trung gian.
 
 \subsection{Từ số tham số đến thời gian và bộ nhớ}
-Trong cài đặt pykan, cơ sở spline được đánh giá thành tensor dạng $(B,n_{\mathrm{in}},G+k)$, sau đó thực hiện phép co tensor với tensor hệ số dạng $(n_{\mathrm{in}},n_{\mathrm{out}},G+k)$. Với $k$ cố định, phần co tensor có chi phí cỡ $O(Bn_{\mathrm{in}}n_{\mathrm{out}}(G+k))$. Dù tính cục bộ của B-spline tạo nhiều giá trị bằng không, cài đặt này vẫn dựng đầy đủ tensor cơ sở. Cách lưu tensor và thực hiện phép toán vì thế ảnh hưởng trực tiếp đến chi phí tính toán.
+Trong cài đặt \codepath{pykan}, cơ sở spline được đánh giá thành tensor dạng $(B,n_{\mathrm{in}},G+k)$, sau đó thực hiện phép co tensor với tensor hệ số dạng $(n_{\mathrm{in}},n_{\mathrm{out}},G+k)$. Khi đối chiếu trực tiếp với MLP (mỗi lớp là một phép nhân ma trận dày đặc) trên cùng kích thước batch $B$ và độ sâu $L$ (với độ rộng đồng nhất $N$), sự chênh lệch về chi phí tính toán và lưu trữ thể hiện ở Bảng~\ref{tab:complexity-bigO}. Dù tính cục bộ của B-spline tạo ra nhiều phần tử bằng không, cài đặt hiện tại vẫn dựng đầy đủ tensor cơ sở nên cả thời gian lan truyền lẫn bộ nhớ trung gian đều tăng theo $G+k$ và $n_{\mathrm{in}}n_{\mathrm{out}}$ thay vì chỉ phụ thuộc kích thước nút như MLP.
+
+\begin{table}[htbp]\centering\small
+\caption{Đối chiếu độ phức tạp tính toán và bộ nhớ kích hoạt giữa MLP và KAN (\codepath{pykan}).}\label{tab:complexity-bigO}
+\begin{tabularx}{\linewidth}{@{}P{28mm}YY@{}}\toprule
+\textbf{Phương pháp} & \textbf{Thời gian lan truyền thuận một lớp} & \textbf{Bộ nhớ kích hoạt lan truyền ngược}\\\midrule
+MLP & $O(B n_{\mathrm{in}} n_{\mathrm{out}})$ (nhân ma trận BLAS) & $O(B L N)$ (đầu ra các nút ẩn)\\
+KAN (\codepath{pykan}) & $O\!\bigl(B n_{\mathrm{in}}(G+k)k + B n_{\mathrm{in}} n_{\mathrm{out}}(G+k)\bigr)$ & $O\!\bigl(B L (N(G+k) + N^2)\bigr)$ (tensor cơ sở và giá trị cạnh)\\\bottomrule
+\end{tabularx}\end{table}
 
 \begin{table}[htbp]\centering\small
 \caption{Các thành phần chi phí khi huấn luyện KAN bằng LBFGS.}\label{tab:complexity}
@@ -138,17 +146,17 @@ Thời gian tại mỗi mốc của lịch nối tiếp là thời gian tích l�
 
 \section{Đối chiếu phương pháp với mã nguồn}
 \label{sec:tv3-implementation}
-Phần đối chiếu sử dụng pykan 0.2.8~\cite{pykan028} và PyTorch 2.5.1. Adapter và đoạn trích kiểm tra nhanh được đối chiếu tại commit \codepath{e68e80c}; runner chính thức được đối chiếu thêm với mã và snapshot của bộ kết quả (Phụ lục~\ref{app:reproducibility}). Hàm \codepath{fit} ở dòng 47 của \codepath{Source/scripts/run_official.py} thực hiện vòng tối ưu chính thức và lưu metric tại các mốc. Bảng~\ref{tab:code-mapping} chỉ ra hàm thực hiện từng phép biến đổi và ảnh hưởng của các lựa chọn cài đặt. Phiên bản đầy đủ, cấu hình kiểm tra và thông tin đối chiếu mã nguồn nằm ở Phụ lục~\ref{sec:tv3-repro-details}.
+Phần đối chiếu sử dụng pykan 0.2.8~\cite{pykan028} và PyTorch 2.5.1. Adapter và đoạn trích kiểm tra nhanh được đối chiếu tại commit \codepath{e68e80c}; runner chính thức được đối chiếu thêm với mã và snapshot của bộ kết quả (Phụ lục~\ref{app:reproducibility}). Hàm \codepath{fit} ở dòng 53 của \codepath{Source/scripts/run_official.py} thực hiện vòng tối ưu chính thức và lưu metric tại các mốc. Bảng~\ref{tab:code-mapping} chỉ ra hàm thực hiện từng phép biến đổi và ảnh hưởng của các lựa chọn cài đặt. Phiên bản đầy đủ, cấu hình kiểm tra và thông tin đối chiếu mã nguồn nằm ở Phụ lục~\ref{sec:tv3-repro-details}.
 \begin{table}[htbp]\centering\footnotesize
-\caption{Ánh xạ cơ chế KAN sang cài đặt. Dòng code ứng với phiên bản nêu trong phần đối chiếu.}\label{tab:code-mapping}
+\caption{Ánh xạ cơ chế KAN sang cài đặt. Số dòng của \codepath{pykan} theo bản 0.2.8; số dòng mã nhóm theo bản \codepath{main} hiện tại.}\label{tab:code-mapping}
 \begin{tabularx}{\linewidth}{@{}P{22mm}P{44mm}YY@{}}\toprule
 \textbf{Cơ chế} & \textbf{File / hàm / dòng đầu} & \textbf{Phép tính} & \textbf{Ảnh hưởng cài đặt}\\\midrule
 Lớp KAN & \codepath{KANLayer.py}, \codepath{forward}, dòng 125 & Biến đổi cạnh rồi tổng theo chiều input. & Chiều tổng xác định tín hiệu của nút nhận.\\
 Hàm cạnh & \codepath{spline.py}, \codepath{B_batch} dòng 4; \codepath{coef2curve} dòng 51 & Cơ sở spline và phép co hệ số. & Nhánh SiLU bổ sung thành phần nền cho spline.\\
-Mở rộng lưới & \codepath{Source/src/kan_model.py}, \codepath{refine_kan}, dòng 64; \codepath{MultKAN.py}, \codepath{refine}, dòng 437 & Model mới và chuyển biểu diễn. & Tập tham số mới kéo theo việc khởi tạo lại optimizer.\\
+Mở rộng lưới & \codepath{Source/src/kan_model.py}, \codepath{refine_kan}, dòng 70; \codepath{MultKAN.py}, \codepath{refine}, dòng 437 & Model mới và chuyển biểu diễn. & Tập tham số mới kéo theo việc khởi tạo lại optimizer.\\
 Chuyển hệ số & \codepath{spline.py}, \codepath{curve2coef}, dòng 81 & Giải least squares bằng \codepath{lstsq}. & Kế thừa gần đúng hàm ở mức lưới trước.\\
 Chính quy hóa / cắt tỉa & \codepath{MultKAN.py}, \codepath{reg} dòng 1309; \codepath{prune_node} dòng 1608 & Metric hoạt động và điểm attribution. & Metric cụ thể quyết định penalty và mạng con.\\
-Loss / optimizer & \codepath{Source/scripts/run_official.py}, \codepath{fit}, dòng 47 & MSE, closure và lan truyền ngược. & Bộ đếm closure phản ánh số lần đánh giá thực.\\\bottomrule
+Loss / optimizer & \codepath{Source/scripts/run_official.py}, \codepath{fit}, dòng 53 & MSE, closure và lan truyền ngược. & Bộ đếm closure phản ánh số lần đánh giá thực.\\\bottomrule
 \end{tabularx}\end{table}
 
 \subsection{Chuyển lưới trong cài đặt}

@@ -13,7 +13,7 @@ import torch
 import yaml
 
 from Source.scripts.run_official import ROOT, dump, environment, git
-from Source.src.data import make_dataset
+from Source.src.data import load_frozen_dataset, make_dataset
 from Source.src.kan_model import _isolated_pykan_state, build_kan, refine_kan
 from Source.src.metrics import rmse
 from Source.src.mlp_baseline import build_mlp, count_trainable_params, load_mlp_panel_configs
@@ -99,7 +99,10 @@ def run_mlp(data, seed, config, checkpoints):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--splits", type=Path, help="Directory with the recorded data splits")
     args = parser.parse_args()
+    split_directory = (args.splits if args.splits.is_absolute() else ROOT / args.splits) if args.splits else None
+    split_manifest = split_directory / "manifest.json" if split_directory else None
     out = args.output
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
@@ -134,6 +137,11 @@ def main():
         },
         splits={}, run_order={},
     )
+    if split_manifest and split_manifest.is_file():
+        manifest["input_splits"] = {
+            "path": str(args.splits),
+            "sha256": hashlib.sha256(split_manifest.read_bytes()).hexdigest(),
+        }
     dump(out / "manifest.json", manifest)
     n_rows = 0
     try:
@@ -142,7 +150,11 @@ def main():
             writer.writeheader()
             handle.flush()
             for index, seed in enumerate(config["seeds"]):
-                data = make_dataset(**config["dataset"], seed=seed)
+                data = (
+                    load_frozen_dataset(split_directory, seed, config["dataset"])
+                    if split_directory
+                    else make_dataset(**config["dataset"], seed=seed)
+                )
                 manifest["splits"][str(seed)] = data.split_id
                 arms = ("kan_off", "kan_on") if index % 2 == 0 else ("kan_on", "kan_off")
                 manifest["run_order"][str(seed)] = [*arms, "mlp_silu"]
