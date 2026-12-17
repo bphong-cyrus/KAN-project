@@ -191,12 +191,12 @@ Vector knot mở rộng có \(G+1+2k\) knot. Số hàm cơ sở bậc \(k\), cũ
 (G+1+2k)-k-1=G+k.
 \]
 
-Ví dụ, \(G=5,k=3\) tương ứng 6 điểm lưới cơ bản, 12 knot sau mở rộng và 8 hệ số spline trên một cạnh. Với KAN \([2,1,1]\), phần hệ số spline có \(3(G+k)\) phần tử nếu cả ba cạnh đều dùng cùng lưới và bậc. Đây chưa phải tổng số tham số được học của mô hình: cần tính thêm \(w_b,w_s\), bias hoặc thành phần khác nếu chúng có mặt và được huấn luyện. Phép đếm tham số theo cài đặt của nhóm thuộc phạm vi Mục~\ref{ch:training}.4.
+Ví dụ, \(G=5,k=3\) tương ứng 6 điểm lưới cơ bản, 12 knot sau mở rộng và 8 hệ số spline trên một cạnh. Với KAN \([2,1,1]\), phần hệ số spline có \(3(G+k)\) phần tử nếu cả ba cạnh đều dùng cùng lưới và bậc. Đây chưa phải tổng số tham số được học của mô hình: cần tính thêm \(w_b,w_s\), bias hoặc thành phần khác nếu chúng có mặt và được huấn luyện. Phép đếm tham số theo cài đặt của nhóm thuộc phạm vi Mục~\ref{sec:tv3-complexity}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth,keepaspectratio]{figures/tv2/spline_basis.pdf}
-\caption[Minh họa cơ sở và tổng B-spline có trọng số]{Minh họa spline bậc ba trên lưới G=5: các cơ sở, spline là tổng có trọng số và tác động cục bộ của việc thay đổi một hệ số. Nhóm tự dựng theo định nghĩa cơ sở B-spline~\cite{scipyBSplineTV2}; hệ số \(c=(0.4,-0.5,1.2,0.2,-0.6,0.8,0.1,0.5)\) chỉ dùng để minh họa, không phải kết quả huấn luyện.}\label{fig:spline-basis}
+\caption[Minh họa cơ sở và tổng B-spline có trọng số]{Minh họa spline bậc ba trên lưới \(G=5\): các cơ sở, spline là tổng có trọng số và tác động cục bộ của việc thay đổi một hệ số. Nhóm tự dựng theo định nghĩa cơ sở B-spline~\cite{scipyBSplineTV2}; hệ số \(c=(0.4,-0.5,1.2,0.2,-0.6,0.8,0.1,0.5)\) chỉ dùng để minh họa, không phải kết quả huấn luyện.}\label{fig:spline-basis}
 \end{figure}
 
 Tăng \(G\) làm tăng số hệ số và năng lực biểu diễn chi tiết của các hàm cạnh, đồng thời tăng số lượng tự do cần ước lượng. Sai số kiểm tra có thể giảm hoặc tăng tùy dữ liệu và quá trình học; chỉ riêng việc tăng số khoảng không đủ để kết luận mô hình đã overfit.
