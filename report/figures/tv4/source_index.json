@@ -5,7 +5,7 @@
   "run_manifest": "results\\official\\manifest.json",
   "std_ddof": 1,
   "rmse_params": {
-    "detail": "Mười cấu hình MLP và KAN G=10; riêng seed 42, 600 bước tối ưu bên ngoài.",
+    "detail": "Mười cấu hình MLP và KAN G=10; riêng seed 42, 600 outer steps.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "mlp_d2_w11_g_s42_step600",
