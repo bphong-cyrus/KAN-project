@@ -5,7 +5,7 @@ Báo cáo này tìm hiểu kiến trúc \emph{Kolmogorov--Arnold Networks} (KAN)
 
 Về mặt thực nghiệm, nhóm tái lập một trường hợp thử nghiệm trong Hình~3.1 của bài báo gốc với hàm mục tiêu $f(x,y)=\exp(\sin(\pi x)+y^2)$ trên miền $[-1,1]^2$. Thí nghiệm đối chứng giữa KAN $[2,1,1]$ sử dụng B-spline bậc ba và mười cấu hình MLP có số tham số trải từ 25 đến 2241. Ở mỗi seed, cả hai họ mô hình được huấn luyện trên cùng một data split ở độ chính xác \codepath{float64} và được đánh giá tại các mốc có cùng số outer steps của LBFGS.
 
-Tại mốc 600 outer steps, cấu hình KAN với $G=10$ và MLP SiLU $[2,11,1]$ cùng sở hữu 45 tham số. Tính trung bình qua ba seed, test RMSE (trung bình $\pm$ độ lệch chuẩn mẫu, SD) đạt $0.3615\pm0.3084$ đối với KAN và $0.02560\pm0.00454$ đối với MLP, với thời gian tích lũy trung bình trên CPU lần lượt là 90,1 và 70,5 giây trong điều kiện máy có tải nền. Dù MLP cho sai số trung bình thấp hơn ở cặp đối chứng này, KAN lại vượt trội tại seed~44, cho thấy hiệu năng của cặp mô hình phụ thuộc rõ rệt vào data split và khởi tạo theo seed.
+Tại mốc 600 outer steps, cấu hình KAN với $G=10$ và MLP SiLU $[2,11,1]$ cùng sở hữu 45 tham số. Tính trung bình qua ba seed, test RMSE (trung bình $\pm$ độ lệch chuẩn mẫu, SD) đạt $0.3615\pm0.3084$ đối với KAN và $0.02560\pm0.00454$ đối với MLP, với thời gian thực thi tích lũy trung bình (wall-clock time) trên CPU lần lượt là 90,1 và 70,5 giây trong điều kiện máy có tải nền. Dù MLP cho sai số trung bình thấp hơn ở cặp đối chứng này, KAN lại vượt trội tại seed~44, cho thấy hiệu năng của cặp mô hình phụ thuộc rõ rệt vào data split và khởi tạo theo seed.
 
 \noindent\textbf{Từ khóa:} KAN, MLP, B-spline, grid extension, tái lập thực nghiệm.
 
