@@ -1,10 +1,10 @@
 \begin{table}[htbp]\centering\small
-\caption{Đối chứng grid update tại mốc 600 bước LBFGS với 45 tham số: ba cột seed ghi nhận test RMSE từng lượt, kèm trung bình $\pm$ SD và chi phí trung bình trên cả ba seed.}
+\caption{Đối chứng grid update tại mốc 600 outer steps với 45 tham số: ba cột seed ghi nhận test RMSE từng lượt, kèm trung bình $\pm$ SD và chi phí trung bình trên cả ba seed.}
 \label{tab:bonus-grid-update}
 \setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
 \textbf{Thiết lập} & \textbf{42} & \textbf{43} & \textbf{44} & \textbf{\shortstack{Test RMSE\\$\pm$ SD}} & \textbf{\shortstack{CPU time\\(giây)}} & \textbf{\shortstack{Số lần gọi\\closure}}\\\midrule
-KAN, tắt & 0.539014 & 0.540177 & 0.005438 & $0.361543\pm0.308396$ & 124.2 & 6104\\
-KAN, bật & 0.632000 & 0.502979 & 0.000352 & $0.378443\pm0.333731$ & 156.3 & 7809\\
+KAN, tắt grid update & 0.539014 & 0.540177 & 0.005438 & $0.361543\pm0.308396$ & 124.2 & 6104\\
+KAN, bật grid update & 0.632000 & 0.502979 & 0.000352 & $0.378443\pm0.333731$ & 156.3 & 7809\\
 MLP SiLU & 0.023484 & 0.022512 & 0.030817 & $0.025604\pm0.004540$ & 87.1 & 11685\\\bottomrule
 \end{tabular}
 \end{table}

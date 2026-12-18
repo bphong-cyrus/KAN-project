@@ -68,17 +68,17 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
                         arrowprops=None if is_kan else {'arrowstyle': '-', 'color': '#4b5563', 'lw': 0.8},
                         fontsize=9)
     ax.set(xscale='log', yscale='log', xlabel='Trainable parameters (thang logarit)',
-           ylabel='Test RMSE (thang logarit)', title='600 outer steps, max_iter=20\nCùng data split, seed 42')
+           ylabel='Test RMSE (thang logarit)', title='600 outer steps, max_iter=20\nCùng data split của seed 42')
     ax.legend()
     save(fig, 'rmse_params', overview, 'Mười cấu hình MLP và KAN G=10; riêng seed 42, 600 outer steps.')
 
     fig, ax = plt.subplots(figsize=(8, 4.4))
     positions = list(range(len(curve)))
-    for field, title, color in [('train_rmse_mean', 'Train', '#2563eb'),
-                                 ('test_rmse_mean', 'Test', colors['KAN'])]:
+    for field, title, color in [('train_rmse_mean', 'Train RMSE', '#2563eb'),
+                                 ('test_rmse_mean', 'Test RMSE', colors['KAN'])]:
         ax.plot(positions, [p[field] for p in curve], 'o-', label=title, color=color)
     for i, p in enumerate(curve):
-        ax.annotate(f'{p["steps"]} bước', (i, p['test_rmse_mean']),
+        ax.annotate(f'{p["steps"]} outer steps', (i, p['test_rmse_mean']),
                     xytext=(0, 9), textcoords='offset points', ha='center', fontsize=8)
     ax.set_xticks(positions, [str(p['G']) for p in curve])
     ax.set(yscale='log', xlabel='Grid size G theo thứ tự huấn luyện', ylabel='RMSE (thang logarit)',
@@ -118,7 +118,7 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
             ax.annotate(f'{y:.3g}', (i+offset, y), xytext=(0, 10 if model == 'KAN' else -16),
                         textcoords='offset points', ha='center', fontsize=9)
     ax.set_xticks([0, 1, 2], ['42', '43', '44'])
-    ax.set(yscale='log', xlabel='Seed (thay đổi cả khởi tạo và cách chia dữ liệu)', ylabel='Test RMSE (thang logarit)',
+    ax.set(yscale='log', xlabel='Seed (thay đổi data split và initialization)', ylabel='Test RMSE (thang logarit)',
            title='Cùng 45 tham số, 600 outer steps\nSo sánh hai mô hình trên cùng ba seed')
     ax.margins(y=.18)
     ax.legend()
