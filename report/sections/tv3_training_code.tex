@@ -1,59 +1,53 @@
-% TV3: quy trinh huan luyen va cai dat.
-\chapter{Huấn luyện, mở rộng lưới và cài đặt}
+% TV3: quy trình huấn luyện, độ phức tạp và cài đặt.
+\chapter{Huấn luyện, grid extension và cài đặt}
 \label{ch:training}
 \owner{TV3 -- \MemberThree}{TV2 và TV5}
 
-Chương~\ref{ch:theory} đã trình bày cấu trúc KAN và cách biểu diễn hàm cạnh bằng spline. Chương này giải thích các bước để những hàm cạnh đó học từ dữ liệu, cách tăng độ phân giải lưới và cách chạy lại thực nghiệm của nhóm.
+Chương~\ref{ch:theory} đã trình bày cấu trúc KAN và cách biểu diễn hàm cạnh bằng B-spline. Chương này giải thích quy trình huấn luyện các hàm cạnh từ dữ liệu, cơ chế grid extension, độ phức tạp tính toán so với MLP và đối chiếu trực tiếp với mã nguồn của nhóm.
 
 \section{Mục tiêu và các bước huấn luyện}
-Mục tiêu huấn luyện là điều chỉnh tham số để đầu ra dự đoán gần với đáp án đúng. Nhóm dùng hàm mất mát bình phương trung bình (MSE), đã giới thiệu ở Chương~\ref{ch:introduction}:
+Mục tiêu huấn luyện là điều chỉnh tham số để đầu ra dự đoán gần với đáp án đúng. Nhóm dùng hàm loss MSE đã giới thiệu ở Chương~\ref{ch:introduction}:
 \begin{equation}\label{eq:mse}
-\mathcal{L}_{\mathrm{MSE}}(\theta)=\frac{1}{n}\sum_{s=1}^{n}\bigl(f_\theta(\mathbf{x}_s)-y_s\bigr)^2.
+\mathcal{L}_{\mathrm{MSE}}(\theta)=\frac{1}{n}\sum_{s=1}^{n}\bigl(f_\theta(\mathbf{x}_s)-y_s\bigr)^2,
 \end{equation}
-Trong đó, $n$ là số mẫu huấn luyện, $f_\theta(\mathbf{x}_s)$ là dự đoán của mô hình và $y_s$ là đáp án đúng. MSE lấy chênh lệch giữa dự đoán và đáp án, bình phương rồi tính trung bình trên các mẫu. Giá trị càng nhỏ cho biết mô hình càng khớp dữ liệu đang xét.
-
-Một vòng huấn luyện gồm các bước sau:
+trong đó $n$ là số mẫu trong train set, $f_\theta(\mathbf{x}_s)$ là dự đoán của mô hình và $y_s$ là đáp án đúng. Một vòng huấn luyện gồm bốn bước chính:
 \begin{enumerate}
-\item \textbf{Dự đoán:} đưa đầu vào train qua mạng để tính đầu ra (forward).
-\item \textbf{Đo sai số:} so sánh dự đoán với đáp án bằng MSE.
-\item \textbf{Tính gradient:} gọi \codepath{backward()} để PyTorch tự tính ảnh hưởng của từng tham số đến hàm mất mát. Cơ chế này gọi là autograd. Trong KAN, các tham số được học gồm những hệ số điều khiển hình dạng spline và hệ số của hai nhánh trên cạnh.
-\item \textbf{Cập nhật tham số:} thuật toán tối ưu dùng gradient để chọn cách điều chỉnh nhằm giảm hàm mất mát, rồi tiếp tục vòng học.
+\item \textbf{Forward pass:} đưa đầu vào từ train set qua các lớp cạnh để tính giá trị dự đoán.
+\item \textbf{Đo loss:} so sánh dự đoán với đáp án bằng MSE~\eqref{eq:mse}.
+\item \textbf{Backpropagation:} gọi \codepath{backward()} để PyTorch tự động tính gradient của từng tham số (hệ số spline và hệ số nhánh $w_b,w_s$) thông qua autograd~\cite{paszke2019pytorch}.
+\item \textbf{Cập nhật tham số:} optimizer dùng gradient để điều chỉnh tham số theo hướng giảm MSE.
 \end{enumerate}
 
-Dataset của đồ án đủ nhỏ để mỗi lần đánh giá dùng toàn bộ tập train. Nhóm chọn LBFGS, thuật toán kết hợp gradient hiện tại với thông tin từ các lần cập nhật trước để chọn hướng điều chỉnh tham số. Thuật toán còn thử độ dài bước phù hợp trước khi cập nhật~\cite{pytorch251lbfgs}.
+Dataset của đồ án đủ nhỏ để mỗi bước tính gradient trên toàn bộ train set. Nhóm chọn LBFGS, phương pháp quasi-Newton kết hợp gradient hiện tại với lịch sử các bước trước để xấp xỉ hướng đi bậc hai, đồng thời chạy line search theo điều kiện \codepath{strong_wolfe} để chọn độ dài bước~\cite{pytorch251lbfgs}. Trong PyTorch, hàm \emph{closure} xóa gradient cũ, tính MSE và gọi \codepath{backward()}; do line search có thể thử nhiều bước nhảy, một outer step \codepath{optimizer.step(closure)} thường gọi closure nhiều lần. Vì vậy, cần theo dõi đồng thời số outer steps và tổng số lần gọi closure.
 
-Trong PyTorch, \emph{closure} là hàm tính lại loss và gradient khi LBFGS cần đánh giá một bước thử. Một lần gọi \codepath{optimizer.step(closure)} có thể gọi closure nhiều lần. Vì vậy, số lần gọi optimizer và số lần tính gradient là hai đại lượng khác nhau.
+MSE trên train set phản ánh mức độ khớp dữ liệu đã học, còn khả năng tổng quát hóa được đo riêng trên validation set và test set. Trong thực nghiệm này, test set chỉ được chấm tại các mốc đã định trước, tuyệt đối không dùng để cập nhật tham số, chọn cấu hình hay early stopping.
 
-MSE trên train cho biết mô hình khớp dữ liệu đã học đến đâu. Nhóm đo thêm sai số trên tập xác thực (validation) và tập kiểm tra (test), gồm các mẫu không dùng để cập nhật tham số. Sai số train giảm không bảo đảm sai số trên dữ liệu mới cũng giảm. Trong thực nghiệm này, test chỉ được chấm tại các mốc đã định trước, không dùng để chọn cấu hình hoặc dừng học.
-
-\section{Mở rộng lưới}
-Lưới chia miền đầu vào của mỗi hàm cạnh thành các khoảng nhỏ. Số khoảng $G$ lớn hơn cho spline thêm hệ số để mô tả những biến thiên chi tiết hơn. Mở rộng lưới tăng độ phân giải của hàm cạnh và giữ nguyên kết nối giữa các nút~\cite{liu2025kan}.
-
-Quy trình của nhóm gồm:
-\begin{enumerate}
-\item Khởi tạo KAN trên lưới thưa và huấn luyện để học hình dạng ban đầu.
-\item Tạo mô hình cùng cấu trúc nút với số khoảng lưới lớn hơn.
-\item Dùng đầu vào train tại các lớp để khớp lại spline cũ trong biểu diễn mới bằng bình phương tối thiểu. Bước này giúp mô hình mới kế thừa gần đúng các hàm đã học.
-\item Tạo lại optimizer vì tập hệ số đã thay đổi, rồi tiếp tục huấn luyện với đáp án của bài toán.
-\end{enumerate}
+\section{Grid extension và lịch nối tiếp}
+Grid extension nâng độ phân giải của hàm cạnh bằng cách tăng số khoảng lưới $G$ mà vẫn giữ nguyên kết nối giữa các nút~\cite{liu2025kan}. Quy trình gồm: (1) huấn luyện trên lưới thưa ban đầu; (2) tạo mô hình mới với $G_2>G_1$ và giữ nguyên cấu trúc nút; (3) khớp lại spline cũ $s_{\mathrm{old}}$ vào hệ cơ sở mới $B_r^{\mathrm{new}}$ trên các đầu vào train $z_q$ tại lớp đang xét bằng bài toán least squares~\cite{liu2025kan}:
+\begin{equation}\label{eq:grid-transfer}
+\mathbf{c}_{\mathrm{new}}\in\arg\min_{\mathbf c}
+\sum_{q=1}^{n}\left[\sum_{r=0}^{G_2+k-1}c_r B_r^{\mathrm{new}}(z_q)-s_{\mathrm{old}}(z_q)\right]^2;
+\end{equation}
+và (4) tạo lại optimizer cho tập tham số mới rồi tiếp tục tối ưu.
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[>=Stealth,every node/.style={font=\small},
  box/.style={draw=ReportBlue,rounded corners=2pt,align=center,text width=32mm,minimum height=16mm}]
 \node[box] (coarse) at (0,0) {Học trên\\lưới thưa};
-\node[box] (transfer) at (4.4,0) {Tăng lưới, khớp lại\\đường cong cũ};
+\node[box] (transfer) at (4.4,0) {Tăng lưới, khớp\\least squares~\eqref{eq:grid-transfer}};
 \node[box] (fine) at (8.8,0) {Tạo lại optimizer,\\tiếp tục học};
 \draw[->,thick,ReportBlue] (coarse)--(transfer);
 \draw[->,thick,ReportBlue] (transfer)--(fine);
 \end{tikzpicture}
-\caption{Các bước mở rộng lưới KAN. Sơ đồ do nhóm tự dựng.}\label{fig:tv3-grid-transfer}
+\caption{Các bước grid extension trong KAN. Sơ đồ do nhóm tự dựng.}\label{fig:tv3-grid-transfer}
 \end{figure}
 
-Nhóm dùng KAN $[2,1,1]$, spline bậc ba và lịch ở Bảng~\ref{tab:grid-schedule}. Mỗi mức có 200 lần gọi LBFGS. MLP học liên tục và được đánh giá tại các mốc tích lũy tương ứng.
+Nhóm dùng KAN $[2,1,1]$, B-spline bậc ba ($k=3$) theo lịch năm mốc ở Bảng~\ref{tab:grid-schedule} (200 outer steps cho mỗi mức); MLP được huấn luyện liên tục và đánh giá tại các mốc tích lũy tương ứng. Cần phân biệt \emph{grid extension} (tăng $G$) với \emph{grid update} (dời vị trí các knot theo mật độ mẫu nhưng giữ nguyên $G$). Trong bộ thí nghiệm chính, vị trí knot giữ cố định trong suốt mỗi giai đoạn và adapter nạp lại activation từ train set ngay trước \codepath{refine}; phép thử mở rộng cho cơ chế grid update được tách riêng ở Mục~\ref{sec:bonus-grid-update}. Do lịch nối tiếp làm $G$, số tham số và ngân sách huấn luyện tăng đồng thời, đường cong sai số theo $G$ phản ánh gộp cả hai yếu tố này.
+
 \begin{table}[htbp]\centering\small
-\caption{Lịch huấn luyện KAN của nhóm.}\label{tab:grid-schedule}
+\caption{Lịch huấn luyện KAN nối tiếp của nhóm.}\label{tab:grid-schedule}
 \begin{tabularx}{\linewidth}{@{}lYYYY@{}}\toprule
-\textbf{Mốc} & $G$ & \textbf{Lần gọi tại mức} & \textbf{Lần gọi tích lũy} & \textbf{Tham số}\\\midrule
+\textbf{Mốc} & $G$ & \textbf{Outer steps tại mức} & \textbf{Outer steps tích lũy} & \textbf{Tham số KAN}\\\midrule
 1 & 3  & 200 & 200  & 24\\
 2 & 5  & 200 & 400  & 30\\
 3 & 10 & 200 & 600  & 45\\
@@ -61,31 +55,58 @@ Nhóm dùng KAN $[2,1,1]$, spline bậc ba và lịch ở Bảng~\ref{tab:grid-s
 5 & 50 & 200 & 1000 & 165\\\bottomrule
 \end{tabularx}\end{table}
 
-Ở đây, ta cần phân biệt tăng số khoảng lưới với dời vị trí các mốc chia khoảng (knot). Trong bộ thực nghiệm chính, các knot đứng yên trong mỗi giai đoạn học; adapter chỉ chuyển lưới giữa các giai đoạn và dùng dữ liệu train để khớp lại hệ số. Phép thử bổ sung về cập nhật vị trí knot được trình bày ở Mục~\ref{sec:bonus-grid-update}.
-
-Chuyển lưới chỉ giữ gần đúng hàm cũ; tăng $G$ chưa bảo đảm sai số test giảm. Trên lịch nối tiếp này, độ phân giải, số tham số và thời gian học cùng tăng. Vì vậy, đường sai số theo $G$ phản ánh cả việc tăng độ phân giải lẫn học tiếp.
-
 \section{Regularization và pruning}
 \label{sec:tv3-regularization}
-Trong bài báo, regularization bổ sung khoản phạt vào mục tiêu học để giảm mức hoạt động tổng và khuyến khích hoạt động tập trung vào ít cạnh hơn. Sau đó, pruning loại các nút ít quan trọng để thu được mạng nhỏ, thuận tiện quan sát những hàm cạnh chủ yếu~\cite{liu2025kan}.
+Trong bài báo gốc, sparsity regularization cộng thêm thành phần phạt theo độ lớn đầu ra cạnh và entropy để giảm mức hoạt động tổng và dồn trọng số vào ít cạnh hơn; sau đó, bước pruning loại các nút có độ lớn tín hiệu vào/ra dưới ngưỡng (mặc định $10^{-2}$) nhằm thu gọn mạng phục vụ diễn giải~\cite{liu2025kan}. Bộ thực nghiệm chính của nhóm chỉ tối ưu MSE thuần túy, tắt nhánh symbolic, không dùng regularization hay pruning và chưa đo tác động thực nghiệm của hai cơ chế này.
 
-Độ gọn và độ chính xác cần được cân nhắc cùng nhau: loại quá nhiều thành phần có thể làm mô hình dự đoán kém hơn. Bộ thực nghiệm chính của nhóm chỉ tối ưu MSE, không sử dụng regularization hoặc pruning. Nhóm chưa đo tác động của hai cơ chế này.
+\section{Số tham số và độ phức tạp tính toán}
+\label{sec:tv3-complexity}
+Đặt $E=\sum_{\ell=0}^{L-1}n_\ell n_{\ell+1}$ là tổng số cạnh. Khi tắt nhánh symbolic và đóng băng affine tại nút, mỗi cạnh của KAN có $G+k$ hệ số spline cùng hai hệ số nhánh $w_b,w_s$, nên tổng số tham số học được của KAN và MLP (có bias) lần lượt là
+\begin{equation}\label{eq:tv3-exact-params}
+P_{\mathrm{KAN}}=E(G+k+2),\qquad
+P_{\mathrm{MLP}}=\sum_{\ell=0}^{L-1}(n_\ell n_{\ell+1}+n_{\ell+1}).
+\end{equation}
+Với KAN $[2,1,1]$ ($E=3, k=3$), công thức cho $P=3(G+5)$, khớp các mốc $24,30,45,75,165$ ở Bảng~\ref{tab:grid-schedule} và bằng đúng MLP $[2,11,1]$ ($45$ tham số) tại $G=10$. Nếu các lớp có độ rộng cỡ $N$, tổng tham số có bậc $P_{\mathrm{KAN}}=O(LN^2(G+k))$ so với $P_{\mathrm{MLP}}=O(LN^2)$.
 
-\section{Cài đặt và cách so sánh}
-\label{sec:tv3-implementation}
-Nhóm dùng pykan 0.2.8~\cite{pykan028} để xây dựng KAN và LBFGS của PyTorch để huấn luyện. Bảng~\ref{tab:tv3-code-summary} nối các bước trên với mã nguồn. Thông tin phiên bản, số dòng đối chiếu và nhật ký kiểm chứng nằm ở Phụ lục~\ref{sec:tv3-repro-details}.
+Dù có thể dùng ít tham số hơn ở lưới thưa, \codepath{pykan} đánh giá cơ sở B-spline thành tensor dày đặc $(B,n_{\mathrm{in}},G+k)$ rồi co với tensor hệ số $(n_{\mathrm{in}},n_{\mathrm{out}},G+k)$ trên từng lớp. Bảng~\ref{tab:complexity-bigO} đối chiếu chi phí tính toán và bộ nhớ trung gian với MLP trên cùng batch $B$ và độ sâu $L$ (cả hai còn cần thêm $O(hP)$ bộ nhớ cho $h$ cặp lịch sử LBFGS). Điều này giải thích vì sao ở cùng số tham số, KAN thường chạy chậm hơn phép nhân ma trận BLAS chuẩn của MLP.
+
 \begin{table}[htbp]\centering\small
-\caption{Các phần mã chính phục vụ huấn luyện.}\label{tab:tv3-code-summary}
-\begin{tabularx}{\linewidth}{@{}P{36mm}Y@{}}\toprule
-\textbf{Bước} & \textbf{Mã thực hiện}\\\midrule
-Khởi tạo và chuyển lưới & \codepath{build_kan}, \codepath{refine_kan} trong \codepath{Source/src/kan_model.py}.\\
-Tính loss và cập nhật & Hàm \codepath{fit}, closure và vòng gọi LBFGS trong \codepath{Source/scripts/run_official.py}.\\
-Chạy cấu hình, lưu kết quả & Hàm \codepath{main} trong runner trên; cấu hình ở \codepath{Source/configs/official_panel.yaml}.\\
-Tổng hợp bảng và biểu đồ & \codepath{analysis/export_results.py}.\\\bottomrule
+\caption{Đối chiếu độ phức tạp forward time và activation memory giữa MLP và KAN (\codepath{pykan}).}\label{tab:complexity-bigO}
+\begin{tabularx}{\linewidth}{@{}P{28mm}YY@{}}\toprule
+\textbf{Phương pháp} & \textbf{Forward time một lớp} & \textbf{Activation memory cho backpropagation}\\\midrule
+MLP & $O(B n_{\mathrm{in}} n_{\mathrm{out}})$ (nhân ma trận BLAS) & $O(B L N)$ (đầu ra các hidden nodes)\\
+KAN (\codepath{pykan}) & $O\!\bigl(B n_{\mathrm{in}}(G+k)k + B n_{\mathrm{in}} n_{\mathrm{out}}(G+k)\bigr)$ & $O\!\bigl(B L (N(G+k) + N^2)\bigr)$ (tensor cơ sở và giá trị cạnh)\\\bottomrule
 \end{tabularx}\end{table}
 
-Đoạn mã~\ref{lst:core} trích phần cốt lõi của hàm \codepath{fit} trong runner. Closure xóa gradient cũ, tính MSE rồi gọi autograd. Vòng ngoài giao việc cập nhật cho LBFGS; runner đầy đủ còn đếm số lần gọi closure, đo thời gian và chấm điểm tại các mốc.
-\begin{lstlisting}[caption={Các thao tác chính trong vòng huấn luyện LBFGS (trích lược).},label={lst:core}]
+\section{Đối chiếu cài đặt và phân tích kỹ thuật}
+\label{sec:tv3-implementation}
+Nhóm dùng \codepath{pykan} 0.2.8~\cite{pykan028} để dựng mô hình KAN và PyTorch 2.5.1 LBFGS để huấn luyện. Bảng~\ref{tab:tv3-code-summary} ánh xạ các cơ chế chính sang mã nguồn thực thi; thông tin commit và kiểm chứng đối chiếu được lưu trong \codepath{report/code/tv3_source_manifest.json} và Phụ lục~\ref{sec:tv3-repro-details}.
+
+\begin{table}[htbp]\centering\small
+\caption{Ánh xạ cơ chế huấn luyện sang mã nguồn \codepath{pykan} 0.2.8 và mã của nhóm.}\label{tab:tv3-code-summary}
+\begin{tabularx}{\linewidth}{@{}P{36mm}Y@{}}\toprule
+\textbf{Thành phần} & \textbf{Tệp / hàm thực hiện}\\\midrule
+Lớp KAN và B-spline & \codepath{KANLayer.forward} (dòng 125); \codepath{spline.py} (\codepath{B_batch} dòng 4, \codepath{coef2curve} dòng 51, \codepath{curve2coef} dòng 81) trong \codepath{pykan}.\\
+Khởi tạo và grid extension & \codepath{build_kan}, \codepath{refine_kan} (dòng 70) trong \codepath{Source/src/kan_model.py}; gọi \codepath{MultKAN.refine} (dòng 437).\\
+Vòng LBFGS và closure & Hàm \codepath{fit} (dòng 53) và \codepath{main} trong \codepath{Source/scripts/run_official.py}; cấu hình ở \codepath{Source/configs/official_panel.yaml}.\\
+Tổng hợp bảng và biểu đồ & \codepath{analysis/export_results.py} và \codepath{analysis/build_tv4_artifacts.py}.\\\bottomrule
+\end{tabularx}\end{table}
+
+\paragraph{Nếu thay đổi hoặc bỏ các thành phần chính.}
+\begin{itemize}
+\item \emph{Bỏ nhánh SiLU ($w_b=0$):} ngoài local support của B-spline, hàm cạnh mất đường truyền nền và trả về 0; trong train set, lưới thô phải gánh thêm phần biến thiên mượt mà trước đây do SiLU đảm nhận.
+\item \emph{Bỏ khớp least squares~\eqref{eq:grid-transfer} khi refine:} khi đổi lưới, cùng chỉ số $r$ trỏ sang hàm cơ sở khác, nên sao chép thẳng hoặc khởi tạo lại hệ số sẽ làm hỏng hàm cạnh đã học ở giai đoạn trước.
+\item \emph{Bật grid update trong lúc tối ưu:} phân bố lại knot theo mật độ mẫu giúp dồn độ phân giải vào vùng đông dữ liệu, nhưng có thể làm xáo trộn dự đoán tức thời (được khảo sát trực tiếp ở Mục~\ref{sec:bonus-grid-update}).
+\item \emph{Tắt \codepath{strong_wolfe} (\codepath{line_search_fn=None}):} có thể giảm số lần gọi closure mỗi bước nhưng dễ tạo bước nhảy quá dài khiến loss dao động.
+\end{itemize}
+
+\paragraph{Liên hệ kiến thức Nhập môn học máy.}
+Trong quy trình trên, MSE đóng vai trò đo rủi ro thực nghiệm khi tối ưu, còn backpropagation dùng chain rule đẩy gradient về từng hệ số $c_r$ (chỉ nhận đóng góp từ các mẫu nằm trong local support của $B_r$). Khi tăng $G$, năng lực biểu diễn tăng giúp train RMSE giảm nhưng test RMSE có thể tăng như ở seed 42 (Hình~\ref{fig:rmse-grid}) — biểu hiện của bias--variance trade-off. Trong bài báo, regularization và pruning kiểm soát độ phức tạp hiệu dụng của mạng; tương tự, quy tắc dừng tăng lưới theo validation RMSE ở Chương~\ref{ch:evaluation} vận dụng trực tiếp nguyên lý early stopping.
+
+\Needspace{16\baselineskip}
+\subsection{Vòng tối ưu và các đại lượng đo}
+Đoạn mã~\ref{lst:core} trích phần cốt lõi của hàm \codepath{fit} tại tệp mã nguồn chính thức \codepath{Source/scripts/run_official.py} (dòng 53--72). Ngoài đoạn trích lược này, runner còn kiểm tra \codepath{torch.isfinite(loss)}, đếm \codepath{closure_evals}, đo \codepath{time_s} và đánh giá trên validation/test set tại các mốc.
+\begin{lstlisting}[caption={Các thao tác chính trong vòng huấn luyện LBFGS (\texttt{Source/scripts/run\_official.py}, trích lược).},label={lst:core}]
 def closure():
     optimizer.zero_grad()
     loss = (model(data.x_train) - data.y_train).square().mean()
@@ -97,29 +118,4 @@ for step in range(1, steps + 1):
     optimizer.step(closure)
 \end{lstlisting}
 
-\subsection{Các đại lượng cần ghi khi so sánh}
-Ở mốc trọng tâm 600 lần gọi LBFGS, KAN với $G=10$ và MLP $[2,11,1]$ đều có 45 tham số học được trong cấu hình nhóm dùng. Hai mô hình dùng chung dữ liệu trong từng cặp seed; cặp trọng tâm được chạy với seed 42, 43 và 44. Kết quả sai số được phân tích ở Chương~\ref{ch:experiments}.
-
-Mỗi lần gọi LBFGS có giới hạn 20 vòng lặp nội bộ (\codepath{max_iter=20}) và có thể dừng sớm. Cùng số lần gọi optimizer chưa bảo đảm cùng số lần tính gradient hoặc cùng thời gian. Nhóm ghi \codepath{steps} (lần gọi optimizer), \codepath{closure_evals} (lần tính loss và gradient), số tham số, RMSE và \codepath{time_s} để đối chiếu. KAN tạo lại optimizer sau chuyển lưới, còn MLP giữ optimizer qua các mốc.
-
-Thời gian được cộng dồn trong từng quá trình học, gồm tạo optimizer, tối ưu, đánh giá train/validation và chuyển lưới; không gồm khởi tạo mô hình/dữ liệu, chấm test và ghi tệp. Runner chưa đo bộ nhớ đỉnh hoặc lưu trọng số để tiếp tục huấn luyện. Cách đo và bằng chứng chạy lại nằm ở Phụ lục~\ref{app:reproducibility}.
-
-\subsection{Lệnh chạy lại thực nghiệm}
-Các lệnh sau chạy từ thư mục gốc \codepath{KAN-project}, bằng Python của môi trường dự án. Cài thư viện và kiểm tra adapter trước:
-\begin{lstlisting}[language={},numbers=none]
-python -m pip install -r Source/requirements.txt
-python Source/scripts/check_kan.py
-\end{lstlisting}
-
-Để thử cặp 45 tham số với seed 42, chạy tới $G=10$ và 600 lần gọi LBFGS. Lệnh này tạo sáu checkpoint, chưa phải toàn bộ bộ kết quả ba seed:
-\begin{lstlisting}[language={},numbers=none]
-python -m Source.scripts.run_official --config Source/configs/official_panel.yaml --splits results/official/splits --focal-check --output results/tv3_focal_replay
-\end{lstlisting}
-
-Để chạy toàn bộ cấu hình và xuất bảng, biểu đồ:
-\begin{lstlisting}[language={},numbers=none]
-python -m Source.scripts.run_official --config Source/configs/official_panel.yaml --splits results/official/splits --output results/tv3_panel_replay
-python analysis/export_results.py --input results/tv3_panel_replay --output results/tv3_panel_exports
-\end{lstlisting}
-
-Chọn thư mục đầu ra mới hoặc rỗng cho mỗi lần chạy; nếu đã dùng tên trên thì đổi tên cho lần tiếp theo. Tham số \codepath{--splits} nạp dữ liệu đã khóa để đối chiếu. Bộ chạy đầy đủ hoàn tất phải có \codepath{status=complete} và \codepath{n_rows=75} trong \codepath{manifest.json}. Hướng dẫn chi tiết ở \codepath{results/README.md}.
+Mỗi outer step có giới hạn \codepath{max_iter=20} và có thể dừng sớm khi đạt ngưỡng hội tụ. Khi thực hiện grid extension cho KAN, optimizer phải được tạo lại cho tập tham số mới, còn MLP giữ nguyên trạng thái optimizer xuyên suốt 1.000 outer steps. Đại lượng \codepath{time_s} cộng dồn thời gian tạo optimizer, tối ưu, đánh giá train/validation và grid extension (loại trừ khởi tạo mô hình/dữ liệu, chấm test set và ghi tệp). Toàn bộ lệnh chạy lại với dữ liệu khóa \codepath{--splits} và hướng dẫn kiểm tra \codepath{manifest.json} (\codepath{status=complete}, \codepath{n_rows=75}) được trình bày ở Bảng~\ref{tab:reproducibility} (Phụ lục~\ref{app:reproducibility}) và \codepath{results/README.md}.

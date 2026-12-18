@@ -9,8 +9,9 @@
   \IfFontExistsTF{Noto Serif}{\setmainfont{Noto Serif}}{\setmainfont{Palatino Linotype}}}
 \IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{%
   \IfFontExistsTF{Noto Sans}{\setsansfont{Noto Sans}}{\setsansfont{Arial}}}
-\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}{%
-  \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}}
+\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}{%
+  \IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}{%
+    \setmonofont{Cascadia Mono}[Scale=MatchLowercase]}}
 \usepackage[provide=*,vietnamese]{babel}
 \usepackage[top=24mm,bottom=24mm,left=28mm,right=23mm,headheight=24pt]{geometry}
 \usepackage{setspace}
