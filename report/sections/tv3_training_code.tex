@@ -105,17 +105,7 @@ Trong quy trình trên, MSE đóng vai trò đo rủi ro thực nghiệm khi t�
 
 \Needspace{16\baselineskip}
 \subsection{Vòng tối ưu và các đại lượng đo}
-Đoạn mã~\ref{lst:core} trích phần cốt lõi của hàm \codepath{fit} tại tệp mã nguồn chính thức \codepath{Source/scripts/run_official.py} (dòng 53--72). Ngoài đoạn trích lược này, runner còn kiểm tra \codepath{torch.isfinite(loss)}, đếm \codepath{closure_evals}, đo \codepath{time_s} và đánh giá trên validation/test set tại các mốc.
-\begin{lstlisting}[caption={Các thao tác chính trong vòng huấn luyện LBFGS (\texttt{Source/scripts/run\_official.py}, trích lược).},label={lst:core}]
-def closure():
-    optimizer.zero_grad()
-    loss = (model(data.x_train) - data.y_train).square().mean()
-    loss.backward()
-    return loss
+Đoạn mã~\ref{lst:core} trích phần cốt lõi của hàm \codepath{fit} (dòng 60--72) và vòng lặp grid extension KAN trong \codepath{main} (dòng 144--155) tại \codepath{Source/scripts/run_official.py}; bản đầy đủ còn kiểm tra \codepath{isfinite}, đếm \codepath{closure_evals} và đo \codepath{time_s}.
+\lstinputlisting[basicstyle=\ttfamily\scriptsize,aboveskip=4pt,belowskip=4pt,caption={Vòng huấn luyện LBFGS và lịch grid extension KAN (\texttt{Source/scripts/run\_official.py}, trích lược).},label={lst:core}]{code/tv3_lbfgs_excerpt.py}
 
-for step in range(1, steps + 1):
-    model.train()
-    optimizer.step(closure)
-\end{lstlisting}
-
-Mỗi outer step có giới hạn \codepath{max_iter=20} và có thể dừng sớm khi đạt ngưỡng hội tụ. Khi thực hiện grid extension cho KAN, optimizer phải được tạo lại cho tập tham số mới, còn MLP giữ nguyên trạng thái optimizer xuyên suốt 1.000 outer steps. Đại lượng \codepath{time_s} cộng dồn thời gian tạo optimizer, tối ưu, đánh giá train/validation và grid extension (loại trừ khởi tạo mô hình/dữ liệu, chấm test set và ghi tệp). Toàn bộ lệnh chạy lại với dữ liệu khóa \codepath{--splits} và hướng dẫn kiểm tra \codepath{manifest.json} (\codepath{status=complete}, \codepath{n_rows=75}) được trình bày ở Bảng~\ref{tab:reproducibility} (Phụ lục~\ref{app:reproducibility}) và \codepath{results/README.md}.
+Mỗi outer step có \codepath{max_iter=20} (dừng sớm nếu hội tụ); KAN tạo lại optimizer sau mỗi lần \codepath{refine_kan}, còn MLP giữ nguyên qua 1.000 outer steps. Biến \codepath{time_s} gộp thời gian tạo optimizer, tối ưu, đánh giá train/validation và grid extension (trừ khởi tạo, test set và ghi tệp). Lệnh chạy \codepath{--splits} và kiểm tra \codepath{manifest.json} (\codepath{status=complete}, \codepath{n_rows=75}) xem Bảng~\ref{tab:reproducibility} và \codepath{results/README.md}.

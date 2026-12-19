@@ -1,23 +1,15 @@
-        optimizer = torch.optim.LBFGS(
-            model.parameters(),
-            lr=1.0,
-            max_iter=smoke_max_iter,
-            history_size=100,
-            tolerance_grad=1e-12,
-            tolerance_change=1e-12,
-            line_search_fn="strong_wolfe",
-        )
-        closure_counter = {"evals": 0}
-
-        if device.type == "cuda":
-            torch.cuda.synchronize()
-        t0 = time.perf_counter()
-        for _ in range(smoke_outer_steps):
-            def closure() -> torch.Tensor:
-                closure_counter["evals"] += 1
-                optimizer.zero_grad()
-                loss = criterion(model(bundle.x_train), bundle.y_train)
-                loss.backward()
-                return loss
-
-            optimizer.step(closure)
+# Source/scripts/run_official.py: fit() (L60-72) & KAN loop (L144-155)
+def closure():
+    optimizer.zero_grad()
+    loss = (model(data.x_train) - data.y_train).square().mean()
+    loss.backward()
+    return loss
+for step in range(1, steps + 1):
+    model.train()
+    optimizer.step(closure)
+# Sequential KAN grid extension in main()
+for index, grid in enumerate(config["grids"]):
+    if index:
+        model = refine_kan(model, grid, data.x_train)
+    fit(model, data, config["steps_per_grid"], config["max_iter"],
+        [config["steps_per_grid"]], save_kan)
