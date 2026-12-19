@@ -24,11 +24,11 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
              if p['model'] == 'KAN' or p['config_id'] == 'mlp_d2_w11'}
     curve = grid_series(data, seed=42)
     if not overview or set(focal) != {'KAN', 'MLP'} or len(curve) < 2:
-        raise ValueError('Chưa đủ dữ liệu cho tổng quan, cặp trọng tâm và lịch G.')
+        raise ValueError('Chưa đủ dữ liệu cho tổng quan, cặp trọng tâm và lịch grid extension.')
     mlp_curve = sorted([_project_seed(p, 42) for p in data['scaling_points']
                         if p['config_id'] == 'mlp_d2_w11'], key=lambda p: p['steps'])
     if any(p is None for p in mlp_curve):
-        raise ValueError('Lịch MLP cần seed 42 ở mỗi mốc.')
+        raise ValueError('Lịch MLP cần seed 42 ở mỗi checkpoint.')
     out = Path(output_dir); out.mkdir(parents=True, exist_ok=True)
     import matplotlib
     matplotlib.use('Agg')
@@ -84,7 +84,7 @@ def build_artifacts(summary_path, output_dir, table_path, facts_path):
     ax.set(yscale='log', xlabel='Grid size G theo thứ tự huấn luyện', ylabel='RMSE (thang logarit)',
            title='Diễn biến RMSE của KAN, seed 42\nMỗi giai đoạn thêm 200 outer steps')
     ax.legend()
-    save(fig, 'rmse_grid', curve, 'Dòng gốc của seed 42 ở mọi mức G; mức lưới và ngân sách tích lũy cùng thay đổi.')
+    save(fig, 'rmse_grid', curve, 'Dữ liệu gốc của seed 42 tại mọi grid size G; grid size và số outer steps tích lũy cùng thay đổi.')
 
     fig, ax = plt.subplots(figsize=(8, 4.4))
     for points, title, color, marker in [(curve, 'KAN, grid extension', colors['KAN'], 'o'),
