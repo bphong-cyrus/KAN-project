@@ -155,7 +155,7 @@ Phần này thực hiện phân tích bổ sung bắt buộc thuộc phạm vi t
 Khoảng cách giữa train RMSE và test RMSE lớn hơn là quan sát phù hợp với vấn đề tổng quát hóa, chưa đủ chứng minh riêng việc tăng $G$ gây overfitting. Lịch nối tiếp thay đồng thời $G$, số tham số, số outer steps và trạng thái mô hình. Để đánh giá riêng tác động của việc tăng $G$, cần đối chứng fixed grid từ đầu với cùng ngân sách và data split, được báo thành đợt mới thay vì trộn vào bộ hiện tại.
 
 \reportfigure{figures/tv4/rmse_time.pdf}{Chi phí quan sát của lịch huấn luyện.}{Test RMSE--thời gian tích lũy ở seed 42; nhãn ghi số outer steps tích lũy (MLP chỉ ghi checkpoint đầu và cuối để tránh chồng chữ). KAN tăng G, MLP SiLU giữ kiến trúc $[2,11,1]$; máy có tải nền.}{fig:rmse-time}
-Thời gian KAN seed 42 tích lũy từ 61,51 giây ở $G=3$ lên 343,11 giây ở $G=50$. Với cặp trọng tâm qua ba seed, thời gian trung bình là 90,09 giây cho KAN và 70,54 giây cho MLP. Tải nền và số lần gọi closure thay đổi theo seed, nên các thời gian trên chỉ mô tả đợt chạy này. Hình~\ref{fig:rmse-time} cho thấy mối quan hệ giữa thời gian và sai số trong quá trình huấn luyện. Hai mô hình chỉ có cùng số tham số ở mốc $G=10$ của KAN.
+Thời gian KAN seed 42 tích lũy từ 61,51 giây ở $G=3$ lên 343,11 giây ở $G=50$. Với cặp trọng tâm qua ba seed, thời gian trung bình là 90,09 giây cho KAN và 70,54 giây cho MLP. Tải nền và số lần gọi closure thay đổi theo seed, nên các thời gian trên chỉ mô tả đợt chạy này. Hình~\ref{fig:rmse-time} cho thấy mối quan hệ giữa thời gian và sai số trong quá trình huấn luyện. Hai mô hình chỉ có cùng số tham số ở grid size $G=10$ của KAN.
 
 \section{Đối chiếu tác giả và phân tích sai khác}
 \input{tables/paper_rmse}

@@ -80,10 +80,10 @@
     }
   },
   "excerpt": {
-    "source": "Source/scripts/smoke_tv1.py",
-    "first_line": 291,
-    "last_line": 313,
-    "source_sha256": "55325bd1d163f3a480a361a132d4a94680db00c36393b48c679d0cefbba7fd97"
+    "source": "Source/scripts/run_official.py",
+    "fit_lines": [60, 72],
+    "kan_loop_lines": [144, 155],
+    "source_sha256": "5c3f8aad9d741fc31e9587362ee89a13a690e9d767f06e88c49639c6797bfcb1"
   },
   "verification": {
     "command": "python -m pytest -q Source/tests",
