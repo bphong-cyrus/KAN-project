@@ -21,7 +21,7 @@
     ]
   },
   "rmse_grid": {
-    "detail": "Dòng gốc của seed 42 ở mọi mức G; mức lưới và ngân sách tích lũy cùng thay đổi.",
+    "detail": "Dữ liệu gốc của seed 42 tại mọi grid size G; grid size và số outer steps tích lũy cùng thay đổi.",
     "run_ids": [
       "kan_d2_w1_seq_g10_s42_step600",
       "kan_d2_w1_seq_g20_s42_step800",
